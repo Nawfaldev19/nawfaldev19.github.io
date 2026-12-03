@@ -1,7 +1,6 @@
 import { editors } from '../content/cases'
-import { CaseLayout, Engineers, Figure, RoleList, Section } from '../components/Case'
+import { CaseLayout, Chart, Engineers, Figure, RoleList, Section } from '../components/Case'
 
-// Copy from case-diagram-editor.md ("Page"), v2 2026-12-03.
 export function Editors() {
   return (
     <CaseLayout c={editors}>
@@ -23,7 +22,7 @@ export function Editors() {
             ['Oct 2025 to May 2026', 'I was reviewer and lead over the editor area.'],
             [
               'Mine',
-              'the upgrade plan and the upgrade; 10+ node types (my statement); much of the node layer; connectors, alignment guides and drawing tools; the fps work; 17 refactors that split up the editor; a version-restore fix; link-based access and a search-leak fix.',
+              'the upgrade plan and the upgrade; 10+ node types; much of the node layer; connectors, alignment guides and drawing tools; the fps work; 17 refactors that split up the editor; a version-restore fix; link-based access and a search-leak fix.',
             ],
             [
               'Shared',
@@ -57,7 +56,7 @@ export function Editors() {
             <strong>Speed.</strong> I profiled with React Scan and removed the causes of re-renders.
           </li>
           <li>
-            <strong>Editor features.</strong> I added 10+ node types with custom shapes and content (my statement), and
+            <strong>Editor features.</strong> I added 10+ node types with custom shapes and content, and
             built much of the node layer. I built editable connectors that became the editor's default connector, then
             right-angle and floating connectors. I added freehand drawing, layers and rotation for line shapes, and rebuilt
             the alignment guides.
@@ -72,7 +71,7 @@ export function Editors() {
             content.
           </li>
           <li>
-            <strong>Accessibility.</strong> I did an accessibility and keyboard pass on the editor (my statement).
+            <strong>Accessibility.</strong> I did an accessibility and keyboard pass on the editor.
           </li>
         </ul>
       </Section>
@@ -92,12 +91,50 @@ export function Editors() {
             the production editor. In production.
           </li>
           <li>Three codebases moved to React Flow 12 in one release, with no long freeze. Shipped.</li>
-          <li>500+ merged pull requests contain my work on this platform (May 2023 to May 2026, four codebases).</li>
+          <li>350+ merged pull requests of mine on this platform (May 2023 to May 2026, four codebases).</li>
           <li>
             <strong>Platform scale (the platform's figures, not my results):</strong> 1M+ patient lives, 30–45 physician
             organisations, about 760k lines of code, 450+ database tables, 1,000+ releases.
           </li>
         </ul>
+        <Chart
+          legend={false}
+          label="Frames per second when editing large diagrams, measured with React Scan. Before: under 10. After: 40 to 56."
+          height={124}
+          caption="Frames per second on large diagrams, measured with React Scan. Before: under 10 fps (bar drawn to 10). After: 40–56 fps (the lighter segment is the range)."
+        >
+          <line className="grid" x1="0" x2="0" y1="18" y2="96" />
+          <text className="tick" x="0" y="116" textAnchor="start">
+            0
+          </text>
+          <line className="grid" x1="26.7%" x2="26.7%" y1="18" y2="96" />
+          <text className="tick" x="26.7%" y="116" textAnchor="middle">
+            20
+          </text>
+          <line className="grid" x1="53.3%" x2="53.3%" y1="18" y2="96" />
+          <text className="tick" x="53.3%" y="116" textAnchor="middle">
+            40
+          </text>
+          <line className="grid" x1="80.0%" x2="80.0%" y1="18" y2="96" />
+          <text className="tick" x="80.0%" y="116" textAnchor="middle">
+            60 fps
+          </text>
+          <text className="lab" x="0" y="14">
+            Before
+          </text>
+          <rect className="bar-b" x="0" y="22" width="13.3%" height="18" rx="2" />
+          <text x="13.3%" dx="8" y="35">
+            under 10
+          </text>
+          <text className="lab" x="0" y="64">
+            After
+          </text>
+          <rect className="bar-a" x="0" y="72" width="53.3%" height="18" rx="2" />
+          <rect className="bar-r" x="53.3%" y="72" width="21.3%" height="18" />
+          <text x="74.7%" dx="8" y="85">
+            40–56
+          </text>
+        </Chart>
       </Section>
 
       <Section title="What I'd do differently">
@@ -117,7 +154,7 @@ export function Editors() {
         </p>
         <p>
           <strong>Rendering (under 10 → 40–56 fps).</strong> Found with React Scan: selection and drag re-rendered the
-          whole diagram, and alignment guides rendered inside the main editor. My techniques (my statement):
+          whole diagram, and alignment guides rendered inside the main editor. My techniques:
         </p>
         <ul>
           <li>
@@ -180,7 +217,7 @@ export function Editors() {
           off for a customer.
         </p>
         <p>
-          <strong>Accessibility.</strong> My keyboard and ARIA pass on the editor (my statement), alongside contrast,
+          <strong>Accessibility.</strong> My keyboard and ARIA pass on the editor, alongside contrast,
           focus and target-size fixes from a customer accessibility audit.
         </p>
       </Engineers>

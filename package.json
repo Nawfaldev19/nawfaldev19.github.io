@@ -10,7 +10,10 @@
     "preview": "vite preview --config scripts/vite.client.config.ts --port 4180 --strictPort"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource-variable/hanken-grotesk": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@xyflow/react": "^12.12.1",
     "konva": "^10.9.1",
@@ -27,5 +30,8 @@
     "oxlint": "^1.90.0",
     "typescript": "~7.0.2",
     "vite": "^8.3.6"
+  },
+  "engines": {
+    "node": ">=22.12"
   }
 }

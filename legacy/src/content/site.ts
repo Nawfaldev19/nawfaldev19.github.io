@@ -94,7 +94,6 @@ export const WORK: WorkItem[] = [
     shows: 'A floor-plan editor with an embeddable read-only viewer, tested on a 3,000-desk stress floor.',
     stack: ['React 19', 'TypeScript', 'SVG'],
     status: 'Demo',
-    statusNote: 'Live link coming',
     links: [{ label: 'Repo', href: 'https://github.com/Nawfaldev19/svg-floorplan-studio' }],
   },
   {

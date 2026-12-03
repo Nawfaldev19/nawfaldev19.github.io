@@ -1,10 +1,10 @@
 /* Ink Field: an always-moving particle field behind the home hero.
-   Adapted from src/theme/ink-field.source.js (the approved prototype), Classic variation only:
-   blue-noise particles, slow noise wobble, a breathing ring that eases after the cursor and
-   wanders on its own when idle, radial capsule dashes, drifting colour.
-   Site changes: sized to its host element instead of the window; pauses when the tab is hidden
-   or the hero is off screen; prefers-reduced-motion draws one static frame and stops;
-   touch devices get the idle wander only (no tap handling). */
+   Blue-noise particles with a slow noise wobble, a breathing ring that eases after the cursor and
+   wanders on its own when idle, radial capsule dashes and drifting colour.
+   Sized to its host element; pauses when the tab is hidden or the hero is off screen;
+   prefers-reduced-motion (checked live) draws one still frame; touch devices get the idle wander
+   only; low-power devices run at about 30 fps. Strokes are batched by quantised colour, opacity
+   and width, so a frame issues a few hundred stroke() calls instead of one per particle. */
 
 type Simplex = (x: number, y: number, z: number) => number
 type RGB = [number, number, number]
@@ -141,8 +141,11 @@ const mix = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] 
 export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () => void {
   const ctx = canvas.getContext('2d')
   if (!ctx) return () => {}
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const motionQuery = matchMedia('(prefers-reduced-motion: reduce)')
+  let reduce = motionQuery.matches
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches
+  const lowPower = matchMedia('(pointer: coarse)').matches || (navigator.hardwareConcurrency || 8) <= 4
+  const minFrameMs = lowPower ? 1000 / 30 - 2 : 0
 
   const cs = getComputedStyle(document.documentElement)
   const css = (name: string, fallback: string) => cs.getPropertyValue(name).trim() || fallback
@@ -151,29 +154,65 @@ export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () 
   const c2 = hex(css('--lime', '#D7F25C'))
   const c3: RGB = [255, 210, 92]
 
+  // Colour lookup: HUES steps along the flame→lime→gold gradient × ENERGY steps from the dot
+  // colour to the full hue. Built once, so no colour strings are made per frame.
+  const HUES = 8
+  const ENERGY = 4
+  const ALPHAS = 4
+  const WIDTHS = 16 // line width in 0.25px steps
+  const palette: string[] = []
+  for (let e = 0; e < ENERGY; e++)
+    for (let h = 0; h < HUES; h++) {
+      const pp = (h + 0.5) / HUES
+      const hue = pp < 0.8 ? mix(c1, c2, pp / 0.8) : mix(c2, c3, (pp - 0.8) / 0.2)
+      const col = mix(dot, hue, e / (ENERGY - 1))
+      palette.push(`rgb(${col[0] | 0},${col[1] | 0},${col[2] | 0})`)
+    }
+  // Batch buffers: one flat [x0, y0, x1, y1, ...] list per (colour, opacity, width) key.
+  const KEYS = HUES * ENERGY * ALPHAS * WIDTHS
+  const segs: number[][] = Array.from({ length: KEYS }, () => [])
+  const counts = new Int32Array(KEYS)
+  const used: number[] = []
+
+  const M = 60 // particles extend this far past the canvas edge
   let W = 0, H = 0, K = 1, parts: Particle[] = []
   let raf = 0, last = 0, clock = 0
   let visible = !document.hidden, onScreen = true, stopped = false
   const ring = { x: 0, y: 0 }
   const pointer = { x: 0, y: 0, active: false }
 
-  function layout() {
+  function sizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
-    W = canvas.clientWidth
-    H = canvas.clientHeight
-    // The prototype filled the viewport; on a tall (stacked, mobile) hero keep the scale of one screen.
-    const Href = Math.min(H, window.innerHeight || H)
-    K = 2.77 * Href
     canvas.width = Math.round(W * dpr)
     canvas.height = Math.round(H * dpr)
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0)
-    const m = 120
+  }
+
+  function layout() {
+    W = canvas.clientWidth
+    H = canvas.clientHeight
+    // On a tall (stacked, mobile) hero keep the scale of one screen.
+    const Href = Math.min(H, window.innerHeight || H)
+    K = 2.77 * Href
+    sizeCanvas()
     const r = Math.max(30, 0.043 * Href)
-    parts = poisson(W + 2 * m, H + 2 * m, r, 20).map(([x, y]) => ({ hx: x - m, hy: y - m, x: x - m, y: y - m, s: 0.3, v: 0.15 }))
+    parts = poisson(W + 2 * M, H + 2 * M, r, 20).map(([x, y]) => ({ hx: x - M, hy: y - M, x: x - M, y: y - M, s: 0.3, v: 0.15 }))
     if (!ring.x) {
       ring.x = W / 2
       ring.y = Math.min(H, Href) / 2
     }
+  }
+
+  /** Height-only change (mobile URL bar, late reflow): stretch the existing field instead of re-seeding it. */
+  function rescale(h: number) {
+    const k = h / H
+    for (const p of parts) {
+      p.hy = (p.hy + M) * k - M
+      p.y = (p.y + M) * k - M
+    }
+    ring.y *= k
+    H = h
+    sizeCanvas()
   }
 
   function step(f: number) {
@@ -198,9 +237,6 @@ export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () 
     const kS = ease(0.2, f), kV = ease(0.5, f), kP = ease(0.2, f)
     const size0 = 1.49 * (W / 1440)
     const rx = ring.x, ry = ring.y
-    const c = ctx!
-    c.clearRect(0, 0, W, H)
-    c.lineCap = 'round'
 
     for (let i = 0; i < parts.length; i++) {
       const p = parts[i]
@@ -230,27 +266,55 @@ export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () 
       if (p.x < -20 || p.y < -20 || p.x > W + 20 || p.y > H + 20) continue
 
       const alpha = smooth(0.1, 0.2, p.s)
-      if (alpha < 0.01) continue
+      const ai = Math.round(alpha * ALPHAS) // 0..ALPHAS; 0 is invisible
+      if (ai === 0) continue
       const len = Math.max(1.4, p.s * size0)
-      const width = Math.max(1.1, len * 0.4)
+      const wi = Math.min(WIDTHS - 1, Math.round(Math.max(1.1, len * 0.4) * 4) - 4)
+      const width = (wi + 4) / 4
       const ang = Math.atan2(p.y - ry, p.x - rx) + 0.5 * noise(nx * 10, ny * 10, t * 0.85)
       const n01 = (noise(nx * 2 + 100, ny * 2, t * 0.5) + 1) / 2
-      const pp = smooth(0, 0.75, n01 * n01)
-      const hue = pp < 0.8 ? mix(c1, c2, pp / 0.8) : mix(c2, c3, (pp - 0.8) / 0.2)
-      const energy = Math.min(1, Math.max(0, p.v))
-      const col = mix(dot, hue, energy)
-      const op = (0.55 + 0.45 * energy) * alpha
-      c.strokeStyle = `rgba(${col[0] | 0},${col[1] | 0},${col[2] | 0},${op})`
-      c.lineWidth = width
+      const hi = Math.min(HUES - 1, (smooth(0, 0.75, n01 * n01) * HUES) | 0)
+      const ei = Math.round(Math.min(1, Math.max(0, p.v)) * (ENERGY - 1))
+
+      const key = (((ei * HUES + hi) * ALPHAS + ai - 1) * WIDTHS) + wi
       const hl = Math.max(0.01, (len - width) / 2), ca = Math.cos(ang) * hl, sa = Math.sin(ang) * hl
-      c.beginPath()
-      c.moveTo(p.x - ca, p.y - sa)
-      c.lineTo(p.x + ca, p.y + sa)
-      c.stroke()
+      const list = segs[key]
+      let n = counts[key]
+      if (n === 0) used.push(key)
+      list[n++] = p.x - ca
+      list[n++] = p.y - sa
+      list[n++] = p.x + ca
+      list[n++] = p.y + sa
+      counts[key] = n
     }
+
+    const c = ctx!
+    c.clearRect(0, 0, W, H)
+    c.lineCap = 'round'
+    for (let u = 0; u < used.length; u++) {
+      const key = used[u]
+      const wi = key % WIDTHS
+      const ai = ((key / WIDTHS) | 0) % ALPHAS
+      const ci = (key / (WIDTHS * ALPHAS)) | 0 // ei * HUES + hi
+      const ei = (ci / HUES) | 0
+      c.strokeStyle = palette[ci]
+      c.globalAlpha = ((ai + 1) / ALPHAS) * (0.55 + (0.45 * ei) / (ENERGY - 1))
+      c.lineWidth = (wi + 4) / 4
+      const list = segs[key]
+      const n = counts[key]
+      c.beginPath()
+      for (let j = 0; j < n; j += 4) {
+        c.moveTo(list[j], list[j + 1])
+        c.lineTo(list[j + 2], list[j + 3])
+      }
+      c.stroke()
+      counts[key] = 0
+    }
+    used.length = 0
+    c.globalAlpha = 1
   }
 
-  /** Reduced motion: let the field settle off-screen for a moment, then leave one still frame. */
+  /** Reduced motion: let the field settle for a moment, then leave one still frame. */
   function drawStatic() {
     clock = 0
     for (let i = 0; i < 40; i++) {
@@ -260,11 +324,12 @@ export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () 
   }
 
   function loop(now: number) {
+    raf = requestAnimationFrame(loop)
+    if (last && now - last < minFrameMs) return
     const dt = Math.min(0.1, (now - (last || now)) / 1000)
     last = now
     clock += dt
     step(Math.min(6, dt * 60) || 1)
-    raf = requestAnimationFrame(loop)
   }
 
   function sync() {
@@ -291,6 +356,13 @@ export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () 
     visible = !document.hidden
     sync()
   }
+  const onMotion = (e: MediaQueryListEvent) => {
+    reduce = e.matches
+    if (reduce) {
+      sync()
+      drawStatic()
+    } else sync()
+  }
 
   let resizeQueued = 0
   const ro = new ResizeObserver(() => {
@@ -299,7 +371,8 @@ export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () 
       resizeQueued = 0
       const w = canvas.clientWidth, h = canvas.clientHeight
       if (w === W && h === H) return
-      layout()
+      if (w === W && H > 0) rescale(h)
+      else layout()
       if (reduce) drawStatic()
     })
   })
@@ -310,10 +383,11 @@ export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () 
 
   layout()
   if (reduce) drawStatic()
-  else if (fine) {
+  if (fine) {
     host.addEventListener('pointermove', onMove, { passive: true })
     host.addEventListener('pointerleave', onLeave)
   }
+  motionQuery.addEventListener('change', onMotion)
   ro.observe(canvas)
   io.observe(host)
   document.addEventListener('visibilitychange', onVis)
@@ -324,6 +398,7 @@ export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () 
     sync()
     ro.disconnect()
     io.disconnect()
+    motionQuery.removeEventListener('change', onMotion)
     host.removeEventListener('pointermove', onMove)
     host.removeEventListener('pointerleave', onLeave)
     document.removeEventListener('visibilitychange', onVis)

@@ -1,7 +1,6 @@
 import { reportPerformance } from '../content/cases'
-import { CaseLayout, Engineers, RoleList, Section } from '../components/Case'
+import { CaseLayout, Chart, Engineers, RoleList, Section } from '../components/Case'
 
-// Copy from case-report-performance.md ("Page"), v2 2026-12-03.
 export function ReportPerformance() {
   return (
     <CaseLayout c={reportPerformance}>
@@ -97,6 +96,65 @@ export function ReportPerformance() {
             <strong>All 7 reports</strong> optimised and shipped in under two weeks.
           </li>
         </ul>
+        <Chart
+          label="Database queries per report load, before and after. Finance report: 12,000+ before, about 9 after. Payment report: 5,000+ before, about 14 after. Sales report: 469 before, 2 after."
+          height={232}
+          caption="Database queries per report load (log scale: each gridline is 10× the last). The finance and payment before counts are measured lower bounds; their after counts are worked out from the code."
+        >
+          <line className="grid" x1="0" x2="0" y1="18" y2="204" />
+          <text className="tick" x="0" y="224" textAnchor="start">
+            1
+          </text>
+          <line className="grid" x1="17.4%" x2="17.4%" y1="18" y2="204" />
+          <text className="tick" x="17.4%" y="224" textAnchor="middle">
+            10
+          </text>
+          <line className="grid" x1="34.9%" x2="34.9%" y1="18" y2="204" />
+          <text className="tick" x="34.9%" y="224" textAnchor="middle">
+            100
+          </text>
+          <line className="grid" x1="52.3%" x2="52.3%" y1="18" y2="204" />
+          <text className="tick" x="52.3%" y="224" textAnchor="middle">
+            1,000
+          </text>
+          <line className="grid" x1="69.8%" x2="69.8%" y1="18" y2="204" />
+          <text className="tick" x="69.8%" y="224" textAnchor="middle">
+            10,000
+          </text>
+          <text className="lab" x="0" y="14">
+            Finance report
+          </text>
+          <rect className="bar-b" x="0" y="22" width="71.1%" height="14" rx="2" />
+          <text x="71.1%" dx="8" y="33">
+            12,000+
+          </text>
+          <rect className="bar-a" x="0" y="40" width="16.6%" height="14" rx="2" />
+          <text x="16.6%" dx="8" y="51">
+            about 9
+          </text>
+          <text className="lab" x="0" y="86">
+            Payment report
+          </text>
+          <rect className="bar-b" x="0" y="94" width="64.5%" height="14" rx="2" />
+          <text x="64.5%" dx="8" y="105">
+            5,000+
+          </text>
+          <rect className="bar-a" x="0" y="112" width="20.0%" height="14" rx="2" />
+          <text x="20.0%" dx="8" y="123">
+            about 14
+          </text>
+          <text className="lab" x="0" y="158">
+            Sales report
+          </text>
+          <rect className="bar-b" x="0" y="166" width="46.6%" height="14" rx="2" />
+          <text x="46.6%" dx="8" y="177">
+            469
+          </text>
+          <rect className="bar-a" x="0" y="184" width="5.3%" height="14" rx="2" />
+          <text x="5.3%" dx="8" y="195">
+            2
+          </text>
+        </Chart>
       </Section>
 
       <Section title="What I'd do differently">

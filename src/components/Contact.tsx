@@ -12,10 +12,10 @@ export function ProfileLinks({ withEmail = false }: { withEmail?: boolean }) {
       <a className="btn" href={LINKS.cvPdf}>
         Download CV
       </a>
-      <a className="btn" href={LINKS.linkedin} rel="me noopener">
+      <a className="btn" href={LINKS.linkedin} rel="me">
         LinkedIn
       </a>
-      <a className="btn" href={LINKS.github} rel="me noopener">
+      <a className="btn" href={LINKS.github} rel="me">
         GitHub
       </a>
     </div>

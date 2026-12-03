@@ -2,7 +2,7 @@ import type { CaseCard } from '../content/cases'
 
 export function Chips({ tags }: { tags: string[] }) {
   return (
-    <ul className="chips" aria-label="Tags">
+    <ul className="chips">
       {tags.map((t) => (
         <li className="chip" key={t}>
           {t}
@@ -34,7 +34,12 @@ export function WorkCard({ c, index }: { c: CaseCard; index: number }) {
       <details className="more">
         <summary>
           <span className="chev" aria-hidden="true"></span>
-          <span className="lbl">Show details</span>
+          <span className="lbl-show">
+            Show details<span className="vh">: {c.title}</span>
+          </span>
+          <span className="lbl-hide">
+            Hide details<span className="vh">: {c.title}</span>
+          </span>
         </summary>
         <div className="more-body">
           <div>

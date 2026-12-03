@@ -34,10 +34,17 @@ function startInk() {
   const host = document.querySelector<HTMLElement>('[data-ink]')
   const canvas = host?.querySelector<HTMLCanvasElement>('canvas.ink')
   if (!host || !canvas) return
-  import('./ink-field').then(({ startInkField }) => {
-    startInkField(canvas, host)
-    host.classList.add('ink-on')
-  })
+  // Respect the browser's data-saver setting: the static hero is complete without the field.
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+  if (conn?.saveData) return
+  import('./ink-field')
+    .then(({ startInkField }) => {
+      startInkField(canvas, host)
+      host.classList.add('ink-on')
+    })
+    .catch(() => {
+      // The field is decorative; if the chunk fails to load the page stays as it is.
+    })
 }
 
 function whenIdle(fn: () => void) {

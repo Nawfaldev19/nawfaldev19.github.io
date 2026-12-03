@@ -2,17 +2,28 @@
 // "- " lists, **bold**, *em* and [links](url). Everything is HTML-escaped first.
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
+// Allowed link targets: http(s), mailto and site-relative paths (not protocol-relative "//host").
+const SAFE_HREF = /^(https?:|mailto:|\/(?!\/))/
+const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g
+
+const emphasis = (s) =>
+  s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>')
+
+// Emphasis applies to plain text and link labels only, never inside an href.
 function inline(text) {
-  return esc(text)
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
-      const safe = /^(https?:|mailto:|\/)/.test(href) ? href : '#'
-      return `<a href="${safe}">${label}</a>`
-    })
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>')
+  const src = esc(text)
+  let out = ''
+  let last = 0
+  for (const m of src.matchAll(LINK)) {
+    out += emphasis(src.slice(last, m.index))
+    const href = SAFE_HREF.test(m[2]) ? m[2] : '#'
+    out += `<a href="${href}">${emphasis(m[1])}</a>`
+    last = m.index + m[0].length
+  }
+  return out + emphasis(src.slice(last))
 }
 
-export function markdownToHtml(md, { shiftHeadings = 0 } = {}) {
+export function markdownToHtml(md) {
   const out = []
   let para = []
   let list = null
@@ -30,7 +41,7 @@ export function markdownToHtml(md, { shiftHeadings = 0 } = {}) {
     if (h) {
       flushPara()
       flushList()
-      const lvl = Math.min(6, h[1].length + shiftHeadings)
+      const lvl = h[1].length
       out.push(`<h${lvl}>${inline(h[2])}</h${lvl}>`)
     } else if (/^\s*[-*]\s+/.test(line)) {
       flushPara()

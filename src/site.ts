@@ -7,7 +7,6 @@ export const LINKS = {
   linkedin: 'https://www.linkedin.com/in/nawfal-imran-886b13218/',
   github: 'https://github.com/Nawfaldev19',
   cvPdf: '/cv/Nawfal-Imran-CV.pdf',
-  builders: '/builders/',
 } as const
 export const OG_IMAGE = '/og.png'
 

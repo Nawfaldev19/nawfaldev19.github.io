@@ -92,3 +92,33 @@ export function Engineers({ children }: { children: ReactNode }) {
     </details>
   )
 }
+
+/** Static inline SVG chart. x positions use percentages so the text keeps its size at any width. */
+export function Chart({
+  label,
+  height,
+  legend = true,
+  caption,
+  children,
+}: {
+  label: string
+  height: number
+  /** Show the Before/After colour key (off when the rows are already labelled Before/After). */
+  legend?: boolean
+  caption: ReactNode
+  children: ReactNode
+}) {
+  return (
+    <figure className="chart">
+      {legend ? (
+        <p className="chart-key" aria-hidden="true">
+          <span className="key key-b"></span>Before <span className="key key-a"></span>After
+        </p>
+      ) : null}
+      <svg role="img" aria-label={label} width="100%" height={height}>
+        {children}
+      </svg>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  )
+}

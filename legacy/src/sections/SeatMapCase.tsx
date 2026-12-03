@@ -16,8 +16,8 @@ const FACTS = [
   { k: '5', v: 'element kinds: sections with curved rows, standing zones, décor objects, text, section groups' },
   { k: '40 × 30 × 40', v: 'sections × rows × seats at most, with a warning above 3,000 seats' },
   { k: '5,760', v: 'seats in the stress test' },
-  { k: '143', v: 'package tests passing' },
-  { k: '≈ 2/3', v: 'of the organiser dashboard and the check-in app written by me' },
+  { k: '40', v: 'unit tests I wrote for the map model' },
+  { k: '≈ 86%', v: 'of the organiser app written by me' },
 ];
 
 export function SeatMapCase() {

@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 
-// The three flagship cards, from case-tixters.md, case-report-performance.md and
-// case-diagram-editor.md ("Card (Home)" and "Show details (Home, collapsed)").
+// The three flagship case studies: the home card, its collapsed details and the case-page header.
 export type CaseCard = {
   slug: string
   path: string
@@ -88,7 +87,7 @@ export const editors: CaseCard = {
       <strong>Under 10 → 40–56 fps</strong> when editing large diagrams, measured with React Scan
     </>
   ),
-  tags: ['React Flow', 'Konva', 'React performance', 'TypeScript'],
+  tags: ['React Flow', 'React performance', 'TypeScript'],
   problem:
     'Clinical teams build care pathways as diagrams in this editor. Large diagrams ran below 10 fps, and a breaking major version of the diagram library touched the app, a shared library and a viewer inside the hospital EHR at once.',
   did: [

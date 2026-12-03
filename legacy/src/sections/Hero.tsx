@@ -56,20 +56,7 @@ export function Hero() {
           </ul>
         </div>
 
-        {/* PHOTO PLACEHOLDER: replace with <img src="/photo.jpg" width="320" height="400" alt="Nawfal Imran" /> (4:5). */}
-        <div className="photo-slot" role="img" aria-label="Photo placeholder">
-          <svg viewBox="0 0 320 400" aria-hidden="true" className="photo-slot__svg">
-            <rect className="d-line" x="0.5" y="0.5" width="319" height="399" />
-            <path className="d-line d-faint" d="M0 0 L320 400 M320 0 L0 400" />
-            <circle className="d-line" cx="160" cy="200" r="36" />
-            <path className="d-line d-accent-stroke" d="M160 148 V252 M108 200 H212" />
-            <path className="d-line" d="M16 380 H304 M16 376 V384 M304 376 V384" />
-          </svg>
-          <span className="photo-slot__label mono-label">Photo · TBD</span>
-          <span className="photo-slot__dim mono-label" aria-hidden="true">
-            4 : 5
-          </span>
-        </div>
+        <img className="photo-slot" src="/img/photo.jpg" width="320" height="320" alt="Nawfal Imran" style={{ objectFit: 'cover', borderRadius: '50%', aspectRatio: '1 / 1', maxWidth: 240 }} />
       </div>
 
       <FigureFrame

@@ -39,7 +39,8 @@ npm run preview   # serves dist/ on port 4180
 | `src/site.ts` | Links, email and site URL |
 | `src/content/cases.tsx` | The three flagship cards (also used in case-page headers) |
 | `src/components/` | Document shell (head, meta, OG, JSON-LD), header, footer, cards, case-page parts |
-| `src/theme/ink-field.source.js` | The approved Ink Field prototype (reference only; adapted in `src/client/ink-field.ts`) |
+| `src/client/` | The home page's vanilla module and the Ink Field canvas |
+| `src/styles/site.css` | The one stylesheet, including self-hosted latin-subset fonts from `@fontsource-variable` |
 | `scripts/` | Vite configs, prerender, dev server, a tiny Markdown renderer for the CV |
 
 ## Deploy

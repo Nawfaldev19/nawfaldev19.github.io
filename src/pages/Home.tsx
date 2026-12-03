@@ -3,15 +3,10 @@ import { Chips, WorkCard } from '../components/WorkCard'
 import { ProfileLinks } from '../components/Contact'
 import { EMAIL, LINKS, NAME } from '../site'
 
-// Copy from home.md (v2, 2026-12-03).
-
 const proof = [
   { big: 'About 11× faster', small: 'A finance report: 12,000+ database queries down to about 9' },
-  { big: '500+ merged PRs', small: 'containing my work, on a healthcare platform serving 1M+ patient lives' },
-  {
-    big: '3 human approval gates',
-    small: 'scope, go and ready, in the AI delivery workflow I designed and run; 50+ tickets so far',
-  },
+  { big: '350+ merged PRs', small: 'on a healthcare platform serving 1M+ patient lives' },
+  { big: '1 release', small: '3 codebases upgraded to React Flow 12 on the same day' },
 ]
 
 const moreWork: { title: string; text: string; tags: string[]; href?: string }[] = [
@@ -22,7 +17,7 @@ const moreWork: { title: string; text: string; tags: string[]; href?: string }[]
   },
   {
     title: 'Mobile discovery and prototype.',
-    text: "At the company's request I compared 9 mobile stacks, narrowed 122 design variations to 44, built a 56-component design system and a clickable prototype of every admin screen, then checked it with a 29-rule release gate: 0 broken interactions in 4,834 automated taps. Not adopted yet.",
+    text: "At the company's request I compared 9 mobile stacks and built a clickable prototype of every admin screen on a 56-component design system, checked by an automated release gate. Not adopted yet.",
     tags: ['Mobile UX', 'design systems', 'Playwright'],
   },
   {
@@ -45,7 +40,7 @@ const aiWork = [
   },
   {
     title: 'Humans at the gates.',
-    text: "My workflow runs six roles per ticket and stops for human approval at three gates: scope, go (before any code is written) and ready (before I push). It has handled 50+ tickets, and the company's principal engineer approved it for use.",
+    text: "My workflow runs six roles per ticket and stops for human approval at three gates: scope, go (before any code is written) and ready (before I push). It has handled 50+ tickets.",
   },
   {
     title: 'Rules the agents follow.',
@@ -83,7 +78,7 @@ function SectionHead({ id, label, title }: { id: string; label: string; title: s
 export function Home() {
   return (
     <main id="main" tabIndex={-1}>
-      <section className="hero-band" id="top" aria-labelledby="hero-h" data-ink>
+      <section className="hero-band" aria-labelledby="hero-h" data-ink>
         <canvas className="ink" aria-hidden="true"></canvas>
         <div className="wrap hero">
           <div className="hero-main">
@@ -111,7 +106,7 @@ export function Home() {
             </p>
             <ProfileLinks withEmail />
           </div>
-          <ul className="proof" aria-label="Proof">
+          <ul className="proof">
             {proof.map((p) => (
               <li className="tile" key={p.big}>
                 <span className="tile-big">{p.big}</span>
@@ -171,7 +166,7 @@ export function Home() {
             </p>
           </div>
           <div className="r">
-            <h2 id="with-h">Working with me</h2>
+            <h2>Working with me</h2>
             <div className="faqs">
               {faq.map((f) => (
                 <details className="faq" key={f.q}>

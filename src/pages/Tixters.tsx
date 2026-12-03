@@ -1,7 +1,6 @@
 import { tixters } from '../content/cases'
 import { CaseLayout, Engineers, Figure, RoleList, Section } from '../components/Case'
 
-// Copy from case-tixters.md ("Page"), v2 2026-12-03.
 export function Tixters() {
   return (
     <CaseLayout c={tixters}>
@@ -21,12 +20,12 @@ export function Tixters() {
             ['Title', 'Lead developer, on a small team (2–4 developers), June 2025 to present.'],
             [
               'Mine',
-              "the product calls, the rebuild's design and specs, about 86% of the organiser app, 98% of the door app, about three-quarters of the admin app, the seat-map engine, and backend features for my own work (16% of backend lines). I was the product owner's direct contact (my statement).",
+              "the product calls, the rebuild's design and specs, about 86% of the organiser app, 98% of the door app, about three-quarters of the admin app, the seat-map engine, and backend features for my own work (16% of backend lines). I worked directly with the product owner.",
             ],
             ['Shared', 'manual deploys.'],
             [
               'Not mine',
-              "most of the Rails backend, including the money handling and the rebuild's server side, the server setup and the package's packaging and release setup.",
+              "most of the Rails backend, including the money handling and the rebuild's server side, the server setup and the package's build setup.",
             ],
           ]}
         />
@@ -69,8 +68,8 @@ export function Tixters() {
 
         <h3>2. Design: the June 2026 rebuild.</h3>
         <p>
-          I designed and specified it: ticket tiers, the fee display, a ~1,500-line product spec, a seating-layout spec
-          and a 594-line QA plan, written with AI. I built a playground prototype and showed it to the product owner;
+          I designed and specified it: ticket tiers, the fee display, a product spec, a seating-layout spec and a QA
+          plan, written with AI. I built a playground prototype and showed it to the product owner;
           the wizard's step and publish rules came from it.
         </p>
 
@@ -78,7 +77,7 @@ export function Tixters() {
         <p>
           I built the rebuild's organiser side and the seat-map engine, through three generations: grid, SVG, then
           Konva canvas. It became the shared package behind the admin builder, organiser seating and the buyer seat
-          picker. I stress-tested it with a 5,760-seat venue (self-reported) and wrote 40 unit tests for its map model.
+          picker. I stress-tested it with a 5,760-seat venue and wrote 40 unit tests for its map model.
         </p>
 
         <Figure name="01-organiser-dashboard" alt="The organiser dashboard, showing a list of demo events with filters.">
@@ -100,7 +99,7 @@ export function Tixters() {
           Ticket holders plan around a venue, a time and a seat. The server first froze the whole event on publish.
           That blocked fixing a typo or adding a tier. My call: only venue, time and seating lock; everything else stays
           editable, and each locked field says why. I turned the existing full freeze into a field-level allowlist,
-          with a 325-line rules test.
+          with a rules test.
         </p>
         <Figure
           name="02-event-wizard-seating"
@@ -126,7 +125,7 @@ export function Tixters() {
             engine.
           </li>
           <li>
-            <strong>Status:</strong> live, used by real organisers (self-reported).
+            <strong>Status:</strong> live at tixters.com with real organisers.
           </li>
         </ul>
         <Figure name="03-door-check-in" alt="The door check-in screen, with a QR scanner beside the guest list.">

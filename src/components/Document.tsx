@@ -15,13 +15,12 @@ export type PageMeta = {
 
 export type Assets = {
   css: string[]
+  /** Font files to preload (woff2). */
+  preload: string[]
   /** Module scripts for this page (home only). */
   js: string[]
   buildDate: string
 }
-
-const FONTS =
-  'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap'
 
 export function Document({ meta, assets, children }: { meta: PageMeta; assets: Assets; children: ReactNode }) {
   const url = abs(meta.path)
@@ -36,9 +35,9 @@ export function Document({ meta, assets, children }: { meta: PageMeta; assets: A
         <meta name="theme-color" content="#090C13" />
         <meta name="color-scheme" content="dark" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link rel="stylesheet" href={FONTS} />
+        {assets.preload.map((href) => (
+          <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="" />
+        ))}
         {assets.css.map((href) => (
           <link key={href} rel="stylesheet" href={href} />
         ))}

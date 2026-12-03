@@ -1,6 +1,6 @@
 // Prerender: render every route of the SSR build to static HTML in dist/, then write
 // sitemap.xml and robots.txt. Run after the client and SSR builds.
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { markdownToHtml } from './md.mjs'
@@ -23,12 +23,19 @@ const homeEntry = file('src/client/home.ts')
 const css = ['/' + cssEntry.file]
 const buildDate = process.env.VITE_BUILD_DATE || new Date().toISOString().slice(0, 10)
 
-// CV text placed by the main session in public/cv/cv-content.md (optional; placeholder if absent).
+// Preload the display font's latin file (used by every page's headings).
+const displayFont = readdirSync(join(dist, 'assets')).find((f) =>
+  /^bricolage-grotesque-latin-opsz-normal-.*\.woff2$/.test(f),
+)
+if (!displayFont) throw new Error('Display font file not found in dist/assets')
+const preload = ['/assets/' + displayFont]
+
+// CV text from public/cv/cv-content.md (optional; the page falls back to a PDF link if absent).
 const cvMdPath = join(root, 'public', 'cv', 'cv-content.md')
 const cvBody = existsSync(cvMdPath) ? markdownToHtml(readFileSync(cvMdPath, 'utf8')) : undefined
 
 for (const route of routes) {
-  const assets = { css, js: route.homeScript ? ['/' + homeEntry.file] : [], buildDate }
+  const assets = { css, preload, js: route.homeScript ? ['/' + homeEntry.file] : [], buildDate }
   const html = render(route, assets, { cvBody })
   const out = join(dist, route.file)
   mkdirSync(dirname(out), { recursive: true })
@@ -39,7 +46,7 @@ for (const route of routes) {
 const SITE = 'https://nawfaldev19.github.io'
 const urls = routes
   .filter((r) => r.inSitemap)
-  .map((r) => `  <url><loc>${SITE}${r.meta.path}</loc><lastmod>${buildDate}</lastmod></url>`)
+  .map((r) => `  <url><loc>${SITE}${r.meta.path}</loc></url>`)
   .join('\n')
 writeFileSync(
   join(dist, 'sitemap.xml'),

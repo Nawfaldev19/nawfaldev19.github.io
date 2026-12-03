@@ -24,6 +24,7 @@ const server = createHttpServer((req, res) => {
       const cvBody = existsSync(cvMd) ? markdownToHtml(readFileSync(cvMd, 'utf8')) : undefined
       const assets = {
         css: ['/src/styles/site.css'],
+        preload: [],
         js: route.homeScript ? ['/@vite/client', '/src/client/home.ts'] : ['/@vite/client'],
         buildDate: new Date().toISOString().slice(0, 10),
       }

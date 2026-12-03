@@ -18,7 +18,7 @@ Full-stack developer who takes products from idea to production: design, build a
 
 2023 – present · in production · 1M+ patient lives, 30–45 physician organisations, viewer embedded in Epic (platform figures)
 
-- Was the platform's lead earlier, and reviewer and lead over its diagram-editor area from Oct 2025 to May 2026. I still review frontend and backend pull requests. Directed and reviewed work by a developer I supervised, including the editor's undo and redo. 500+ merged pull requests contain my work across four codebases.
+- Was the platform's lead earlier, and reviewer and lead over its diagram-editor area from Oct 2025 to May 2026. I still review frontend and backend pull requests. Directed and reviewed work by a developer I supervised, including the editor's undo and redo. 350+ merged pull requests of mine across four codebases.
 - Planned and shipped the React Flow 11→12 upgrade of the diagram editor, the shared component library and the EHR-embedded viewer: about 200 files, released in all three codebases on the same day.
 - Took large-diagram editing from under 10 to 40–56 fps, measured with React Scan on the production editor, by memoising node parts, narrowing Zustand store selectors and moving alignment guides out of the main render path.
 - Built much of the editor's interaction layer: 10+ node types with custom shapes and content, editable connectors that became the default type, step and floating connectors, freehand drawing and layers, and alignment guides that only scan nodes in the viewport. Split the largest editor components into containers, hooks and small views in behaviour-preserving refactors, and did an accessibility and keyboard pass.
@@ -47,7 +47,7 @@ Mar – May 2026 · shipped · alongside the senior developer, AI-assisted (Curs
 
 2026 · designed and run by me
 
-- Designed a multi-agent Claude Code workflow that I run on my tickets: six roles per ticket (orchestrator, scope-gatherer, cold plan reviewer, implementer, cold code reviewer, tester) and three human approval gates (scope, go, ready). It has handled 50+ tickets, and it never pushes: I push by hand. Approved for use by the company's principal engineer.
+- Designed a multi-agent Claude Code workflow that I run on my tickets: six roles per ticket (orchestrator, scope-gatherer, cold plan reviewer, implementer, cold code reviewer, tester) and three human approval gates (scope, go, ready). It has handled 50+ tickets, and it never pushes: I push by hand.
 - Moved must-never rules from prompts into hooks and scripts (blocked pushes, secret and schema edits, unsafe database commands) and ran tickets in parallel, isolated workspaces with their own clones, ports and databases.
 - The workflow grew out of an AI test-case generation agent I prototyped on the healthcare platform; the team built its test-automation tooling on its approach.
 
