@@ -176,6 +176,11 @@ export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () 
   const used: number[] = []
 
   const M = 60 // particles extend this far past the canvas edge
+  // Background calm: overall stroke opacity, time scale and ring push, tuned so the field
+  // sits behind text without competing with it.
+  const INTENSITY = 0.5
+  const SPEED = 0.6
+  const PUSH = 0.11
   let W = 0, H = 0, K = 1, parts: Particle[] = []
   let raf = 0, last = 0, clock = 0
   let visible = !document.hidden, onScreen = true, stopped = false
@@ -235,7 +240,7 @@ export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () 
     const R = (0.175 + 0.03 * Math.sin(t) + 0.02 * Math.cos(3 * t)) * K
     const w1 = 0.006 * K, w2 = 0.107 * K, tt = t * 0.5
     const kS = ease(0.2, f), kV = ease(0.5, f), kP = ease(0.2, f)
-    const size0 = 1.49 * (W / 1440)
+    const size0 = 1.25 * (W / 1440)
     const rx = ring.x, ry = ring.y
 
     for (let i = 0; i < parts.length; i++) {
@@ -254,13 +259,13 @@ export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () 
       let b = smooth(R - 2 * w2, R, hd) - smooth(R, R + w2, d2)
       b = b > 0 ? b * b * b : 0
       const cc = 1 - smooth(R, R + w2, hd)
-      const idle = 0.6 * Math.pow((noise(nx * 2, ny * 2, t * 0.25) + 1.5) / 2, 2)
+      const idle = 0.45 * Math.pow((noise(nx * 2, ny * 2, t * 0.25) + 1.5) / 2, 2)
       const target = a + 3 * b + 0.4 * cc + 0.5 * cc * noise(nx * 30, ny * 30, t * 0.5) + idle
 
       p.s += (target - p.s) * kS
       p.v += (0.5 * p.s - p.v) * kV
 
-      const push = 0.19 * Math.pow(b, 0.75)
+      const push = PUSH * Math.pow(b, 0.75)
       p.x += (bx + push * (bx - rx) - p.x) * kP
       p.y += (by + push * (by - ry) - p.y) * kP
       if (p.x < -20 || p.y < -20 || p.x > W + 20 || p.y > H + 20) continue
@@ -298,7 +303,7 @@ export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () 
       const ci = (key / (WIDTHS * ALPHAS)) | 0 // ei * HUES + hi
       const ei = (ci / HUES) | 0
       c.strokeStyle = palette[ci]
-      c.globalAlpha = ((ai + 1) / ALPHAS) * (0.55 + (0.45 * ei) / (ENERGY - 1))
+      c.globalAlpha = INTENSITY * ((ai + 1) / ALPHAS) * (0.55 + (0.45 * ei) / (ENERGY - 1))
       c.lineWidth = (wi + 4) / 4
       const list = segs[key]
       const n = counts[key]
@@ -328,7 +333,7 @@ export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () 
     if (last && now - last < minFrameMs) return
     const dt = Math.min(0.1, (now - (last || now)) / 1000)
     last = now
-    clock += dt
+    clock += dt * SPEED
     step(Math.min(6, dt * 60) || 1)
   }
 
