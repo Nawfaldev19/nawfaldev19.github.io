@@ -1,0 +1,208 @@
+import { tixters } from '../content/cases'
+import { CaseLayout, Engineers, Figure, RoleList, Section } from '../components/Case'
+
+// Copy from case-tixters.md ("Page"), v2 2026-12-03.
+export function Tixters() {
+  return (
+    <CaseLayout c={tixters}>
+      <Section title="In one line">
+        <p className="lede">
+          Our small team took Tixters from idea to a live ticketing platform. I made the product calls, designed and
+          specified the rebuild, and built most of the three staff-facing apps.
+        </p>
+        <p>
+          Live at <a href="https://tixters.com">tixters.com</a>.
+        </p>
+      </Section>
+
+      <Section title="My role">
+        <RoleList
+          rows={[
+            ['Title', 'Lead developer, on a small team (2–4 developers), June 2025 to present.'],
+            [
+              'Mine',
+              "the product calls, the rebuild's design and specs, about 86% of the organiser app, 98% of the door app, about three-quarters of the admin app, the seat-map engine, and backend features for my own work (16% of backend lines). I was the product owner's direct contact (my statement).",
+            ],
+            ['Shared', 'manual deploys.'],
+            [
+              'Not mine',
+              "most of the Rails backend, including the money handling and the rebuild's server side, the server setup and the package's packaging and release setup.",
+            ],
+          ]}
+        />
+      </Section>
+
+      <Section title="The problem">
+        <p>
+          Organisers needed one place to create an event, sell tickets, check people in and get paid. The first version
+          had one flat price per event and a seat map outside event creation. They also needed to fix a live event
+          without breaking plans for people who already had tickets.
+        </p>
+      </Section>
+
+      <Section title="What I did">
+        <h3>1. Idea: my product calls.</h3>
+        <ul>
+          <li>
+            <strong>A live-event lock list</strong> (below).
+          </li>
+          <li>
+            <strong>"The builder is layout and zones only":</strong> the seat map holds no prices, tiers or capacity.
+          </li>
+          <li>
+            <strong>All-in or itemised fees,</strong> with an option for the organiser to absorb the fee.
+          </li>
+          <li>
+            <strong>Hold vs book.</strong> A hold reserves seats for the organiser's own use and creates no ticket. A
+            booking reserves seats for a customer, creates a ticket and sends it to them directly.
+          </li>
+          <li>
+            <strong>Edit after publish.</strong>
+          </li>
+          <li>
+            <strong>No discounts</strong> in event creation, to keep the first version simple.
+          </li>
+          <li>
+            <strong>Vite + React</strong> over the Next.js template.
+          </li>
+        </ul>
+
+        <h3>2. Design: the June 2026 rebuild.</h3>
+        <p>
+          I designed and specified it: ticket tiers, the fee display, a ~1,500-line product spec, a seating-layout spec
+          and a 594-line QA plan, written with AI. I built a playground prototype and showed it to the product owner;
+          the wizard's step and publish rules came from it.
+        </p>
+
+        <h3>3. Build.</h3>
+        <p>
+          I built the rebuild's organiser side and the seat-map engine, through three generations: grid, SVG, then
+          Konva canvas. It became the shared package behind the admin builder, organiser seating and the buyer seat
+          picker. I stress-tested it with a 5,760-seat venue (self-reported) and wrote 40 unit tests for its map model.
+        </p>
+
+        <Figure name="01-organiser-dashboard" alt="The organiser dashboard, showing a list of demo events with filters.">
+          Figure 1. The organiser dashboard (my redesign). Demo data.
+        </Figure>
+        <Figure name="04-venue-builder-konva" alt="The Konva venue builder, showing a seated venue layout being edited.">
+          Figure 2. The canvas venue builder. Demo data.
+        </Figure>
+
+        <h3>4. Ship.</h3>
+        <p>
+          I authored 104 of the project's 206 merged pull requests and created 31 of its 103 test files. Before a
+          release I reported 17 bugs; the backend developer closed 12 and I closed the last 4.
+        </p>
+      </Section>
+
+      <Section title="The judgment call">
+        <p>
+          Ticket holders plan around a venue, a time and a seat. The server first froze the whole event on publish.
+          That blocked fixing a typo or adding a tier. My call: only venue, time and seating lock; everything else stays
+          editable, and each locked field says why. I turned the existing full freeze into a field-level allowlist,
+          with a 325-line rules test.
+        </p>
+        <Figure
+          name="02-event-wizard-seating"
+          alt="The event wizard's seating step, with the seat map locked on a live event and a note explaining why."
+        >
+          Figure 3. The wizard's seating step on a live event, locked with its reason. Demo data.
+        </Figure>
+      </Section>
+
+      <Section title="What changed">
+        <ul>
+          <li>
+            <strong>Pricing:</strong> before, one flat price per event. Now, ticket tiers with all-in or itemised fees.
+          </li>
+          <li>
+            <strong>Seating:</strong> before, outside event creation. Now a step in the event wizard.
+          </li>
+          <li>
+            <strong>Live events:</strong> before, fully frozen. Now only venue, time and seating lock.
+          </li>
+          <li>
+            <strong>One engine:</strong> venue building, organiser seating and the buyer seat picker share one seat-map
+            engine.
+          </li>
+          <li>
+            <strong>Status:</strong> live, used by real organisers (self-reported).
+          </li>
+        </ul>
+        <Figure name="03-door-check-in" alt="The door check-in screen, with a QR scanner beside the guest list.">
+          Figure 4. Door check-in (my app): scanner beside the guest list. Demo data.
+        </Figure>
+      </Section>
+
+      <Section title="What I'd do differently">
+        <p>
+          I'd record the result of the 5,760-seat stress test. I ran it but wrote no number down, so I can show the
+          method, not the outcome.
+        </p>
+      </Section>
+
+      <Engineers>
+        <ul>
+          <li>
+            <strong>Stack:</strong> three React single-page apps (organiser, admin, door) built with Vite, each talking
+            to one Rails 7.2 backend over GraphQL through Apollo Client. MUI 7 for UI.
+          </li>
+          <li>
+            <strong>Why Vite + React:</strong> I scaffolded the organiser app on Vite instead of the Next.js template,
+            then moved it from REST to GraphQL while features kept shipping.
+          </li>
+          <li>
+            <strong>Seat-map engine (Konva / react-konva):</strong>
+            <ul>
+              <li>
+                a level-of-detail state machine: sections draw as blocks when zoomed out and as seats when zoomed in,
+                with section groups as a coarser tier;
+              </li>
+              <li>discrete states with hysteresis instead of a continuous zoom crossfade;</li>
+              <li>
+                the view lives in a ref with imperative layer redraws, so panning doesn't re-render React per seat, and
+                only one overlay layer listens for events;
+              </li>
+              <li>snapshot undo with gesture coalescing, so one drag or paint stroke is one undo step;</li>
+              <li>a versioned save format with stable seat ids, reused by row and seat position;</li>
+              <li>rendering, editing and viewing in separate modules, with the maths in pure functions;</li>
+              <li>a device pixel ratio cap, a warning above 3,000 seats and a 48,000-seat generator cap.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Rebuild method:</strong> I froze the SVG builder as the reference, wrote a 572-line spec of its
+            behaviour, and rebuilt it on canvas in logged parity steps.
+          </li>
+          <li>
+            <strong>Tests:</strong> 40 unit tests on the map model (group mutations, id integrity, labels, resize maths,
+            serialisation).
+          </li>
+          <li>
+            <strong>Package versions:</strong> I released v0.6.2, v0.6.3 and v0.7.0, and added an install guard that
+            fails dev and build when the installed version differs from the pinned one.
+          </li>
+          <li>
+            <strong>Live-event allowlist:</strong> fail-closed, so a new field is locked unless it's added on purpose;
+            values are compared, so re-sent unchanged fields pass.
+          </li>
+          <li>
+            <strong>Wizard saves:</strong> every save re-reads the server's answer, and a refused save keeps the wizard
+            on screen, so organisers never see a false "Saved".
+          </li>
+          <li>
+            <strong>AI agents:</strong> I wrote the agent guideline files for the organiser, admin and door apps
+            (commands, architecture, domain rules, a merge gate). 158 of my 167 commits from June to September 2026 carry
+            an AI co-author line, built from my written plans. I approved commits and did the browser QA myself.
+          </li>
+        </ul>
+      </Engineers>
+
+      <Section title="Confidentiality note">
+        <p className="note">
+          Screens use demo data only, taken from my own product documentation and demo video. Usage and business figures
+          stay private. Teammates appear by role only.
+        </p>
+      </Section>
+    </CaseLayout>
+  )
+}

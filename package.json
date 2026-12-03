@@ -4,10 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "node scripts/dev.mjs --port 4180",
+    "build": "tsc -b && vite build --config scripts/vite.client.config.ts && vite build --config scripts/vite.ssr.config.ts && node scripts/prerender.mjs && vite build --config legacy/vite.config.ts",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview --config scripts/vite.client.config.ts --port 4180 --strictPort"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.0",

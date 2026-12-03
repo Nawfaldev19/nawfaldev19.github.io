@@ -1,0 +1,211 @@
+import { editors } from '../content/cases'
+import { CaseLayout, Engineers, Figure, RoleList, Section } from '../components/Case'
+
+// Copy from case-diagram-editor.md ("Page"), v2 2026-12-03.
+export function Editors() {
+  return (
+    <CaseLayout c={editors}>
+      <Section title="In one line">
+        <p className="lede">
+          I planned and shipped a major upgrade of a production diagram editor across three codebases in one release, and
+          made large diagrams usable again.
+        </p>
+      </Section>
+
+      <Section title="My role">
+        <RoleList
+          rows={[
+            [
+              'Title',
+              "Senior Full Stack Developer at DeltaLabs, 2023 to present. I was the platform's lead earlier, and I still review frontend and backend pull requests.",
+            ],
+            ['Team', 'a core team of 6–10 engineers.'],
+            ['Oct 2025 to May 2026', 'I was reviewer and lead over the editor area.'],
+            [
+              'Mine',
+              'the upgrade plan and the upgrade; 10+ node types (my statement); much of the node layer; connectors, alignment guides and drawing tools; the fps work; 17 refactors that split up the editor; a version-restore fix; link-based access and a search-leak fix.',
+            ],
+            [
+              'Shared',
+              'undo/redo, which I directed and reviewed (a developer I supervised built it); version history and PDF export, which I extended.',
+            ],
+            ['Not mine', "the editor's original design (it pre-dated me) and the platform's multi-tenant API."],
+          ]}
+        />
+      </Section>
+
+      <Section title="The problem">
+        <p>
+          The platform turns medical guidelines into visual decision support. Authors build pathways in the editor, and
+          clinicians read them in the web app, through share links and in a read-only viewer inside the hospital EHR
+          (Epic).
+        </p>
+        <p>
+          Two things were in the way. Editing large diagrams dropped below 10 fps. And the diagram library had a breaking
+          major release that the app, the shared component library and the EHR viewer all depended on.
+        </p>
+      </Section>
+
+      <Section title="What I did">
+        <ul>
+          <li>
+            <strong>The upgrade.</strong> I planned it, moved about 200 files to immutable state updates and new types,
+            and prepared all three codebases together. All three released on the same day (late 2024). I fixed the viewer
+            follow-ups after.
+          </li>
+          <li>
+            <strong>Speed.</strong> I profiled with React Scan and removed the causes of re-renders.
+          </li>
+          <li>
+            <strong>Editor features.</strong> I added 10+ node types with custom shapes and content (my statement), and
+            built much of the node layer. I built editable connectors that became the editor's default connector, then
+            right-angle and floating connectors. I added freehand drawing, layers and rotation for line shapes, and rebuilt
+            the alignment guides.
+          </li>
+          <li>
+            <strong>Clean-up.</strong> I split the largest editor components into containers, hooks and small views in 17
+            refactors that kept behaviour the same (Feb–May 2026). A colleague is co-credited on three.
+          </li>
+          <li>
+            <strong>Fixes and access.</strong> I fixed restoring old versions (May 2026). I designed and built link-based
+            access, shipped across four codebases in five days, and closed a search leak that showed other organisations'
+            content.
+          </li>
+          <li>
+            <strong>Accessibility.</strong> I did an accessibility and keyboard pass on the editor (my statement).
+          </li>
+        </ul>
+      </Section>
+
+      <Section title="The judgment call">
+        <p>
+          I chose the upgrade style by how far a break would spread. The library's types run through all three codebases,
+          so a gradual move would have left them out of step. One coordinated release was the safer cut.
+        </p>
+        <p>For speed, I removed the causes of re-renders instead of tuning nodes one by one.</p>
+      </Section>
+
+      <Section title="What changed">
+        <ul>
+          <li>
+            Large-diagram editing went from under 10 fps to 40–56 fps on the same diagrams, measured with React Scan on
+            the production editor. In production.
+          </li>
+          <li>Three codebases moved to React Flow 12 in one release, with no long freeze. Shipped.</li>
+          <li>500+ merged pull requests contain my work on this platform (May 2023 to May 2026, four codebases).</li>
+          <li>
+            <strong>Platform scale (the platform's figures, not my results):</strong> 1M+ patient lives, 30–45 physician
+            organisations, about 760k lines of code, 450+ database tables, 1,000+ releases.
+          </li>
+        </ul>
+      </Section>
+
+      <Section title="What I'd do differently">
+        <p>I'd save the React Scan recordings before and after, so the result rests on more than my notes.</p>
+      </Section>
+
+      <Engineers>
+        <p>
+          <strong>Codebases.</strong> A Rails + GraphQL API, the main React + TypeScript app with the React Flow editor, a
+          versioned shared component library, and the read-only viewer embedded in the EHR.
+        </p>
+        <p>
+          <strong>React Flow 11 → 12.</strong> In-place node and edge mutations became immutable updates, and node types
+          were retyped for the new typings: about 200 files. The app, the shared library and the viewer were branched and
+          released together. Follow-ups included normalising node data before the engine saw it, which stopped a viewer
+          crash after a library upgrade, with a version pin as a stop-gap.
+        </p>
+        <p>
+          <strong>Rendering (under 10 → 40–56 fps).</strong> Found with React Scan: selection and drag re-rendered the
+          whole diagram, and alignment guides rendered inside the main editor. My techniques (my statement):
+        </p>
+        <ul>
+          <li>
+            memoised node parts (<code>React.memo</code>, <code>useMemo</code>, <code>useCallback</code>) across the
+            editor's 17 node types;
+          </li>
+          <li>narrowed Zustand store selectors so a selection or a drag no longer re-renders the whole diagram;</li>
+          <li>per-node stores;</li>
+          <li>alignment guides moved into their own component, out of the main render path;</li>
+          <li>debounced drag and pan;</li>
+          <li>lazy loading.</li>
+        </ul>
+        <p>
+          <strong>State and structure.</strong> I built and extended the editor's Zustand state. I also broke the editor's
+          components into small parts, and in the parts that re-rendered on every movement I memoised the inner pieces
+          that didn't need to, which fed straight into the speed-up.
+        </p>
+        <p>
+          <strong>Apollo.</strong> I worked deep in Apollo Client's cache: cache policies (key arguments, custom merges,
+          pagination, so paged and search-as-you-type lists replace or merge correctly) and direct cache reads and writes
+          on cached objects by their cache ids.
+        </p>
+        <p>
+          <strong>Version restore fix.</strong> History requests now carry the right content and version ids. Page
+          settings are rebuilt from the published version. The restored nodes and connectors are written into the Apollo
+          draft cache, so the editor's existing autosave persists them, with no new backend mutation.
+        </p>
+        <p>
+          <strong>Connectors.</strong> Draggable, reshapeable connectors (curved, spline and straight; keyboard editing;
+          snapping to handles) became the default connector type. Later: step connectors with right-angle segments and
+          draggable control points, and floating connectors that attach to the nearest side of each node.
+        </p>
+        <p>
+          <strong>Alignment guides.</strong> Rebuilt on a sorted per-axis index that only scans nodes inside the viewport.
+        </p>
+        <p>
+          <strong>Drawing tools.</strong> Freehand drawing, layers, and rotation for line shapes (a colleague built the
+          line shape itself).
+        </p>
+        <p>
+          <strong>Editor decomposition.</strong> 17 behaviour-preserving refactors into containers, hooks and small views:
+          page settings, search drawer, menus, left drawer, media modals, connector options, share menu, footer
+          attachments, node sections and node text. The largest split a roughly 760-line viewer into filter, result and
+          table views, with data loading moved into a hook.
+        </p>
+        <p>
+          <strong>Link-based access.</strong> One access rule, checked by each GraphQL resolver that serves diagram
+          content, lets a signed-out reader with the right link see it without exposing private content.
+        </p>
+        <p>
+          <strong>Search-leak fix.</strong> Every search path now goes through one visibility-scoped finder, so
+          unpublished content and other organisations' content no longer appear. It took two passes.
+        </p>
+        <p>
+          <strong>Undo/redo.</strong> Directed and reviewed: a developer I supervised built it, and the work went through
+          me.
+        </p>
+        <p>
+          <strong>Version history and PDF export.</strong> Extended and fixed, including single-node export and pages cut
+          off for a customer.
+        </p>
+        <p>
+          <strong>Accessibility.</strong> My keyboard and ARIA pass on the editor (my statement), alongside contrast,
+          focus and target-size fixes from a customer accessibility audit.
+        </p>
+      </Engineers>
+
+      <Section title="The same skill on canvas: the Tixters seat map">
+        <p>
+          On Tixters, a live ticketing platform built as a side project with a small team, I built the venue seat-map
+          editor on a Konva canvas. It went through three generations (grid, SVG, then canvas with level of detail that
+          draws seat detail only when you zoom in) and became the shared package behind the admin builder, organiser
+          seating and the buyer seat picker. I stress-tested it with a 5,760-seat venue, and the map model has 40 unit
+          tests. The full story is on <a href="/work/tixters/">the Tixters page</a>.
+        </p>
+        <Figure name="04-venue-builder-konva" alt="The Konva venue builder, showing a seated venue layout being edited.">
+          The Tixters venue builder. Demo data.
+        </Figure>
+      </Section>
+
+      <Section title="Confidentiality note">
+        <p className="note">
+          This work belongs to a client of DeltaLabs, so the client, product and data stay private, and there are no
+          screenshots of that platform. The venue builder image is from Tixters, with demo data. Platform figures describe
+          the platform, not my results. The open-source demos linked from this site are separate clean-room projects that
+          show the same patterns.
+        </p>
+      </Section>
+    </CaseLayout>
+  )
+}

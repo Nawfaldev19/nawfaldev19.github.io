@@ -1,44 +1,47 @@
 # nawfaldev19.github.io
 
-Portfolio of Nawfal Imran, Senior Full Stack Developer (Lahore, UTC+5). One page, drawn like an engineering sheet, with three working figures:
+Portfolio of Nawfal Imran, Senior Full Stack Developer. A static, multi-page site: React renders every page to HTML at build time, and no React code ships to the browser.
 
-- **FIG. 1** – a React Flow graph that restyles the page (theme, accent, motion, density).
-- **FIG. 2** – the same graph on two renderers, FPS measured on your device.
-- **FIG. 3** – the seat-map builder's DOM → SVG → Canvas generations.
+## Routes
 
-## Stack
+| Path | Source |
+|---|---|
+| `/` | `src/pages/Home.tsx` |
+| `/work/tixters/` | `src/pages/Tixters.tsx` |
+| `/work/report-performance/` | `src/pages/ReportPerformance.tsx` |
+| `/work/editors/` | `src/pages/Editors.tsx` |
+| `/cv/` | `src/pages/Cv.tsx` + `public/cv/cv-content.md` (rendered at build) |
+| `/404.html` | `src/pages/NotFound.tsx` |
+| `/builders/` | the old interactive site, built separately from `legacy/` |
 
-Vite, React 19, TypeScript, Zustand, React Flow (`@xyflow/react`), Konva. Fraunces and JetBrains Mono via Fontsource. The figures are lazy-loaded behind static SVG posters, so the first load stays small.
+## How it builds
+
+1. `tsc -b` type-checks.
+2. `vite build --config scripts/vite.client.config.ts`: the stylesheet (`src/styles/site.css`) and the home page's small vanilla module (`src/client/home.ts`: copy-email button + lazily imported Ink Field canvas, `src/client/ink-field.ts`).
+3. `vite build --config scripts/vite.ssr.config.ts`: an SSR bundle of `src/entry-server.tsx` (build-time only).
+4. `node scripts/prerender.mjs`: writes `dist/<route>/index.html`, `sitemap.xml` and `robots.txt`, then deletes build intermediates.
+5. `vite build --config legacy/vite.config.ts`: the old site into `dist/builders/`.
+
+`<details>` handles every "Show details", FAQ item and "How it works (for engineers)", so all text works with no JS.
 
 ## Develop
 
 ```bash
-npm install
-npm run dev        # http://localhost:5173
-npm run build      # type-check + production build into dist/
-npm run preview
+npm run dev       # node scripts/dev.mjs: renders on each request, http://localhost:4180
+npm run build
+npm run preview   # serves dist/ on port 4180
 ```
 
 ## Layout
 
 | Path | What |
 |---|---|
-| `src/sections/` | Page sections (S.00–S.06, footer title block) |
-| `src/components/` | Header, clock, settings tray, figure frame, SVG drawings |
-| `src/content/site.ts` | Copy, links and numbers |
-| `src/store/settings.ts` | Shared settings store (theme, accent, motion, density) |
-| `src/styles/` | `tokens.css` (design tokens) and `global.css` |
-| `src/fig1`, `src/fig2`, `src/fig3` | The three interactive figures |
-
-Settings persist in `localStorage` (`nf-settings`). An inline script in `index.html` applies them before first paint; keep it in sync with `applyToDocument()` in the store.
+| `src/site.ts` | Links, email and site URL |
+| `src/content/cases.tsx` | The three flagship cards (also used in case-page headers) |
+| `src/components/` | Document shell (head, meta, OG, JSON-LD), header, footer, cards, case-page parts |
+| `src/theme/ink-field.source.js` | The approved Ink Field prototype (reference only; adapted in `src/client/ink-field.ts`) |
+| `scripts/` | Vite configs, prerender, dev server, a tiny Markdown renderer for the CV |
 
 ## Deploy
 
-Pushing to `main` runs `.github/workflows/deploy.yml`, which builds and publishes `dist/` to GitHub Pages (set Pages source to "GitHub Actions"). The workflow stamps `VITE_BUILD_DATE`, shown as REV in the footer.
-
-## Before launch
-
-- Export `public/og.svg` to `public/og.png` (1200×630).
-- Replace the photo placeholder in `src/sections/Hero.tsx`.
-- Add the CV button once a public CV PDF exists.
-- Optional: add the Cloudflare Web Analytics token in `index.html`.
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds and publishes `dist/` to GitHub Pages. `VITE_BUILD_DATE` sets the footer's "last updated" date (defaults to today).
