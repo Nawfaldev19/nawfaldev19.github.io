@@ -79,6 +79,11 @@ export function Tixters() {
           Konva canvas. It became the shared package behind the admin builder, organiser seating and the buyer seat
           picker. I stress-tested it with a 5,760-seat venue and wrote 40 unit tests for its map model.
         </p>
+        <p>
+          <a href="/playground/#seat-map">
+            Try the seat-map demo <span aria-hidden="true">→</span>
+          </a>
+        </p>
 
         <Figure name="01-organiser-dashboard" alt="The organiser dashboard, showing a list of demo events with filters.">
           Figure 1. The organiser dashboard (my redesign). Demo data.

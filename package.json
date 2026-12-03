@@ -5,16 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev.mjs --port 4180",
-    "build": "tsc -b && vite build --config scripts/vite.client.config.ts && vite build --config scripts/vite.ssr.config.ts && node scripts/prerender.mjs && vite build --config legacy/vite.config.ts",
+    "build": "tsc -b && vite build --config scripts/vite.client.config.ts && vite build --config scripts/vite.ssr.config.ts && node scripts/prerender.mjs && vite build --config playground/vite.config.ts",
     "lint": "oxlint",
     "preview": "vite preview --config scripts/vite.client.config.ts --port 4180 --strictPort"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
-    "@fontsource-variable/fraunces": "^5.3.0",
     "@fontsource-variable/geist-mono": "^5.3.0",
     "@fontsource-variable/hanken-grotesk": "^5.3.0",
-    "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@xyflow/react": "^12.12.1",
     "konva": "^10.9.1",
     "react": "^19.3.1",

@@ -44,9 +44,10 @@ for (const route of routes) {
 }
 
 const SITE = 'https://nawfaldev19.github.io'
-const urls = routes
-  .filter((r) => r.inSitemap)
-  .map((r) => `  <url><loc>${SITE}${r.meta.path}</loc></url>`)
+// Pages built outside the prerender (playground/ has its own Vite build).
+const extraPaths = ['/playground/']
+const urls = [...routes.filter((r) => r.inSitemap).map((r) => r.meta.path), ...extraPaths]
+  .map((path) => `  <url><loc>${SITE}${path}</loc></url>`)
   .join('\n')
 writeFileSync(
   join(dist, 'sitemap.xml'),

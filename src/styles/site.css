@@ -204,7 +204,8 @@ main:focus {
 .links a {
   text-decoration: none;
 }
-.links a:hover {
+.links a:hover,
+.links a[aria-current] {
   color: var(--text);
 }
 /* Compact menu below 760px (a <details> disclosure, no JS). */

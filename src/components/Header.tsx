@@ -1,13 +1,7 @@
-import { EMAIL, NAME } from '../site'
+import { EMAIL, NAME, NAV } from '../site'
 
-const NAV = [
-  ['/#work', 'Work'],
-  ['/#how', 'How I work'],
-  ['/#about', 'About'],
-  ['/#contact', 'Contact'],
-] as const
-
-export function Header() {
+/** `current` marks the matching nav link with aria-current. */
+export function Header({ current }: { current?: string }) {
   return (
     <header className="site-head">
       <div className="wrap nav">
@@ -17,7 +11,7 @@ export function Header() {
         </a>
         <nav className="links" aria-label="Main">
           {NAV.map(([href, label]) => (
-            <a key={href} href={href}>
+            <a key={href} href={href} aria-current={href === current ? 'page' : undefined}>
               {label}
             </a>
           ))}
@@ -27,7 +21,7 @@ export function Header() {
           <summary className="btn sm">Menu</summary>
           <nav aria-label="Main">
             {NAV.map(([href, label]) => (
-              <a key={href} href={href}>
+              <a key={href} href={href} aria-current={href === current ? 'page' : undefined}>
                 {label}
               </a>
             ))}

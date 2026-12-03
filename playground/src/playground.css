@@ -1,0 +1,125 @@
+/* Playground page layout. Tokens, header, footer and buttons come from src/styles/site.css. */
+
+.pg-head {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  padding-block: 56px 40px;
+  max-width: 760px;
+}
+.pg-head h1 {
+  font-size: clamp(32px, 4.6vw, 50px);
+  font-weight: 800;
+  line-height: 1.06;
+}
+.pg-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.pg-toc a {
+  font: 500 13px/1 var(--mono);
+  color: var(--muted);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 12px;
+}
+.pg-toc a:hover {
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+/* One section per demo. */
+section.demo {
+  border-top: 1px solid var(--line);
+  padding-block: 56px;
+  display: grid;
+  gap: 24px;
+}
+.demo-head {
+  display: grid;
+  gap: 12px;
+  max-width: 760px;
+}
+.demo-copy {
+  display: grid;
+  gap: 10px;
+  color: var(--muted);
+}
+.demo-copy a {
+  color: var(--lime);
+}
+.demo-tag {
+  justify-self: start;
+  font: 500 12px/1.5 var(--mono);
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  padding: 4px 9px;
+}
+.demo-narrow {
+  display: none;
+  font-size: 15px;
+  color: var(--text);
+  border-left: 3px solid var(--orange);
+  padding: 2px 0 2px 12px;
+}
+@media (max-width: 700px) {
+  .demo-narrow {
+    display: block;
+  }
+}
+.demo-frame {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 20px;
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  .demo-frame {
+    padding: 14px 12px;
+  }
+}
+
+/* Reserved heights match each demo's rendered height, so mounting causes no layout shift. */
+.demo-slot {
+  min-width: 0;
+}
+.demo-slot--rerenders {
+  min-height: 384px;
+}
+.demo-slot--editor {
+  min-height: 440px;
+}
+.demo-slot--seat-map {
+  min-height: 430px;
+}
+/* Phones: the diagram scales with width and the editor starts as a form. */
+@media (max-width: 700px) {
+  .demo-slot--rerenders {
+    min-height: 333px;
+  }
+  .demo-slot--editor {
+    min-height: 710px;
+  }
+  .demo-slot--seat-map {
+    min-height: 462px;
+  }
+}
+.demo-wait {
+  display: grid;
+  place-items: center;
+  min-height: inherit;
+  font: 500 13px var(--mono);
+  color: var(--muted);
+}
+.demo-slot:not([data-ready]) {
+  display: grid;
+}
+
+main > .wrap {
+  padding-bottom: 24px;
+}

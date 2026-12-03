@@ -135,6 +135,11 @@ export function Editors() {
             40–56
           </text>
         </Chart>
+        <p>
+          <a href="/playground/">
+            Try the demos <span aria-hidden="true">→</span>
+          </a>
+        </p>
       </Section>
 
       <Section title="What I'd do differently">

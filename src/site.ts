@@ -10,4 +10,13 @@ export const LINKS = {
 } as const
 export const OG_IMAGE = '/og.png'
 
+/** Main navigation, shared by the prerendered pages and the playground. */
+export const NAV = [
+  ['/#work', 'Work'],
+  ['/#how', 'How I work'],
+  ['/#about', 'About'],
+  ['/playground/', 'Playground'],
+  ['/#contact', 'Contact'],
+] as const
+
 export const abs = (path: string) => SITE_URL + path
