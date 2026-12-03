@@ -35,7 +35,7 @@ export function Hero() {
 
           <p className="hero__status">
             <span className="status-dot" aria-hidden="true" />
-            Open to remote roles · Lahore, UTC+5 · working worldwide
+            Available for remote work
           </p>
 
           <div className="actions">

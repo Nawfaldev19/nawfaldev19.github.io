@@ -26,7 +26,7 @@ export const NAV = [
 
 export const STACK = ['React', 'TypeScript', 'React Flow', 'Konva', 'Rails', 'GraphQL', 'PostgreSQL'];
 
-export const STATS = ['10 public demos', '1,500+ tests', '<10 → 40–56 FPS'];
+export const STATS = ['10 public demos', '<10 → 40–56 FPS (React Scan)'];
 
 export interface Beat {
   no: string;
@@ -109,7 +109,7 @@ export const WORK: WorkItem[] = [
 ];
 
 export const FAQ = [
-  { q: 'Time zone?', a: 'Lahore, UTC+5. Flexible overlap with US and European hours.' },
+  { q: 'Hours?', a: 'Flexible hours.' },
   { q: 'Contract types?', a: 'Employment, contractor, or through an employer-of-record.' },
   { q: 'Where’s your work?', a: 'Public demos on GitHub; client work under NDA, walked through in interviews.' },
 ];

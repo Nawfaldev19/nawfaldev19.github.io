@@ -13,7 +13,6 @@ const GENERATIONS = [
 ];
 
 const FACTS = [
-  { k: '94%', v: 'of the first canvas builder written by me (8,446 of 8,942 lines), before it became a shared package' },
   { k: '5', v: 'element kinds: sections with curved rows, standing zones, décor objects, text, section groups' },
   { k: '40 × 30 × 40', v: 'sections × rows × seats at most, with a warning above 3,000 seats' },
   { k: '5,760', v: 'seats in the stress test' },
@@ -34,7 +33,7 @@ export function SeatMapCase() {
             <a href={LINKS.tixters} target="_blank" rel="noopener">
               Tixters<span className="visually-hidden"> (opens in a new tab)</span>
             </a>{' '}
-            · event ticketing · lead developer, team of three
+            · event ticketing · lead developer, small team
           </p>
           <p>
             Tixters is an event-ticketing platform I built with a small team as a side project. I was the lead

@@ -1,5 +1,4 @@
 import { NAV } from '../content/site';
-import { Clock } from './Clock';
 import { SettingsTray } from './SettingsTray';
 
 export function Header() {
@@ -22,7 +21,6 @@ export function Header() {
           </ul>
         </nav>
         <div className="site-header__tools">
-          <Clock className="mono-label" />
           <SettingsTray />
         </div>
       </div>

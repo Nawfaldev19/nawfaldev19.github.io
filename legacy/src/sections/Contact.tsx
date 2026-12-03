@@ -1,4 +1,3 @@
-import { Clock } from '../components/Clock';
 import { CopyEmail } from '../components/CopyEmail';
 import { SectionHead } from '../components/SectionHead';
 import { FAQ, LINKS } from '../content/site';
@@ -31,10 +30,6 @@ export function Contact() {
             GitHub<span className="visually-hidden"> (opens in a new tab)</span>
           </a>
         </div>
-        <p className="contact__clock">
-          <Clock className="mono-label" />
-          <span className="mono-label"> · UTC+5</span>
-        </p>
       </div>
     </section>
   );
