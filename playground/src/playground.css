@@ -49,7 +49,7 @@ section.demo {
   color: var(--muted);
 }
 .demo-copy a {
-  color: var(--lime);
+  color: var(--orange);
 }
 .demo-tag {
   justify-self: start;
@@ -63,7 +63,7 @@ section.demo {
   display: none;
   font-size: 15px;
   color: var(--text);
-  border-left: 3px solid var(--orange);
+  border-left: 3px solid var(--line);
   padding: 2px 0 2px 12px;
 }
 @media (max-width: 700px) {

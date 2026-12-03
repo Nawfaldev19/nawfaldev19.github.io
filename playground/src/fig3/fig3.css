@@ -6,7 +6,7 @@
 .f3-seg button, .f3-btn { font: 500 13px var(--mono); min-height: 36px; padding: 0 12px; color: var(--muted); background: transparent; border: 0; cursor: pointer; }
 .f3-seg button:hover, .f3-btn:hover:not(:disabled) { color: var(--text); }
 .f3-seg button + button { border-left: 1px solid var(--line); }
-.f3-seg button[aria-pressed='true'] { background: var(--raised); color: var(--lime); }
+.f3-seg button[aria-pressed='true'] { background: var(--raised); color: var(--text); }
 .f3-btn { border: 1px solid var(--line); border-radius: 8px; min-width: 36px; }
 .f3-btn:hover:not(:disabled) { border-color: var(--muted); }
 .f3-btn:disabled { opacity: 0.4; cursor: default; }

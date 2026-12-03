@@ -7,11 +7,11 @@
 .f2-seg label + label { border-left: 1px solid var(--line); }
 .f2-seg label:hover { color: var(--text); }
 .f2-seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.f2-seg label:has(input:checked) { background: var(--raised); color: var(--lime); }
+.f2-seg label:has(input:checked) { background: var(--raised); color: var(--text); }
 .f2-seg label:has(input:focus-visible) { outline: 2px solid var(--lime); outline-offset: -2px; }
 .f2-seg label:has(input:disabled) { opacity: 0.55; cursor: default; }
 .f2-run { font: 600 14px var(--body); min-height: 40px; padding: 0 18px; color: var(--on-accent); background: var(--orange); border: 1px solid var(--orange); border-radius: 8px; cursor: pointer; }
-.f2-run:hover:not(:disabled) { background: var(--lime); border-color: var(--lime); }
+.f2-run:hover:not(:disabled) { background: var(--orange-hi); border-color: var(--orange-hi); }
 .f2-run:disabled { opacity: 0.6; cursor: default; }
 .f2-status { color: var(--muted); font-size: 12px; }
 .f2-view { position: relative; flex: none; aspect-ratio: 600 / 270; max-height: 250px; display: flex; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
