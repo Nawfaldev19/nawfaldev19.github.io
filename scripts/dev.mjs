@@ -25,7 +25,7 @@ const server = createHttpServer((req, res) => {
       const assets = {
         css: ['/src/styles/site.css'],
         preload: [],
-        js: route.homeScript ? ['/@vite/client', '/src/client/home.ts'] : ['/@vite/client'],
+        js: ['/@vite/client', '/src/client/main.ts'],
         buildDate: new Date().toISOString().slice(0, 10),
       }
       res.statusCode = route.file === '404.html' && url !== '/404.html' ? 404 : 200

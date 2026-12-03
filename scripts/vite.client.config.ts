@@ -1,5 +1,5 @@
-// Client build: the shared stylesheet plus the home page's small vanilla module
-// (copy button + lazily imported Ink Field). No React reaches the browser.
+// Client build: the shared stylesheet plus one small vanilla module on every page
+// (copy button + lazily imported Ink Field background). No React reaches the browser.
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 
@@ -19,7 +19,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         site: 'src/styles/site.css',
-        home: 'src/client/home.ts',
+        main: 'src/client/main.ts',
       },
     },
   },

@@ -1,7 +1,8 @@
 /* Ink Field: an always-moving particle field behind the home hero.
    Blue-noise particles with a slow noise wobble, a breathing ring that eases after the cursor and
    wanders on its own when idle, radial capsule dashes and drifting colour.
-   Sized to its host element; pauses when the tab is hidden or the hero is off screen;
+   A fixed, full-viewport background on every page; follows the pointer anywhere on the page;
+   pauses when the tab is hidden;
    prefers-reduced-motion (checked live) draws one still frame; touch devices get the idle wander
    only; low-power devices run at about 30 fps. Strokes are batched by quantised colour, opacity
    and width, so a frame issues a few hundred stroke() calls instead of one per particle. */
@@ -137,7 +138,7 @@ const hex = (h: string): RGB => {
 }
 const mix = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
 
-/** Start the field on `canvas`, which fills `host` (the hero band). Returns a stop function. */
+/** Start the field on `canvas`, which fills `host` (a fixed viewport layer). Returns a stop function. */
 export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () => void {
   const ctx = canvas.getContext('2d')
   if (!ctx) return () => {}
@@ -191,7 +192,6 @@ export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () 
   function layout() {
     W = canvas.clientWidth
     H = canvas.clientHeight
-    // On a tall (stacked, mobile) hero keep the scale of one screen.
     const Href = Math.min(H, window.innerHeight || H)
     K = 2.77 * Href
     sizeCanvas()
@@ -384,8 +384,8 @@ export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () 
   layout()
   if (reduce) drawStatic()
   if (fine) {
-    host.addEventListener('pointermove', onMove, { passive: true })
-    host.addEventListener('pointerleave', onLeave)
+    window.addEventListener('pointermove', onMove, { passive: true })
+    document.documentElement.addEventListener('pointerleave', onLeave)
   }
   motionQuery.addEventListener('change', onMotion)
   ro.observe(canvas)
@@ -399,8 +399,8 @@ export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () 
     ro.disconnect()
     io.disconnect()
     motionQuery.removeEventListener('change', onMotion)
-    host.removeEventListener('pointermove', onMove)
-    host.removeEventListener('pointerleave', onLeave)
+    window.removeEventListener('pointermove', onMove)
+    document.documentElement.removeEventListener('pointerleave', onLeave)
     document.removeEventListener('visibilitychange', onVis)
   }
 }

@@ -1,5 +1,5 @@
-// Home page client module: the copy-email button, plus the Ink Field canvas loaded lazily
-// after first paint (it never blocks rendering). Everything else on the site is static HTML.
+// Client module on every page: the copy-email button, plus the Ink Field background loaded
+// lazily after first paint (it never blocks rendering). Everything else is static HTML.
 
 function setupCopy() {
   const btn = document.getElementById('copy') as HTMLButtonElement | null
@@ -34,7 +34,7 @@ function startInk() {
   const host = document.querySelector<HTMLElement>('[data-ink]')
   const canvas = host?.querySelector<HTMLCanvasElement>('canvas.ink')
   if (!host || !canvas) return
-  // Respect the browser's data-saver setting: the static hero is complete without the field.
+  // Respect the browser's data-saver setting: the page is complete without the field.
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
   if (conn?.saveData) return
   import('./ink-field')

@@ -4,11 +4,13 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { Header } from '../../src/components/Header'
 import { Footer } from '../../src/components/Footer'
+import { InkBackground } from '../../src/components/Document'
 import { Page } from './Page'
 
 export function renderShell(buildDate: string): string {
   return renderToStaticMarkup(
     <>
+      <InkBackground />
       <a className="skip" href="#main">
         Skip to content
       </a>

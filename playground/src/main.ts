@@ -3,6 +3,7 @@
 // and load on first use, so the initial script is only this loader plus the stylesheet.
 import '../../src/styles/site.css'
 import './playground.css'
+import '../../src/client/main'
 import type { ComponentType } from 'react'
 
 type DemoModule = { default: ComponentType }

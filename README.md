@@ -18,7 +18,7 @@ Portfolio of Nawfal Imran, Senior Full Stack Developer. A static, multi-page sit
 ## How it builds
 
 1. `tsc -b` type-checks.
-2. `vite build --config scripts/vite.client.config.ts`: the stylesheet (`src/styles/site.css`) and the home page's small vanilla module (`src/client/home.ts`: copy-email button + lazily imported Ink Field canvas, `src/client/ink-field.ts`).
+2. `vite build --config scripts/vite.client.config.ts`: the stylesheet (`src/styles/site.css`) and the small vanilla module on every page (`src/client/main.ts`: copy-email button + lazily imported Ink Field canvas, `src/client/ink-field.ts`).
 3. `vite build --config scripts/vite.ssr.config.ts`: an SSR bundle of `src/entry-server.tsx` (build-time only).
 4. `node scripts/prerender.mjs`: writes `dist/<route>/index.html`, `sitemap.xml` and `robots.txt`, then deletes build intermediates.
 5. `vite build --config playground/vite.config.ts`: the playground into `dist/playground/`. A small plugin renders `playground/src/shell.tsx` (the shared header and footer plus `playground/src/Page.tsx`) to static HTML at build time. `playground/src/main.ts` then mounts each demo with a dynamic import when its section comes near the viewport, so React, React Flow (`src/fig1/`) and Konva (`src/fig3/`) load only when needed.

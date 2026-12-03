@@ -18,8 +18,6 @@ export type Route = {
   meta: PageMeta
   /** Output file relative to dist/. */
   file: string
-  /** Load the home client module (Ink Field + copy button). */
-  homeScript?: boolean
   inSitemap: boolean
   page: (ctx: RenderContext) => ReactElement
 }
@@ -53,7 +51,6 @@ export const routes: Route[] = [
       jsonLd: personLd,
     },
     file: 'index.html',
-    homeScript: true,
     inSitemap: true,
     page: () => <Home />,
   },

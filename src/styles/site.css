@@ -63,11 +63,7 @@ body {
   color: var(--text);
   font: 17px/1.65 var(--body);
   -webkit-font-smoothing: antialiased;
-  /* Static dot-grid texture on every page. */
-  background-color: var(--bg);
-  background-image: radial-gradient(circle at center, var(--dot) 1.1px, transparent 1.6px);
-  background-size: 26px 26px;
-  background-position: 13px 13px;
+  /* No body background: the page colour comes from html, so the fixed Ink Field layer shows through. */
   overflow-x: clip;
 }
 @media (max-width: 600px) {
@@ -299,28 +295,22 @@ main:focus {
   align-items: center;
 }
 
-/* Hero band (home). The canvas sits absolutely behind the content: no layout shift. */
+/* Ink Field: one fixed, full-viewport layer behind every page. Out of flow: no layout shift. */
 .hero-band {
   padding-block: 0;
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  transition: background-color 0.6s ease;
 }
-.hero-band.ink-on {
-  background-color: var(--bg);
-}
-.ink {
-  position: absolute;
+.ink-bg {
+  position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
   z-index: -1;
   pointer-events: none;
+}
+.ink {
+  display: block;
+  width: 100%;
+  height: 100%;
   opacity: 0;
   transition: opacity 0.8s ease;
-  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent);
-  mask-image: linear-gradient(to bottom, #000 78%, transparent);
 }
 .ink-on .ink {
   opacity: 1;

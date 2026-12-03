@@ -78,8 +78,7 @@ function SectionHead({ id, label, title }: { id: string; label: string; title: s
 export function Home() {
   return (
     <main id="main" tabIndex={-1}>
-      <section className="hero-band" aria-labelledby="hero-h" data-ink>
-        <canvas className="ink" aria-hidden="true"></canvas>
+      <section className="hero-band" aria-labelledby="hero-h">
         <div className="wrap hero">
           <div className="hero-main">
             <div className="who">

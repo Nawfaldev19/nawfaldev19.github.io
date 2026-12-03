@@ -19,7 +19,7 @@ const file = (key) => {
 }
 
 const cssEntry = file('src/styles/site.css')
-const homeEntry = file('src/client/home.ts')
+const mainEntry = file('src/client/main.ts')
 const css = ['/' + cssEntry.file]
 const buildDate = process.env.VITE_BUILD_DATE || new Date().toISOString().slice(0, 10)
 
@@ -35,7 +35,7 @@ const cvMdPath = join(root, 'public', 'cv', 'cv-content.md')
 const cvBody = existsSync(cvMdPath) ? markdownToHtml(readFileSync(cvMdPath, 'utf8')) : undefined
 
 for (const route of routes) {
-  const assets = { css, preload, js: route.homeScript ? ['/' + homeEntry.file] : [], buildDate }
+  const assets = { css, preload, js: ['/' + mainEntry.file], buildDate }
   const html = render(route, assets, { cvBody })
   const out = join(dist, route.file)
   mkdirSync(dirname(out), { recursive: true })

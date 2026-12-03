@@ -13,11 +13,20 @@ export type PageMeta = {
   jsonLd?: object
 }
 
+/** Fixed, full-viewport Ink Field background shared by every page; the canvas is drawn by main.ts. */
+export function InkBackground() {
+  return (
+    <div className="ink-bg" data-ink aria-hidden="true">
+      <canvas className="ink"></canvas>
+    </div>
+  )
+}
+
 export type Assets = {
   css: string[]
   /** Font files to preload (woff2). */
   preload: string[]
-  /** Module scripts for this page (home only). */
+  /** Module scripts for this page. */
   js: string[]
   buildDate: string
 }
@@ -64,6 +73,7 @@ export function Document({ meta, assets, children }: { meta: PageMeta; assets: A
         ))}
       </head>
       <body>
+        <InkBackground />
         <a className="skip" href="#main">
           Skip to content
         </a>
