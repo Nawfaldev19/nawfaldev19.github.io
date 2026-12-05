@@ -255,7 +255,6 @@ export function SeatMap() {
             <i className="k-free"></i>free <i className="k-sold"></i>sold <i className="k-held"></i>held
             <span data-sm-free></span>
           </span>
-          <span className="smap-ms" data-sm-ms></span>
           <a className="smap-full" href="/playground/#seat-map">
             Full demo <span aria-hidden="true">→</span>
           </a>

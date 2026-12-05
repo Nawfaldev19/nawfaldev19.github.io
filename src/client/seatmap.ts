@@ -33,7 +33,6 @@ export function startSeatMap(root: HTMLElement) {
   const canvas = root.querySelector<HTMLCanvasElement>('canvas')
   const look = root.querySelector<HTMLElement>('[data-sm-look]') // visual only: hover and drift
   const live = root.querySelector<HTMLElement>('[data-sm-live]') // screen readers: keyboard and holds
-  const timing = root.querySelector<HTMLElement>('[data-sm-ms]')
   const freeEl = root.querySelector<HTMLElement>('[data-sm-free]')
   const ctx = canvas?.getContext('2d')
   const base = document.createElement('canvas')
@@ -137,7 +136,6 @@ export function startSeatMap(root: HTMLElement) {
 
   /** The whole map at page scale, cached; redrawn when the size, the reveal, a sale or a hold changes it. */
   function paintBase() {
-    const t0 = performance.now()
     bctx!.setTransform(dpr, 0, 0, dpr, 0, 0)
     bctx!.clearRect(0, 0, w, h)
     bctx!.save()
@@ -147,7 +145,6 @@ export function startSeatMap(root: HTMLElement) {
     const list = reveal >= 1 ? seats : seats.filter((s) => (s.x - CX) ** 2 + (s.y - CY) ** 2 < limit)
     drawSeats(bctx!, list)
     bctx!.restore()
-    if (timing && reveal >= 1) timing.textContent = `full redraw ${(performance.now() - t0).toFixed(1)} ms`
   }
 
   function frame() {

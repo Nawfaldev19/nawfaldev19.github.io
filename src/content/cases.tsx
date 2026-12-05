@@ -29,7 +29,7 @@ export const tixters: CaseCard = {
   title: 'Tixters: from idea to a live ticketing platform',
   context: 'Tixters, a live ticketing platform built as a side project with a small team',
   status: 'live',
-  role: 'Designed, built and shipped as lead frontend and product engineer',
+  role: 'Shaped and specified the product, and built most of the staff-facing apps, as lead frontend and product engineer',
   number: (
     <>
       <strong>86%</strong> of the organiser app's code, by git blame

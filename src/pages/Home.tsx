@@ -43,11 +43,11 @@ const metrics: Metric[] = [
     ],
   },
   {
-    big: '350+',
-    what: 'merged PRs of my own, on a healthcare platform',
+    big: '500+',
+    what: 'merged PRs I contributed to, on a healthcare platform',
     method: '/work/editors/#what-changed',
-    note: '500+ merged PRs I contributed to',
-    summary: '350+ merged pull requests of my own, out of 500+ I contributed to.',
+    note: '350+ of them my own',
+    summary: '500+ merged pull requests I contributed to, 350+ of them my own.',
     bars: [
       { label: 'Mine', value: '350+', kind: 'new', left: 0, width: 64.4 },
       { label: 'All', value: '500+', kind: 'old', left: 0, width: 92 },

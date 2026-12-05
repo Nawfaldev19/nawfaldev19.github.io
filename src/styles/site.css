@@ -1234,9 +1234,6 @@ main:focus {
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
-.smap-ms:empty {
-  display: none;
-}
 .smap-full {
   display: inline-flex;
   align-items: center;
