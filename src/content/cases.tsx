@@ -25,7 +25,7 @@ export const tixters: CaseCard = {
   title: 'Tixters: from idea to a live ticketing platform',
   context: 'Tixters, a live ticketing platform built as a side project with a small team',
   status: 'live',
-  role: 'designed, built and shipped as lead developer',
+  role: 'Designed, built and shipped as lead developer',
   number: (
     <>
       <strong>86%</strong> of the organiser app's code, by git blame
@@ -53,7 +53,7 @@ export const reportPerformance: CaseCard = {
   title: 'A finance report about 11× faster',
   context: 'A field-sales and installation platform',
   status: 'shipped',
-  role: 'built and verified, AI-assisted',
+  role: 'Built and verified, AI-assisted',
   number: (
     <>
       Finance report: <strong>12,000+</strong> database queries per load down to <strong>about 9</strong>
@@ -81,7 +81,7 @@ export const editors: CaseCard = {
   title: 'A production diagram editor: large diagrams from under 10 to 40–56 fps',
   context: 'A multi-tenant healthcare data platform',
   status: 'in production',
-  role: 'sped up large-diagram editing, and planned and shipped the React Flow 11→12 upgrade',
+  role: 'Sped up large-diagram editing, and planned and shipped the React Flow 11→12 upgrade',
   number: (
     <>
       <strong>Under 10 → 40–56 fps</strong> when editing large diagrams, measured with React Scan
