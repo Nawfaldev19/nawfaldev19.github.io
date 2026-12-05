@@ -42,7 +42,9 @@ export function markdownToHtml(md) {
       flushPara()
       flushList()
       const lvl = h[1].length
-      out.push(`<h${lvl}>${inline(h[2])}</h${lvl}>`)
+      // Section headings get an id so the CV page can link to them.
+      const id = lvl === 2 ? ` id="${h[2].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}"` : ''
+      out.push(`<h${lvl}${id}>${inline(h[2])}</h${lvl}>`)
     } else if (/^\s*[-*]\s+/.test(line)) {
       flushPara()
       ;(list ??= []).push(line.replace(/^\s*[-*]\s+/, ''))

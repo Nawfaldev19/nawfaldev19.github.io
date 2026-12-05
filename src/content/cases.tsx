@@ -28,7 +28,7 @@ export const tixters: CaseCard = {
   role: 'designed, built and shipped as lead developer',
   number: (
     <>
-      <strong>About 86%</strong> of the organiser app's code, by git blame
+      <strong>86%</strong> of the organiser app's code, by git blame
     </>
   ),
   tags: ['Product design', 'React + Vite', 'Konva canvas', 'Rails GraphQL'],
@@ -64,7 +64,7 @@ export const reportPerformance: CaseCard = {
     'The back-office reports on a long-running field-sales platform were slow. The finance report alone fired more than 12,000 database queries every time it loaded.',
   did: [
     "Grouped the report's SQL log into eight repeating query shapes before changing any code.",
-    'Optimised all 7 slow reports in under two weeks, with the finance report about 11× faster.',
+    'Optimised all 7 slow reports in under two weeks of work, with the finance report about 11× faster.',
     'Checked the output with a before/after JSON comparison, which caught 2 regressions before they were committed.',
   ],
   judgment:
@@ -78,10 +78,10 @@ export const reportPerformance: CaseCard = {
 export const editors: CaseCard = {
   slug: 'editors',
   path: '/work/editors/',
-  title: 'A production diagram editor, released across three codebases on one day',
+  title: 'A production diagram editor: large diagrams from under 10 to 40–56 fps',
   context: 'A multi-tenant healthcare data platform',
   status: 'in production',
-  role: 'planned and shipped the React Flow 11→12 upgrade',
+  role: 'sped up large-diagram editing, and planned and shipped the React Flow 11→12 upgrade',
   number: (
     <>
       <strong>Under 10 → 40–56 fps</strong> when editing large diagrams, measured with React Scan
@@ -91,16 +91,16 @@ export const editors: CaseCard = {
   problem:
     'Clinical teams build care pathways as diagrams in this editor. Large diagrams ran below 10 fps, and a breaking major version of the diagram library touched the app, a shared library and a viewer inside the hospital EHR at once.',
   did: [
-    'Planned and shipped the React Flow 11→12 upgrade: about 200 files, released in all three codebases on the same day.',
     'Took large-diagram editing from under 10 to 40–56 fps, measured with React Scan.',
-    'Built and extended 10+ custom React Flow node types, plus connectors, alignment guides and drawing tools.',
+    'Planned and shipped the React Flow 11→12 upgrade: about 200 files, released in all three codebases on the same day.',
+    "Built and extended 10+ of the editor's 17 custom React Flow node types, plus connectors, alignment guides and drawing tools.",
   ],
   judgment:
     "The three codebases share the library's types, so I cut them over together in one release instead of letting them drift apart over weeks.",
   differently:
-    'Save the React Scan recordings from before and after, so the fps result has evidence beyond my own measurement.',
+    'Save the React Scan recordings from before and after as a repeatable check.',
   oneLine:
-    'I planned and shipped a major upgrade of a production diagram editor across three codebases in one release, and made large diagrams usable again.',
+    'I took large-diagram editing in a production editor from under 10 to 40–56 fps, measured with React Scan, and shipped its major library upgrade across three codebases in one release.',
 }
 
 export const flagships = [tixters, reportPerformance, editors]

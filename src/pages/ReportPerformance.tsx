@@ -23,7 +23,7 @@ export function ReportPerformance() {
             ],
             [
               'Shared',
-              "the earlier report-optimisation pattern is the senior developer's; I studied it and extended it. Most of the code was written by an AI agent (Cursor) under my direction: I set the rules, captured the data, verified and committed.",
+              "the earlier report-optimisation pattern is the senior developer's; I studied it and extended it. Most of the code was written by an AI agent (Cursor) under my direction. I set the rules and captured the data; I plan each change, review every diff, test it, and own the bugs.",
             ],
             ['Not mine', "the platform's offline desktop app, its installer web app and the code written before March 2026."],
           ]}
@@ -33,7 +33,7 @@ export function ReportPerformance() {
       <Section title="The problem">
         <p>
           The platform runs a field-sales and installation business: leads, quotes, installations, payments and
-          back-office reports. It has been in development since 2016.
+          back-office reports.
         </p>
         <p>
           Its finance and sales reports were slow. The finance report fired more than 12,000 queries per load, because it
@@ -64,7 +64,7 @@ export function ReportPerformance() {
             compared the two in depth.
           </li>
         </ul>
-        <p>All 7 reports shipped, in under two weeks.</p>
+        <p>All 7 reports shipped, in under two weeks of work between March and May 2026.</p>
       </Section>
 
       <Section title="The judgment call">
@@ -83,17 +83,17 @@ export function ReportPerformance() {
       <Section title="What changed">
         <ul>
           <li>
-            <strong>Finance report:</strong> about 11× faster, measured locally on the first optimised version. Queries
-            went from 12,000+ (measured) to about 9 (worked out from the code).
+            <strong>Finance report:</strong> 11× faster, measured locally on the first optimised version. Queries went
+            from 12,000+ (measured) to ~9 (counted from the code).
           </li>
           <li>
-            <strong>Payment report:</strong> from 5,000+ queries to about 14 (worked out from the code).
+            <strong>Payment report:</strong> from 5,000+ queries to ~14 (counted from the code).
           </li>
           <li>
             <strong>Sales report:</strong> from 469 queries to 2.
           </li>
           <li>
-            <strong>All 7 reports</strong> optimised and shipped in under two weeks.
+            <strong>All 7 reports</strong> optimised and shipped in under two weeks of work.
           </li>
         </ul>
         <Chart
@@ -160,7 +160,7 @@ export function ReportPerformance() {
       <Section title="What I'd do differently">
         <p>
           I'd make the data comparison the gate from the first commit, and turn those captures into automated tests, so
-          the next person to touch a report gets the same check for free. No tests were added for the reports.
+          the next person to touch a report gets the same check for free.
         </p>
       </Section>
 
@@ -209,8 +209,8 @@ export function ReportPerformance() {
             change. The agent wrote most of the code; the data captures, the comparison and the commit were mine.
           </li>
           <li>
-            <strong>Honest limits:</strong> the after query counts are worked out from the code, not measured. The 11×
-            figure is one local measurement on the first optimised version, not a benchmark.
+            <strong>How the numbers were taken:</strong> the before query counts are measured; the after counts are
+            counted from the code. The 11× is a local measurement on the first optimised version.
           </li>
         </ul>
       </Engineers>

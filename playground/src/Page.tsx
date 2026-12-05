@@ -55,7 +55,8 @@ export function Page() {
           <p>
             A synthetic diagram of about 2,000 nodes pans while a cluster of nodes is dragged. The naive renderer
             re-renders every node on every frame. The optimised one moves the whole diagram with one transform and
-            re-renders only the nodes that moved. Pick a renderer, press Run, then switch and run the other.
+            re-renders only the nodes that moved. Each node does a little layout work when it renders, as real editor
+            nodes do. Pick a renderer, press Run, then switch and run the other.
           </p>
           <p>
             On the production diagram editor, removing the causes of re-renders took large-diagram editing from under 10

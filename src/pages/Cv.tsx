@@ -1,4 +1,13 @@
-import { LINKS, NAME, JOB_TITLE } from '../site'
+import { EMAIL, LINKS, NAME, JOB_TITLE } from '../site'
+
+/** Section ids come from the CV's "## " headings (see scripts/md.mjs). */
+const SECTIONS = [
+  ['summary', 'Summary'],
+  ['experience', 'Experience'],
+  ['projects', 'Projects'],
+  ['skills', 'Skills'],
+  ['education', 'Education'],
+] as const
 
 /** /cv/. `body` is the CV text (public/cv/cv-content.md, rendered to HTML at build time). */
 export function Cv({ body }: { body?: string }) {
@@ -17,7 +26,29 @@ export function Cv({ body }: { body?: string }) {
             <p className="label">CV</p>
             {download}
           </div>
-          <div className="prose cv-body" dangerouslySetInnerHTML={{ __html: body }} />
+          <div className="cv-grid">
+            <div className="prose cv-body" dangerouslySetInnerHTML={{ __html: body }} />
+            <aside className="cv-side" aria-label="CV sections and contact">
+              <p className="label">On this page</p>
+              <nav aria-label="CV sections">
+                <ul>
+                  {SECTIONS.map(([id, label]) => (
+                    <li key={id}>
+                      <a href={`#${id}`}>{label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+              <div className="cv-side-cta">
+                <a className="btn primary" href={LINKS.cvPdf}>
+                  Download PDF
+                </a>
+                <a className="btn" href={`mailto:${EMAIL}`}>
+                  Email me
+                </a>
+              </div>
+            </aside>
+          </div>
         </article>
       </main>
     )

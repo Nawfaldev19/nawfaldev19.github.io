@@ -45,6 +45,49 @@ function workload(t: number): { pan: Pt; drag: Pt } {
   };
 }
 
+/**
+ * Per-node render work, the same for both renderers. Real editor nodes measure their label, place their ports and
+ * derive a style when they render; this stands in for that with a fixed amount of maths per render. The naive
+ * renderer pays it for every node on every frame; the optimised one only for the nodes that moved.
+ */
+function layoutWork(id: number, steps: number): number {
+  let acc = id;
+  for (let i = 0; i < steps; i++) acc = (acc * 1.000001 + Math.sqrt(i + id) * Math.sin(i)) % 1000;
+  return acc;
+}
+
+/** Target cost of one node render, in microseconds, so the demo behaves the same on fast and slow devices. */
+const NODE_COST_US = 12;
+/** Steps of layoutWork that take NODE_COST_US on this device, measured once after a warm-up. */
+const NODE_WORK = (() => {
+  if (typeof performance === 'undefined') return 100;
+  layoutWork(1, 20000);
+  const steps = 40000;
+  const t = performance.now();
+  layoutWork(2, steps);
+  const us = Math.max((performance.now() - t) * 1000, 1);
+  return Math.min(4000, Math.max(20, Math.round((steps / us) * NODE_COST_US)));
+})();
+
+function nodeLayout(id: number): { portY: number; w: number } {
+  const acc = layoutWork(id, NODE_WORK);
+  // acc is always below 1000, so the layout is fixed: width 7, ports at mid-height. The loop is the cost.
+  return { portY: 0, w: acc < 1000 ? 7 : 8 };
+}
+
+/** One node: a body and two ports, laid out by nodeLayout. */
+function NodeShape({ id, x, y }: { id: number; x: number; y: number }) {
+  const hot = IS_DRAG.has(id);
+  const { portY, w } = nodeLayout(id);
+  return (
+    <g className={hot ? 'f2-node f2-hot' : 'f2-node'}>
+      <rect x={x - w / 2} y={y - 2.2} width={w} height={4.4} />
+      <circle cx={x - w / 2} cy={y + portY} r={0.9} />
+      <circle cx={x + w / 2} cy={y + portY} r={0.9} />
+    </g>
+  );
+}
+
 interface Driver { frame: (pan: Pt, drag: Pt) => void }
 type DriverRef = RefObject<Driver | null>;
 
@@ -55,7 +98,7 @@ function NaiveNode({ id, s }: { id: number; s: NState }) {
   const hot = IS_DRAG.has(id);
   const x = baseX(id) + s.pan.x + (hot ? s.drag.x : 0);
   const y = baseY(id) + s.pan.y + (hot ? s.drag.y : 0);
-  return <rect className={hot ? 'f2-node f2-hot' : 'f2-node'} x={x - 3.5} y={y - 2.2} width={7} height={4.4} />;
+  return <NodeShape id={id} x={x} y={y} />;
 }
 
 function NaiveEdge({ a, b, s }: { a: number; b: number; s: NState }) {
@@ -119,8 +162,7 @@ function usePos(store: Store, id: number): Pt {
 
 const OptNode = memo(function OptNode({ id, store }: { id: number; store: Store }) {
   const o = usePos(store, id);
-  const hot = IS_DRAG.has(id);
-  return <rect className={hot ? 'f2-node f2-hot' : 'f2-node'} x={baseX(id) + o.x - 3.5} y={baseY(id) + o.y - 2.2} width={7} height={4.4} />;
+  return <NodeShape id={id} x={baseX(id) + o.x} y={baseY(id) + o.y} />;
 });
 
 const OptEdge = memo(function OptEdge({ a, b, store }: { a: number; b: number; store: Store }) {

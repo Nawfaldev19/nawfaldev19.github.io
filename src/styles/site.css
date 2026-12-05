@@ -231,6 +231,9 @@ main:focus {
   white-space: nowrap;
 }
 .links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
   text-decoration: none;
 }
 .links a:hover,
@@ -491,7 +494,7 @@ main:focus {
 
 /* Home: hero */
 .hero {
-  padding: clamp(48px, 8vw, 104px) 0 clamp(40px, 6vw, 72px);
+  padding: clamp(36px, 3.4vw, 48px) 0 clamp(32px, 2.8vw, 40px);
 }
 .hero-grid {
   display: grid;
@@ -503,7 +506,7 @@ main:focus {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-bottom: 28px;
+  margin-bottom: 22px;
 }
 .who img {
   width: 52px;
@@ -531,15 +534,15 @@ main:focus {
   vertical-align: 1px;
 }
 .hero h1 {
-  font-size: clamp(38px, 5.2vw, 64px);
-  max-width: 16ch;
+  font-size: clamp(36px, 4.2vw, 54px);
+  max-width: 18ch;
 }
 .hero .lede {
-  margin-top: 22px;
+  margin-top: 18px;
   max-width: 44ch;
 }
 .hero .cta {
-  margin-top: 32px;
+  margin-top: 26px;
 }
 /* Phones keep two actions in the hero; the profile links stay in the menu and footer. */
 @media (max-width: 640px) {
@@ -1307,6 +1310,61 @@ details[open] > summary .chev {
 }
 .cv-body {
   gap: 12px;
+}
+.cv-body h2 {
+  scroll-margin-top: 80px;
+}
+/* Desktop: a sticky side panel uses the space to the right of the CV column. */
+.cv-side {
+  display: none;
+}
+@media (min-width: 1100px) {
+  /* The side panel carries the PDF button on desktop. */
+  .cv-bar {
+    max-width: none;
+    min-height: 64px;
+  }
+  .cv-bar .cta {
+    display: none;
+  }
+  .cv-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 760px) minmax(200px, 260px);
+    justify-content: space-between;
+    gap: 56px;
+  }
+  .cv-side {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    position: sticky;
+    top: 96px;
+    padding-top: 24px;
+  }
+  .cv-side ul {
+    list-style: none;
+    padding: 0;
+    border-left: 1px solid var(--line);
+  }
+  .cv-side li a {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    padding-left: 16px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .cv-side li a:hover {
+    color: var(--text);
+  }
+  .cv-side-cta {
+    display: grid;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .cv-side-cta .btn {
+    justify-content: center;
+  }
 }
 .cv-body h1 {
   font-size: clamp(32px, 4.6vw, 48px);

@@ -6,8 +6,8 @@ export function Editors() {
     <CaseLayout c={editors}>
       <Section title="In one line">
         <p className="lede">
-          I planned and shipped a major upgrade of a production diagram editor across three codebases in one release, and
-          made large diagrams usable again.
+          I took large-diagram editing in a production editor from under 10 to 40–56 fps, measured with React Scan, and
+          shipped its major library upgrade across three codebases in one release.
         </p>
       </Section>
 
@@ -16,17 +16,17 @@ export function Editors() {
           rows={[
             [
               'Title',
-              "Senior Full Stack Developer at DeltaLabs, 2023 to present. I was the platform's lead earlier, and I still review frontend and backend pull requests.",
+              "Senior Full Stack Developer at DeltaLabs, May 2023 to present, full-time. I was the platform's lead earlier, and I still review frontend and backend pull requests.",
             ],
             ['Team', 'a core team of 6–10 engineers.'],
             ['Oct 2025 to May 2026', 'I was reviewer and lead over the editor area.'],
             [
               'Mine',
-              'the upgrade plan and the upgrade; 10+ custom React Flow node types, built and extended; connectors, alignment guides and drawing tools; the fps work; 17 refactors that split up the editor; a version-restore fix; link-based access and a search-leak fix.',
+              "the fps changes: memoised node parts across all 17 node types, narrowed selectors and isolated alignment guides; the upgrade plan and the upgrade; 10+ of the editor's 17 custom React Flow node types, built and extended; connectors, alignment guides and drawing tools; 17 refactors that split up the editor; a version-restore fix; link-based access and a search-leak fix.",
             ],
             [
               'Shared',
-              'undo/redo, which I directed and reviewed (a developer I supervised built it); version history and PDF export, which I extended.',
+              "the editor's per-node state, debounced drag and lazy loading, which I worked on; undo/redo, which I directed and reviewed (a developer I supervised built it); version history and PDF export, which I extended.",
             ],
             ['Not mine', "the editor's original design (it pre-dated me) and the platform's multi-tenant API."],
           ]}
@@ -53,11 +53,12 @@ export function Editors() {
             follow-ups after.
           </li>
           <li>
-            <strong>Speed.</strong> I profiled with React Scan. I memoised nodes, narrowed selectors and isolated the
-            alignment guides, and worked on the editor's per-node state, debounced drag and lazy loading.
+            <strong>Speed.</strong> I profiled with React Scan. I memoised all 17 node types, narrowed selectors and
+            isolated the alignment guides, and worked on the editor's per-node state, debounced drag and lazy loading.
           </li>
           <li>
-            <strong>Editor features.</strong> I built and extended 10+ custom React Flow node types. I built editable connectors that became the editor's default connector, then
+            <strong>Editor features.</strong> I built and extended 10+ of the editor's 17 custom React Flow node types. I
+            built editable connectors that became the editor's default connector, then
             right-angle and floating connectors. I added freehand drawing, layers and rotation for line shapes, and rebuilt
             the alignment guides.
           </li>
@@ -91,7 +92,7 @@ export function Editors() {
             the production editor. In production.
           </li>
           <li>Three codebases moved to React Flow 12 in one release, with no long freeze. Shipped.</li>
-          <li>500+ merged PRs I contributed to on this platform, across four codebases.</li>
+          <li>500+ merged PRs I contributed to on this platform, 350+ of them my own, across four codebases.</li>
           <li>
             <strong>Platform scale (the platform's figures, not my results):</strong> 1M+ patient lives, 30–45 physician
             organisations, about 760k lines of code, 450+ database tables, 1,000+ releases.
@@ -143,7 +144,7 @@ export function Editors() {
       </Section>
 
       <Section title="What I'd do differently">
-        <p>I'd save the React Scan recordings before and after, so the result rests on more than my notes.</p>
+        <p>I'd save the React Scan recordings before and after as a repeatable check.</p>
       </Section>
 
       <Engineers>
@@ -163,8 +164,8 @@ export function Editors() {
         </p>
         <ul>
           <li>
-            memoised node parts (<code>React.memo</code>, <code>useMemo</code>, <code>useCallback</code>) across the
-            editor's 17 node types;
+            memoised node parts (<code>React.memo</code>, <code>useMemo</code>, <code>useCallback</code>) across all 17
+            of the editor's node types (I built and extended 10+ of them);
           </li>
           <li>narrowed Zustand store selectors so a selection or a drag no longer re-renders the whole diagram;</li>
           <li>alignment guides moved into their own component, out of the main render path.</li>
@@ -236,6 +237,15 @@ export function Editors() {
         <Figure name="04-venue-builder-konva" alt="The Konva venue builder, showing a seated venue layout being edited.">
           The Tixters venue builder. Demo data.
         </Figure>
+      </Section>
+
+      <Section title="Public code">
+        <p>
+          The same React Flow patterns in an open-source project you can read and run:{' '}
+          <a href="https://github.com/Nawfaldev19/realtime-reactflow-canvas">realtime-reactflow-canvas</a>, several people
+          editing one diagram at once (React Flow, TypeScript, Rails, Action Cable), with tests and a{' '}
+          <a href="https://live-canvas-web.onrender.com">live demo</a>.
+        </p>
       </Section>
 
       <Section title="Confidentiality note">

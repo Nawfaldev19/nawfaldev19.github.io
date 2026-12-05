@@ -199,7 +199,8 @@ export function Tixters() {
           <li>
             <strong>AI agents:</strong> I wrote the agent guideline files for the organiser, admin and door apps
             (commands, architecture, domain rules, a merge gate). 158 of my 167 commits from June to September 2026 carry
-            an AI co-author line, built from my written plans. I approved commits and did the browser QA myself.
+            an AI co-author line, built from my written plans. I plan each change, review every diff, test it in the browser,
+            and own the bugs.
           </li>
         </ul>
       </Engineers>

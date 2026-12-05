@@ -1,6 +1,6 @@
 # Nawfal Imran
 
-**Senior Full Stack Developer · Available for remote work**
+**Senior Full Stack Developer · 4+ years · Available for remote work**
 
 [nawfal.imran.dev0@gmail.com](mailto:nawfal.imran.dev0@gmail.com) · [nawfaldev19.github.io](https://nawfaldev19.github.io) · [LinkedIn](https://www.linkedin.com/in/nawfal-imran-886b13218/) · [GitHub](https://github.com/Nawfaldev19)
 
@@ -12,13 +12,13 @@ Full-stack developer who takes products from idea to production: design, build a
 
 ### Senior Full Stack Developer · DeltaLabs
 
-2023 – Present · An engineering studio that builds and maintains software products for clients
+May 2023 – Present · Full-time · An engineering studio that builds and maintains software products for clients
 
 #### A multi-tenant healthcare data platform
 
 2023 – present · in production · 1M+ patient lives, 30–45 physician organisations, viewer embedded in Epic (platform figures)
 
-- Was the platform's lead earlier, and reviewer and lead over its diagram-editor area from Oct 2025 to May 2026. I still review frontend and backend pull requests. Directed and reviewed work by a developer I supervised, including the editor's undo and redo. 500+ merged PRs I contributed to, across four codebases.
+- Was the platform's lead earlier, and reviewer and lead over its diagram-editor area from Oct 2025 to May 2026. I still review frontend and backend pull requests. Directed and reviewed work by a developer I supervised, including the editor's undo and redo. 500+ merged PRs I contributed to, 350+ of them my own, across four codebases.
 - Planned and shipped the React Flow 11→12 upgrade of the diagram editor, the shared component library and the EHR-embedded viewer: about 200 files, released in all three codebases on the same day.
 - Took large-diagram editing from under 10 to 40–56 fps, measured with React Scan on the production editor: I memoised nodes, narrowed selectors and isolated the alignment guides, and worked on the editor's per-node state, debounced drag and lazy loading.
 - Built and extended 10+ custom React Flow node types, and built editable connectors that became the default type, step and floating connectors, freehand drawing and layers, and alignment guides that only scan nodes in the viewport. Extended the editor's Zustand state and split the largest editor components into containers, hooks and small views in behaviour-preserving refactors, and did an accessibility and keyboard pass.
@@ -40,7 +40,7 @@ Jun 2026 – present · in production · full-stack developer
 
 Mar – May 2026 · shipped · AI-assisted (Cursor)
 
-- Made a finance report about 11× faster and cut its database queries from 12,000+ to about 9 (Rails, PostgreSQL). Grouped the SQL log into repeating query shapes first, then optimised all seven slow reports in under two weeks.
+- Made a finance report about 11× faster and cut its database queries from 12,000+ to about 9 (Rails, PostgreSQL). Grouped the SQL log into repeating query shapes first, then optimised all seven slow reports in under two weeks of work.
 - Checked the changes with before/after comparisons of the reports' JSON output, which caught two regressions that reading the code had missed, before they were committed.
 
 #### AI delivery workflow
@@ -65,7 +65,7 @@ Jun 2025 – Present · A live ticketing platform built as a side project with a
 ### Earlier
 
 - **Game Developer (Unity), vectographic** · Apr 2019 – May 2020: about a year part-time, plus a 3-month job.
-- **Game development and freelance client projects** · 2021 – 2023: private, confidential client projects (game development and web).
+- **Freelance client projects** · 2021 – 2023: part-time, private client work (game development and web).
 
 ## Projects
 
@@ -75,8 +75,8 @@ Jun 2025 – Present · A live ticketing platform built as a side project with a
 ## Skills
 
 - **Daily:** React, TypeScript, React Flow, Ruby on Rails, GraphQL, PostgreSQL, MySQL, data migrations, Git, Claude Code (subagents, skills, hooks, MCP servers)
-- **Comfortable:** Next.js, REST APIs, Konva, MUI (including large migrations), React Router, accessibility, frontend performance, Tiptap, SEO, background jobs (Sidekiq, Solid Queue), Action Cable, auth (sessions, JWT, device sessions, 2FA, role-based access, Devise), query optimisation and indexing, transactions and row locking, caching, Redis, MongoDB, Supabase, Firebase, Stripe, Docker, Vercel, Netlify, DigitalOcean, Cloudflare, Heroku, Cursor, GitHub
-- **Testing:** React Testing Library, RSpec, Minitest, Playwright
+- **Comfortable:** Next.js, REST APIs, Konva, MUI (including large migrations), React Router, accessibility, frontend performance, Tiptap, SEO, background jobs (Sidekiq, Solid Queue), Action Cable, auth (sessions, JWT, device sessions, 2FA, role-based access, Devise), query optimisation and indexing, transactions and row locking, caching, MongoDB, Supabase, Firebase, Stripe, Docker, Vercel, Netlify, DigitalOcean, Cloudflare, Heroku, Cursor, GitHub
+- **Testing:** React Testing Library, Vitest, RSpec, Minitest, Playwright
 - **Ways of working:** Scrum, code review, written async communication, remote teams
 
 ## Education

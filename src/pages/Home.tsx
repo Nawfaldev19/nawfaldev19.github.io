@@ -21,9 +21,9 @@ const sheet: { k: string; v: ReactNode; opt?: boolean }[] = [
 ]
 
 const results = [
-  { big: 'About 11×', small: 'faster finance report: 12,000+ database queries down to about 9' },
-  { big: '500+', small: 'merged PRs I contributed to, on a healthcare platform serving 1M+ patient lives' },
-  { big: '40–56 fps', small: 'large-diagram editing, up from under 10, measured with React Scan' },
+  { big: '11×', small: 'faster finance report, measured locally; 12,000+ queries per load down to ~9, counted from the code' },
+  { big: '500+', small: 'merged PRs I contributed to, 350+ of them my own, on a healthcare platform (1M+ patient lives)' },
+  { big: '40–56 fps', small: 'editing large diagrams, up from under 10, measured with React Scan' },
 ]
 
 // Log scale from 1 to 100k: position = log10(value) / 5.
@@ -35,7 +35,7 @@ const work: WorkRowData[] = [
     path: tixters.path,
     context: 'Tixters · live ticketing platform · lead developer',
     title: 'From idea to a live ticketing platform',
-    result: "About 86% of the organiser app's code, by git blame",
+    result: "86% of the organiser app's code, by git blame",
     rows: [
       ['Problem', 'Organisers needed one place to create an event, sell tickets, run the door and get paid.'],
       ['Call', 'On a live event, only venue, time and seating lock, and everything else stays editable.'],
@@ -56,18 +56,18 @@ const work: WorkRowData[] = [
     path: reportPerformance.path,
     context: 'Field-sales and installation platform · senior full stack developer',
     title: reportPerformance.title,
-    result: '12,000+ database queries per load down to about 9',
+    result: '12,000+ database queries per load down to ~9 (counted from the code)',
     rows: [
       ['Problem', 'The finance report fired more than 12,000 database queries every time it loaded.'],
       ['Call', 'I treated "the output must not change" as the one hard rule, and trusted data, not code review.'],
-      ['Result', 'All 7 slow reports optimised in under two weeks; a JSON comparison caught 2 regressions.'],
+      ['Result', 'All 7 slow reports optimised in under two weeks of work; a JSON comparison caught 2 regressions.'],
     ],
     tags: ['Rails', 'PostgreSQL', 'AI-assisted'],
     figure: (
       <BarChart
         title="Database queries per report load"
-        sub="Log scale"
-        summary="Before: 12,000+ database queries per load. After: about 9."
+        sub="Log scale · after count from the code"
+        summary="Before: 12,000+ database queries per load, measured. After: about 9, counted from the code."
         bars={[
           { label: 'Before', value: '12,000+', kind: 'old', left: 0, width: logPos(12000) },
           { label: 'After', value: '~9', kind: 'new', left: 0, width: logPos(9) },
@@ -88,23 +88,20 @@ const work: WorkRowData[] = [
     path: editors.path,
     context: 'Multi-tenant healthcare data platform · in production',
     title: editors.title,
-    result: 'Under 10 → 40–56 fps on large diagrams, measured with React Scan',
+    result: 'Measured with React Scan on the same diagrams, in production',
     rows: [
       [
         'Problem',
         'Large care-pathway diagrams ran below 10 fps, and a breaking library upgrade touched three codebases.',
       ],
-      [
-        'Call',
-        'The codebases share types, so I cut them over together in one release instead of letting them drift.',
-      ],
-      ['Result', 'About 200 files, released in all three codebases on the same day.'],
+      ['Call', 'I removed the causes of re-renders instead of tuning nodes one by one.'],
+      ['Result', '40–56 fps on the same diagrams. The upgrade (about 200 files) shipped in all three codebases on one day.'],
     ],
     tags: ['React Flow', 'TypeScript', 'Performance'],
     figure: (
       <BarChart
         title="Editing large diagrams"
-        sub="Frames per second, 0 to 60"
+        sub="Frames per second, measured with React Scan"
         summary="Before: under 10 frames per second. After: 40–56 frames per second."
         bars={[
           { label: 'Before', value: '<10', kind: 'old', left: 0, width: 15 },
@@ -124,11 +121,11 @@ const work: WorkRowData[] = [
 
 const jobs: { when: string; title: string; co: string; points?: string[] }[] = [
   {
-    when: '2023 – Present',
+    when: 'May 2023 – Present',
     title: 'Senior Full Stack Developer',
-    co: 'DeltaLabs · an engineering studio building products for clients',
+    co: 'DeltaLabs · full-time · an engineering studio building products for clients',
     points: [
-      'Healthcare data platform: lead earlier, then reviewer and lead over the diagram editor. 500+ merged PRs I contributed to, across four codebases.',
+      'Healthcare data platform: lead earlier, then reviewer and lead over the diagram editor. 500+ merged PRs I contributed to, 350+ of them my own, across four codebases.',
       'Clinic practice-management platform: digital consent end to end and clinical charting, in production.',
       'Field-sales platform: a finance report about 11× faster.',
     ],
@@ -144,12 +141,12 @@ const jobs: { when: string; title: string; co: string; points?: string[] }[] = [
   {
     when: '2021 – 2023',
     title: 'Freelance client projects',
-    co: 'Private client work: game development and web',
+    co: 'Part-time · private client work: game development and web',
   },
   {
     when: 'Apr 2019 – May 2020',
     title: 'Game Developer (Unity)',
-    co: 'vectographic',
+    co: 'vectographic · about a year part-time, plus a 3-month job',
   },
 ]
 
@@ -164,7 +161,7 @@ const moreWork: { title: string; text: string; href?: string }[] = [
   },
   {
     title: 'Mobile discovery and prototype',
-    text: 'Compared 9 mobile stacks and prototyped every admin screen on a 56-component design system. Not adopted yet.',
+    text: 'Compared 9 mobile stacks, then built a design system and a clickable prototype of every admin screen. Not adopted yet.',
   },
   {
     title: 'Open-source demos',
@@ -228,8 +225,8 @@ export function Home() {
               <div>
                 <p className="who-name">{NAME}</p>
                 <p className="who-line">
-                  <span className="dot" aria-hidden="true"></span>Senior Full Stack Developer · Available for remote
-                  work
+                  <span className="dot" aria-hidden="true"></span>Senior Full Stack Developer · 4+ years · Available
+                  for remote work
                 </p>
               </div>
             </div>
@@ -302,7 +299,7 @@ export function Home() {
 
       <section className="sec" aria-labelledby="more-h">
         <div className="wrap">
-          <SectionHead id="more-h" title="More work" intro="Smaller pieces, all in production unless noted." />
+          <SectionHead id="more-h" title="More work" intro="Smaller pieces. Client work is in production unless noted; the demos are open source." />
           <div className="grid2">
             {moreWork.map((w) => (
               <div className="item" key={w.title}>
