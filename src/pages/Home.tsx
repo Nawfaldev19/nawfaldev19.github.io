@@ -6,7 +6,7 @@ import { LINKS, NAME } from '../site'
 
 const sheet: { k: string; v: ReactNode; opt?: boolean }[] = [
   { k: 'Now', v: 'Senior Full Stack Developer at DeltaLabs' },
-  { k: 'Experience', v: '4+ years, most of it on web products' },
+  { k: 'Experience', v: '4+ years shipping production software' },
   { k: 'Also', v: 'Lead Developer of Tixters, a live ticketing platform' },
   { k: 'Daily stack', v: 'React, TypeScript, Rails, GraphQL, PostgreSQL' },
   { k: 'Works', v: 'Written first: tickets, docs, short updates', opt: true },
@@ -22,7 +22,7 @@ const sheet: { k: string; v: ReactNode; opt?: boolean }[] = [
 
 const results = [
   { big: 'About 11×', small: 'faster finance report: 12,000+ database queries down to about 9' },
-  { big: '350+', small: 'merged PRs on a healthcare platform serving 1M+ patient lives' },
+  { big: '500+', small: 'merged PRs I contributed to, on a healthcare platform serving 1M+ patient lives' },
   { big: '40–56 fps', small: 'large-diagram editing, up from under 10, measured with React Scan' },
 ]
 
@@ -54,7 +54,7 @@ const work: WorkRowData[] = [
   {
     slug: reportPerformance.slug,
     path: reportPerformance.path,
-    context: 'Field-sales and installation platform · alongside the senior developer',
+    context: 'Field-sales and installation platform · senior full stack developer',
     title: reportPerformance.title,
     result: '12,000+ database queries per load down to about 9',
     rows: [
@@ -128,7 +128,7 @@ const jobs: { when: string; title: string; co: string; points?: string[] }[] = [
     title: 'Senior Full Stack Developer',
     co: 'DeltaLabs · an engineering studio building products for clients',
     points: [
-      'Healthcare data platform: lead earlier, then reviewer and lead over the diagram editor. 350+ merged PRs across four codebases.',
+      'Healthcare data platform: lead earlier, then reviewer and lead over the diagram editor. 500+ merged PRs I contributed to, across four codebases.',
       'Clinic practice-management platform: digital consent end to end and clinical charting, in production.',
       'Field-sales platform: a finance report about 11× faster.',
     ],
@@ -137,12 +137,19 @@ const jobs: { when: string; title: string; co: string; points?: string[] }[] = [
     when: 'Jun 2025 – Present',
     title: 'Lead Developer',
     co: 'Tixters · a live ticketing platform, side project with a small team',
-    points: ['Made the product calls, specified the June 2026 rebuild, built most of the staff-facing apps.'],
+    points: [
+      'Shaped the product with the owner as their direct contact, specified the June 2026 rebuild, built most of the staff-facing apps.',
+    ],
   },
   {
-    when: '2019 – 2023',
-    title: 'Game development and freelance projects',
-    co: 'Unity game developer at vectographic, then private client work',
+    when: '2021 – 2023',
+    title: 'Freelance client projects',
+    co: 'Private client work: game development and web',
+  },
+  {
+    when: 'Apr 2019 – May 2020',
+    title: 'Game Developer (Unity)',
+    co: 'vectographic',
   },
 ]
 
@@ -304,6 +311,10 @@ export function Home() {
               </div>
             ))}
           </div>
+          <p className="also">
+            <em>Also:</em> an LLM step, in production, that splits dictated clinical notes into SOAP sections and writes
+            summaries, with retries, an input cap and cleaned-up output.
+          </p>
         </div>
       </section>
 
@@ -326,9 +337,10 @@ export function Home() {
           <div id="about">
             <h2>About</h2>
             <p className="about">
-              I started out building games in Unity, then moved to web products. Since 2023 I've worked on a healthcare
-              data platform, a clinic practice-management platform and a field-sales platform at DeltaLabs, and I led a
-              ticketing product as a side project with a small team. I still build small games for fun.
+              4+ years shipping production software. Since 2023 I've worked on a healthcare data platform, a clinic
+              practice-management platform and a field-sales platform at DeltaLabs, and I led a ticketing product as a
+              side project with a small team. I started out building games in Unity, and I still build small games for
+              fun.
             </p>
           </div>
           <div>

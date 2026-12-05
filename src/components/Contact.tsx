@@ -35,7 +35,7 @@ export function HeroCta() {
   )
 }
 
-/** Closing call-to-action row in the contact section. */
+/** Closing call-to-action row in the contact section: email, CV and profile links. */
 export function ContactCta() {
   return (
     <div className="cta">
@@ -46,6 +46,11 @@ export function ContactCta() {
       <a className="link" href={LINKS.cvPdf}>
         Download CV
       </a>
+      {PROFILES.map(([href, label]) => (
+        <a key={href} className="link quiet" href={href} rel="me">
+          {label}
+        </a>
+      ))}
     </div>
   )
 }

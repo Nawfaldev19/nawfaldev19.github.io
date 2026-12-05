@@ -22,7 +22,7 @@ export function Editors() {
             ['Oct 2025 to May 2026', 'I was reviewer and lead over the editor area.'],
             [
               'Mine',
-              'the upgrade plan and the upgrade; 10+ node types; much of the node layer; connectors, alignment guides and drawing tools; the fps work; 17 refactors that split up the editor; a version-restore fix; link-based access and a search-leak fix.',
+              'the upgrade plan and the upgrade; 10+ custom React Flow node types, built and extended; connectors, alignment guides and drawing tools; the fps work; 17 refactors that split up the editor; a version-restore fix; link-based access and a search-leak fix.',
             ],
             [
               'Shared',
@@ -53,11 +53,11 @@ export function Editors() {
             follow-ups after.
           </li>
           <li>
-            <strong>Speed.</strong> I profiled with React Scan and removed the causes of re-renders.
+            <strong>Speed.</strong> I profiled with React Scan. I memoised nodes, narrowed selectors and isolated the
+            alignment guides, and worked on the editor's per-node state, debounced drag and lazy loading.
           </li>
           <li>
-            <strong>Editor features.</strong> I added 10+ node types with custom shapes and content, and
-            built much of the node layer. I built editable connectors that became the editor's default connector, then
+            <strong>Editor features.</strong> I built and extended 10+ custom React Flow node types. I built editable connectors that became the editor's default connector, then
             right-angle and floating connectors. I added freehand drawing, layers and rotation for line shapes, and rebuilt
             the alignment guides.
           </li>
@@ -91,7 +91,7 @@ export function Editors() {
             the production editor. In production.
           </li>
           <li>Three codebases moved to React Flow 12 in one release, with no long freeze. Shipped.</li>
-          <li>350+ merged pull requests of mine on this platform (May 2023 to May 2026, four codebases).</li>
+          <li>500+ merged PRs I contributed to on this platform, across four codebases.</li>
           <li>
             <strong>Platform scale (the platform's figures, not my results):</strong> 1M+ patient lives, 30–45 physician
             organisations, about 760k lines of code, 450+ database tables, 1,000+ releases.
@@ -159,7 +159,7 @@ export function Editors() {
         </p>
         <p>
           <strong>Rendering (under 10 → 40–56 fps).</strong> Found with React Scan: selection and drag re-rendered the
-          whole diagram, and alignment guides rendered inside the main editor. My techniques:
+          whole diagram, and alignment guides rendered inside the main editor. My changes:
         </p>
         <ul>
           <li>
@@ -167,15 +167,13 @@ export function Editors() {
             editor's 17 node types;
           </li>
           <li>narrowed Zustand store selectors so a selection or a drag no longer re-renders the whole diagram;</li>
-          <li>per-node stores;</li>
-          <li>alignment guides moved into their own component, out of the main render path;</li>
-          <li>debounced drag and pan;</li>
-          <li>lazy loading.</li>
+          <li>alignment guides moved into their own component, out of the main render path.</li>
         </ul>
+        <p>I also worked on the editor's per-node state, debounced drag and pan, and lazy loading.</p>
         <p>
-          <strong>State and structure.</strong> I built and extended the editor's Zustand state. I also broke the editor's
-          components into small parts, and in the parts that re-rendered on every movement I memoised the inner pieces
-          that didn't need to, which fed straight into the speed-up.
+          <strong>State and structure.</strong> I extended the editor's Zustand state, narrowed selectors and split
+          components into small parts. In the parts that re-rendered on every movement I memoised the inner pieces that
+          didn't need to, which fed straight into the speed-up.
         </p>
         <p>
           <strong>Apollo.</strong> I worked deep in Apollo Client's cache: cache policies (key arguments, custom merges,

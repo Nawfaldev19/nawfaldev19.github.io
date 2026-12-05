@@ -6,7 +6,7 @@
 
 ## Summary
 
-Full-stack developer who takes products from idea to production: design, build and ship. 4+ years of development, working daily in React, TypeScript, Ruby on Rails, GraphQL and PostgreSQL. At DeltaLabs since 2023 on healthcare, clinic and field-sales platforms: I made a finance report about 11× faster, took large-diagram editing from under 10 to 40–56 fps (measured with React Scan), and built digital consent and clinical charting for a clinic platform in production. Lead Developer of Tixters, a live ticketing platform built as a side project with a small team, where I made the product calls and built most of the staff-facing apps. I design and run a gated multi-agent AI workflow (six roles per ticket, three human approval gates, 50+ tickets) and review changes against a spec and tests before they merge.
+Full-stack developer who takes products from idea to production: design, build and ship. 4+ years shipping production software, working daily in React, TypeScript, Ruby on Rails, GraphQL and PostgreSQL. At DeltaLabs since 2023 on healthcare, clinic and field-sales platforms: I made a finance report about 11× faster, took large-diagram editing from under 10 to 40–56 fps (measured with React Scan), and built digital consent and clinical charting for a clinic platform in production. Lead Developer of Tixters, a live ticketing platform built as a side project with a small team, where I made the product calls and built most of the staff-facing apps. I design and run a gated multi-agent AI workflow (six roles per ticket, three human approval gates, 50+ tickets) and review changes against a spec and tests before they merge.
 
 ## Experience
 
@@ -18,10 +18,10 @@ Full-stack developer who takes products from idea to production: design, build a
 
 2023 – present · in production · 1M+ patient lives, 30–45 physician organisations, viewer embedded in Epic (platform figures)
 
-- Was the platform's lead earlier, and reviewer and lead over its diagram-editor area from Oct 2025 to May 2026. I still review frontend and backend pull requests. Directed and reviewed work by a developer I supervised, including the editor's undo and redo. 350+ merged pull requests of mine across four codebases.
+- Was the platform's lead earlier, and reviewer and lead over its diagram-editor area from Oct 2025 to May 2026. I still review frontend and backend pull requests. Directed and reviewed work by a developer I supervised, including the editor's undo and redo. 500+ merged PRs I contributed to, across four codebases.
 - Planned and shipped the React Flow 11→12 upgrade of the diagram editor, the shared component library and the EHR-embedded viewer: about 200 files, released in all three codebases on the same day.
-- Took large-diagram editing from under 10 to 40–56 fps, measured with React Scan on the production editor, by memoising node parts, narrowing Zustand store selectors and moving alignment guides out of the main render path.
-- Built much of the editor's interaction layer: 10+ node types with custom shapes and content, editable connectors that became the default type, step and floating connectors, freehand drawing and layers, and alignment guides that only scan nodes in the viewport. Split the largest editor components into containers, hooks and small views in behaviour-preserving refactors, and did an accessibility and keyboard pass.
+- Took large-diagram editing from under 10 to 40–56 fps, measured with React Scan on the production editor: I memoised nodes, narrowed selectors and isolated the alignment guides, and worked on the editor's per-node state, debounced drag and lazy loading.
+- Built and extended 10+ custom React Flow node types, and built editable connectors that became the default type, step and floating connectors, freehand drawing and layers, and alignment guides that only scan nodes in the viewport. Extended the editor's Zustand state and split the largest editor components into containers, hooks and small views in behaviour-preserving refactors, and did an accessibility and keyboard pass.
 - Designed and built link-based access to shared clinical diagrams, checked in each GraphQL resolver that serves diagram content; closed a cross-organisation leak in global search; built member groups that keep themselves current through background jobs and bulk inserts.
 - Co-led the MUI v4→v5 migration, delivered about half of v6 and key areas of v7, plus React 18.3 and the router groundwork for React 19, with no feature freeze. Analysed the bundle and moved PR-preview builds onto Vite.
 - On the Rails API: GraphQL types, resolvers and backward-compatible mutations, a generic settings API with a shared settings hook, trigram search, query fixes (a query-per-node pattern removed, a DISTINCT-over-JSON crash fixed) and RSpec request specs. On the client: Apollo Client cache policies and direct cache reads and writes.
@@ -30,7 +30,7 @@ Full-stack developer who takes products from idea to production: design, build a
 
 Jun 2026 – present · in production · full-stack developer
 
-- Built digital consent end to end: the consent-form builder, signing in the clinic or by a link with no login, consent gates, and signed PDFs rendered from a frozen copy so they never change. Built per-patient consent scheduling: each form repeats on its own cadence (once, every 6 months, yearly or lifetime), worked out at runtime.
+- Built digital consent end to end: the consent-form builder, signing in the clinic or by a link with no login, consent gates, and signed PDFs rendered from a frozen copy so they never change. Built per-patient consent scheduling: each form repeats on its own cadence (every visit, once, every 6 or 12 months, or lifetime), worked out at runtime per patient.
 - Built clinical charting with an LLM step, in production, that splits a dictated note into SOAP sections and writes provider and client summaries, with retries, an input cap and sanitised output. Extended the charting questionnaire builder.
 - Moved a clinic's clinical records off a previous system that had no export: resumable extraction tools, a second independent count that caught a data-loss bug, a same-day schema change and production backfill scripts. The team ran the final import.
 - Ran mobile discovery at the company's request: compared 9 mobile stacks, narrowed 122 design variations to 44, built a 56-component design system and a clickable prototype of every admin screen, checked by a 29-rule release gate with 0 broken interactions in 4,834 automated taps. Not adopted yet.
@@ -38,7 +38,7 @@ Jun 2026 – present · in production · full-stack developer
 
 #### A field-sales and installation platform
 
-Mar – May 2026 · shipped · alongside the senior developer, AI-assisted (Cursor)
+Mar – May 2026 · shipped · AI-assisted (Cursor)
 
 - Made a finance report about 11× faster and cut its database queries from 12,000+ to about 9 (Rails, PostgreSQL). Grouped the SQL log into repeating query shapes first, then optimised all seven slow reports in under two weeks.
 - Checked the changes with before/after comparisons of the reports' JSON output, which caught two regressions that reading the code had missed, before they were committed.
@@ -55,7 +55,7 @@ Mar – May 2026 · shipped · alongside the senior developer, AI-assisted (Curs
 
 Jun 2025 – Present · A live ticketing platform built as a side project with a small team (2–4 developers) · [tixters.com](https://tixters.com)
 
-- Made the product calls: a live-event lock list, a seat-map builder for layout and zones only, all-in or itemised fee display, holding seats for the organiser vs booking them for a customer, edit after publish, and Vite + React over the Next.js template. I was the product owner's direct contact.
+- Made the product calls: a live-event lock list, a seat-map builder for layout and zones only, all-in or itemised fee display, holding seats for the organiser vs booking them for a customer, edit after publish, and Vite + React over the Next.js template. Shaped the product with the owner as their direct contact.
 - Designed and specified the June 2026 rebuild: ticket tiers, the fee display, a product spec, a seating-layout spec and a QA plan, written with AI, plus a playground prototype the wizard's rules came from. Built the rebuild's organiser side.
 - Built about 86% of the organiser app (by git blame) and most of the admin and door check-in apps, in React with Apollo Client, plus backend features for my own work in the Rails GraphQL API.
 - Built the venue seat-map builder through three generations, ending in a Konva canvas engine that became the shared package behind the admin builder, organiser seating and the buyer seat picker. Stress-tested it with a 5,760-seat venue.

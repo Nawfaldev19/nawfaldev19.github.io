@@ -42,7 +42,7 @@ export const tixters: CaseCard = {
   judgment:
     "On a live event, only venue, time and seating lock, and everything else stays editable. I turned the server's existing full freeze of published events into that field-level allowlist.",
   differently:
-    "I'd record the result of my 5,760-seat stress test, because I can explain the method but have no number to show.",
+    "I'd make the 5,760-seat stress test a saved, repeatable benchmark from the start, so every release is measured against it.",
   oneLine:
     'Our small team took Tixters from idea to a live ticketing platform. I made the product calls, designed and specified the rebuild, and built most of the three staff-facing apps.',
 }
@@ -53,7 +53,7 @@ export const reportPerformance: CaseCard = {
   title: 'A finance report about 11× faster',
   context: 'A field-sales and installation platform',
   status: 'shipped',
-  role: 'built, AI-assisted, alongside the senior developer',
+  role: 'built and verified, AI-assisted',
   number: (
     <>
       Finance report: <strong>12,000+</strong> database queries per load down to <strong>about 9</strong>
@@ -93,7 +93,7 @@ export const editors: CaseCard = {
   did: [
     'Planned and shipped the React Flow 11→12 upgrade: about 200 files, released in all three codebases on the same day.',
     'Took large-diagram editing from under 10 to 40–56 fps, measured with React Scan.',
-    'Added 10+ node types with custom shapes and content, plus connectors, alignment guides and drawing tools.',
+    'Built and extended 10+ custom React Flow node types, plus connectors, alignment guides and drawing tools.',
   ],
   judgment:
     "The three codebases share the library's types, so I cut them over together in one release instead of letting them drift apart over weeks.",

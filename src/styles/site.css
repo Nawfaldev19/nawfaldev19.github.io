@@ -825,6 +825,16 @@ main:focus {
   color: var(--muted);
   font-size: 15.5px;
 }
+.also {
+  margin-top: 40px;
+  color: var(--muted);
+  max-width: 72ch;
+}
+.also em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--text);
+}
 
 /* About + FAQ */
 .split {

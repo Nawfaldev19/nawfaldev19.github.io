@@ -17,10 +17,13 @@ export function Tixters() {
       <Section title="My role">
         <RoleList
           rows={[
-            ['Title', 'Lead developer, on a small team (2–4 developers), June 2025 to present.'],
+            [
+              'Title',
+              'Lead developer, on a small team (2–4 developers), June 2025 to present. I shaped the product with the owner as their direct contact.',
+            ],
             [
               'Mine',
-              "the product calls, the rebuild's design and specs, about 86% of the organiser app, 98% of the door app, about three-quarters of the admin app, the seat-map engine, and backend features for my own work (16% of backend lines). I worked directly with the product owner.",
+              "the product calls, the rebuild's design and specs, about 86% of the organiser app, 98% of the door app, about three-quarters of the admin app, the seat-map engine, and backend features for my own work (16% of backend lines).",
             ],
             ['Shared', 'manual deploys.'],
             [
@@ -69,7 +72,7 @@ export function Tixters() {
         <h3>2. Design: the June 2026 rebuild.</h3>
         <p>
           I designed and specified it: ticket tiers, the fee display, a product spec, a seating-layout spec and a QA
-          plan, written with AI. I built a playground prototype and showed it to the product owner;
+          plan, written with AI. I built a playground prototype and showed it to the owner;
           the wizard's step and publish rules came from it.
         </p>
 
@@ -140,8 +143,8 @@ export function Tixters() {
 
       <Section title="What I'd do differently">
         <p>
-          I'd record the result of the 5,760-seat stress test. I ran it but wrote no number down, so I can show the
-          method, not the outcome.
+          I'd make the 5,760-seat stress test a saved, repeatable benchmark from the start, so every release is
+          measured against it.
         </p>
       </Section>
 
