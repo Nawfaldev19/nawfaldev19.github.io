@@ -1,33 +1,38 @@
-// Client module on every page: the copy-email button, plus the Ink Field background loaded
-// lazily after first paint (it never blocks rendering). Everything else is static HTML.
+// Client module on every page: the copy-email buttons, plus the Ink Field background loaded
+// lazily after first paint (it never blocks rendering). The field only starts when the page has
+// a [data-ink] layer, which Document.tsx renders when INK_FIELD is on. Everything else is static HTML.
 
 function setupCopy() {
-  const btn = document.getElementById('copy') as HTMLButtonElement | null
-  const addr = document.getElementById('addr')
-  const status = document.querySelector<HTMLElement>('.copied')
-  if (!btn || !addr || !navigator.clipboard) return
-  btn.hidden = false
-  let timer = 0
-  btn.addEventListener('click', () => {
-    navigator.clipboard.writeText(addr.textContent?.trim() ?? '').then(
-      () => {
-        btn.textContent = 'Copied'
-        if (status) status.textContent = 'Email address copied'
-        clearTimeout(timer)
-        timer = window.setTimeout(() => {
-          btn.textContent = 'Copy'
-          if (status) status.textContent = ''
-        }, 1600)
-      },
-      () => {
-        const range = document.createRange()
-        range.selectNodeContents(addr)
-        const sel = getSelection()
-        sel?.removeAllRanges()
-        sel?.addRange(range)
-      },
-    )
-  })
+  if (!navigator.clipboard) return
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('button.copy[data-copy]')) {
+    const box = btn.closest('.mail')
+    const addr = box?.querySelector<HTMLElement>('.addr')
+    const status = box?.querySelector<HTMLElement>('.copied')
+    btn.hidden = false
+    let timer = 0
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(btn.dataset.copy ?? '').then(
+        () => {
+          btn.textContent = 'Copied'
+          if (status) status.textContent = 'Email address copied'
+          clearTimeout(timer)
+          timer = window.setTimeout(() => {
+            btn.textContent = 'Copy'
+            if (status) status.textContent = ''
+          }, 1600)
+        },
+        () => {
+          // Clipboard refused: select the address so it can be copied by hand.
+          if (!addr) return
+          const range = document.createRange()
+          range.selectNodeContents(addr)
+          const sel = getSelection()
+          sel?.removeAllRanges()
+          sel?.addRange(range)
+        },
+      )
+    })
+  }
 }
 
 function startInk() {

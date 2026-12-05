@@ -13,8 +13,15 @@ export type PageMeta = {
   jsonLd?: object
 }
 
-/** Fixed, full-viewport Ink Field background shared by every page; the canvas is drawn by main.ts. */
+/**
+ * Switch for the animated Ink Field background (src/client/ink-field.ts) on every page,
+ * the playground included. Off: no canvas is rendered and the field's script never loads.
+ */
+export const INK_FIELD = false
+
+/** Fixed, full-viewport Ink Field background; the canvas is drawn by main.ts. */
 export function InkBackground() {
+  if (!INK_FIELD) return null
   return (
     <div className="ink-bg" data-ink aria-hidden="true">
       <canvas className="ink"></canvas>

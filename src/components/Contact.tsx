@@ -1,22 +1,50 @@
-import { EMAIL, LINKS } from '../site'
+import { EMAIL, LINKS, PROFILES } from '../site'
 
-/** Links row used in the hero and the contact section. */
-export function ProfileLinks({ withEmail = false }: { withEmail?: boolean }) {
+/** The email address with a Copy button. The button stays hidden until main.ts enables it. */
+export function EmailCopy() {
+  return (
+    <span className="mail">
+      <a className="addr" href={`mailto:${EMAIL}`}>
+        {EMAIL}
+      </a>
+      <button className="copy" type="button" data-copy={EMAIL} hidden>
+        Copy
+      </button>
+      <span className="copied vh" role="status" aria-live="polite"></span>
+    </span>
+  )
+}
+
+/** Hero call-to-action row: email, CV and profile links, then the address. */
+export function HeroCta() {
   return (
     <div className="cta">
-      {withEmail ? (
-        <a className="btn primary" href={`mailto:${EMAIL}`}>
-          Email me
-        </a>
-      ) : null}
-      <a className="btn" href={LINKS.cvPdf}>
+      <a className="btn primary" href={`mailto:${EMAIL}`}>
+        Email me
+      </a>
+      <a className="link" href={LINKS.cvPdf}>
         Download CV
       </a>
-      <a className="btn" href={LINKS.linkedin} rel="me">
-        LinkedIn
+      {PROFILES.map(([href, label]) => (
+        <a key={href} className="link quiet" href={href} rel="me">
+          {label}
+        </a>
+      ))}
+      <EmailCopy />
+    </div>
+  )
+}
+
+/** Closing call-to-action row in the contact section. */
+export function ContactCta() {
+  return (
+    <div className="cta">
+      <a className="btn primary" href={`mailto:${EMAIL}`}>
+        Email me
       </a>
-      <a className="btn" href={LINKS.github} rel="me">
-        GitHub
+      <EmailCopy />
+      <a className="link" href={LINKS.cvPdf}>
+        Download CV
       </a>
     </div>
   )

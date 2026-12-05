@@ -13,10 +13,17 @@ export const OG_IMAGE = '/og.png'
 /** Main navigation, shared by the prerendered pages and the playground. */
 export const NAV = [
   ['/#work', 'Work'],
+  ['/#experience', 'Experience'],
   ['/#how', 'How I work'],
   ['/#about', 'About'],
   ['/playground/', 'Playground'],
-  ['/#contact', 'Contact'],
+  ['/cv/', 'CV'],
+] as const
+
+/** Profile links shown after the main navigation. */
+export const PROFILES = [
+  [LINKS.linkedin, 'LinkedIn'],
+  [LINKS.github, 'GitHub'],
 ] as const
 
 export const abs = (path: string) => SITE_URL + path
