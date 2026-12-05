@@ -129,14 +129,14 @@ export function Bars({ bars, ticks }: { bars: Bar[]; ticks?: [number, string][] 
           <div className="track">
             <div
               className={`fill ${b.kind}`}
-              style={{ left: `${b.left}%`, width: `${b.width}%`, animationDelay: `${0.1 + i * 0.45}s` }}
+              style={{ left: `${b.left}%`, width: `${b.width}%`, transitionDelay: `${0.1 + i * 0.45}s` }}
             ></div>
             <span
               className="fill-v"
               style={
                 b.left + b.width > 72
-                  ? { right: `calc(${100 - b.left - b.width}% + 8px)`, animationDelay: `${0.5 + i * 0.45}s` }
-                  : { left: `calc(${b.left + b.width}% + 8px)`, animationDelay: `${0.5 + i * 0.45}s` }
+                  ? { right: `calc(${100 - b.left - b.width}% + 8px)`, transitionDelay: `${0.5 + i * 0.45}s` }
+                  : { left: `calc(${b.left + b.width}% + 8px)`, transitionDelay: `${0.5 + i * 0.45}s` }
               }
               data-in={b.left + b.width > 72 ? '' : undefined}
             >
@@ -158,17 +158,15 @@ export function Bars({ bars, ticks }: { bars: Bar[]; ticks?: [number, string][] 
   )
 }
 
-/** A data panel in the same window chrome as the screenshots: a headline, bars and a source note. */
+/** A data panel in the same window chrome as the screenshots: bars and a source note. */
 export function DataPanel({
   label,
-  head,
   summary,
   bars,
   ticks,
   source,
 }: {
   label: string
-  head: ReactNode
   /** Text alternative for the bars. */
   summary: string
   bars: Bar[]
@@ -178,9 +176,6 @@ export function DataPanel({
   return (
     <Frame label={label} className="frame-data">
       <figure className="dpanel">
-        <p className="dpanel-head" aria-hidden="true">
-          {head}
-        </p>
         <p className="vh">{summary}</p>
         <Bars bars={bars} ticks={ticks} />
         <figcaption className="src">{source}</figcaption>

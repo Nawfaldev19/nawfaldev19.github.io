@@ -35,7 +35,7 @@
   --line: #25292f;
   --dot: #2c3138;
   --text: #eceff4;
-  --muted: #9a9fa8;
+  --muted: #a3a8b1;
   --orange: #f26b33;
   --lime: #cfe3a3;
   --on-accent: #170e04;
@@ -549,7 +549,7 @@ main:focus {
   right: 0;
   width: min(760px, 70vw);
   height: 620px;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--orange) 9%, transparent), transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--orange) 6%, transparent), transparent);
   pointer-events: none;
 }
 .hero-grid {
@@ -607,8 +607,8 @@ main:focus {
 }
 .hero h1 {
   font-size: clamp(38px, 4.3vw, 62px);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   max-width: 19ch;
 }
 .h1-hot {
@@ -618,10 +618,9 @@ main:focus {
 }
 .scribble {
   position: absolute;
-  left: -2%;
-  right: -4%;
+  left: 0;
   bottom: -0.16em;
-  width: 106%;
+  width: 88%;
   height: 0.24em;
   overflow: visible;
 }
@@ -753,7 +752,7 @@ main:focus {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font: 500 11.5px/22px var(--mono);
+  font: 500 12px/22px var(--mono);
   color: var(--muted);
   padding: 0 12px;
   border-radius: 6px;
@@ -761,6 +760,16 @@ main:focus {
 }
 .frame-shot .frame-body {
   padding: 0;
+}
+/* Home: crop the wizard screenshot to its seat map so the UI reads at row size. */
+.row .frame-shot .frame-body {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.row .frame-shot img {
+  width: 136%;
+  max-width: none;
+  margin: -10% 0 0 -13%;
 }
 .frame-shot img {
   display: block;
@@ -802,7 +811,7 @@ main:focus {
 .ro-big {
   font: 700 clamp(30px, 2.9vw, 40px) / 1 var(--display);
   letter-spacing: -0.03em;
-  color: var(--lime);
+  color: var(--text);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -819,21 +828,22 @@ main:focus {
   min-height: 24px;
   margin: -6px -4px -6px -2px;
   vertical-align: middle;
-  color: var(--orange);
+  color: var(--muted);
   text-decoration: none;
-  font: 600 11px var(--mono);
+  font: 600 12px var(--mono);
 }
 .fn sup {
   vertical-align: 0.5em;
   line-height: 0;
 }
 .fn:hover {
-  color: var(--orange-hi);
+  color: var(--orange);
   text-decoration: underline;
 }
 .src {
   margin-top: 8px;
-  font: 12px/1.45 var(--mono);
+  font-size: 13px;
+  line-height: 1.45;
   color: var(--muted);
 }
 
@@ -895,7 +905,7 @@ main:focus {
   position: relative;
   height: 16px;
   margin: 2px 0 0 62px;
-  font: 11px/16px var(--mono);
+  font: 12px/16px var(--mono);
   color: var(--muted);
 }
 .axis span {
@@ -909,19 +919,22 @@ main:focus {
 .axis span:last-child {
   transform: translateX(-100%);
 }
-/* Bars grow in once their block scrolls into view; html.mo is set before paint, .in by main.ts. */
+/* Bars grow in once their block scrolls into view; html.mo is set before paint, .in by main.ts.
+   Transitions, not animations, so a resize never replays them. */
 @media (prefers-reduced-motion: no-preference) {
   .mo [data-rv] .fill {
     transform: scaleX(0);
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   .mo [data-rv] .fill-v {
     opacity: 0;
+    transition: opacity 0.4s ease-out;
   }
   .mo [data-rv].in .fill {
-    animation: grow 0.9s cubic-bezier(0.3, 1.35, 0.5, 1) both;
+    transform: none;
   }
   .mo [data-rv].in .fill-v {
-    animation: fade 0.4s ease-out both;
+    opacity: 1;
   }
 }
 @keyframes grow {
@@ -969,8 +982,8 @@ main:focus {
 }
 @media (min-width: 1024px) {
   .sec-grid {
-    grid-template-columns: 200px minmax(0, 1fr);
-    column-gap: 48px;
+    grid-template-columns: 168px minmax(0, 1fr);
+    column-gap: 40px;
     align-items: start;
   }
   .sec-head {
@@ -992,10 +1005,10 @@ main:focus {
 .row {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: clamp(24px, 3.5vw, 48px);
   align-items: center;
-  padding: clamp(28px, 4vw, 48px) 0;
+  padding: clamp(24px, 3vw, 36px) 0;
   border-bottom: 1px solid var(--line);
   transition: opacity 0.25s ease;
 }
@@ -1010,9 +1023,9 @@ main:focus {
   margin-bottom: 18px;
 }
 .row-num {
-  font: 700 clamp(44px, 4.6vw, 64px) / 0.95 var(--display);
-  letter-spacing: -0.04em;
-  color: var(--lime);
+  font: 700 clamp(38px, 3.6vw, 52px) / 0.95 var(--display);
+  letter-spacing: -0.035em;
+  color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 .row-note {
@@ -1113,24 +1126,9 @@ main:focus {
 }
 /* Data panels: same chrome as the screenshot, with a big before → after head. */
 .dpanel {
-  padding: 22px 24px 18px;
+  padding: 26px 24px 18px;
   display: grid;
   gap: 16px;
-}
-.dpanel-head {
-  font: 700 clamp(26px, 2.6vw, 36px) / 1 var(--display);
-  letter-spacing: -0.03em;
-  color: #6d727b;
-  font-variant-numeric: tabular-nums;
-}
-.dpanel-head em {
-  font-style: normal;
-  color: var(--lime);
-}
-.dpanel-head .to {
-  color: var(--deco);
-  font-weight: 400;
-  margin-inline: 0.15em;
 }
 .dpanel .hbar {
   grid-template-columns: 56px minmax(0, 1fr);
@@ -1402,7 +1400,18 @@ details > summary::-webkit-details-marker {
     gap: 12px;
   }
   .ro-big {
-    font-size: 30px;
+    font-size: 28px;
+    min-width: 4.2ch;
+  }
+  .readout .bars,
+  .readout .src {
+    display: none;
+  }
+  .readout-list > li {
+    padding: 12px 0;
+  }
+  .ro-top {
+    margin-bottom: 0;
   }
   .facts {
     display: grid;
@@ -2061,12 +2070,13 @@ details[open] > summary .chev {
     transform-box: fill-box;
     transform-origin: left center;
     transform: scaleX(0);
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   .mo .chart[data-rv].in rect {
-    animation: grow 0.9s cubic-bezier(0.3, 1.35, 0.5, 1) both;
+    transform: none;
   }
   .mo .chart[data-rv].in rect:nth-of-type(2n) {
-    animation-delay: 0.35s;
+    transition-delay: 0.35s;
   }
 }
 
@@ -2254,6 +2264,8 @@ html.lb-open {
 }
 .nf-links a {
   display: grid;
+  align-content: space-between;
+  min-height: 150px;
   gap: 10px;
   height: 100%;
   padding: 18px 20px;
@@ -2278,12 +2290,18 @@ html.lb-open {
   .nf-links {
     grid-template-columns: minmax(0, 1fr);
   }
+  .nf-links a {
+    min-height: 0;
+  }
+  .nf .cta .btn:not(.primary) {
+    display: none;
+  }
 }
 .nf {
   display: grid;
   justify-items: center;
-  gap: 14px;
-  padding-block: 32px 40px;
+  gap: 12px;
+  padding-block: 20px 32px;
   text-align: center;
 }
 .nf h1 {

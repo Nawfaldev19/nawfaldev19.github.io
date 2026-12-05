@@ -3,7 +3,49 @@ import { CaseLayout, Chart, Engineers, Figure, Highlights, RoleList, Section } f
 
 export function Editors() {
   return (
-    <CaseLayout c={editors}>
+    <CaseLayout
+      c={editors}
+      hero={
+            <Chart
+              legend={false}
+              label="Frames per second when editing large diagrams, measured with React Scan. Before: under 10. After: 40 to 56."
+              height={124}
+              caption="Frames per second on large diagrams, measured with React Scan. Before: under 10 fps (bar drawn to 10). After: 40–56 fps (the lighter segment is the range)."
+            >
+              <line className="grid" x1="0" x2="0" y1="18" y2="96" />
+              <text className="tick" x="0" y="116" textAnchor="start">
+                0
+              </text>
+              <line className="grid" x1="26.7%" x2="26.7%" y1="18" y2="96" />
+              <text className="tick" x="26.7%" y="116" textAnchor="middle">
+                20
+              </text>
+              <line className="grid" x1="53.3%" x2="53.3%" y1="18" y2="96" />
+              <text className="tick" x="53.3%" y="116" textAnchor="middle">
+                40
+              </text>
+              <line className="grid" x1="80.0%" x2="80.0%" y1="18" y2="96" />
+              <text className="tick" x="80.0%" y="116" textAnchor="middle">
+                60 fps
+              </text>
+              <text className="lab" x="0" y="14">
+                Before
+              </text>
+              <rect className="bar-b" x="0" y="22" width="13.3%" height="18" rx="2" />
+              <text x="13.3%" dx="8" y="35">
+                under 10
+              </text>
+              <text className="lab" x="0" y="64">
+                After
+              </text>
+              <rect className="bar-a" x="0" y="72" width="53.3%" height="18" rx="2" />
+              <rect className="bar-r" x="53.3%" y="72" width="21.3%" height="18" />
+              <text x="74.7%" dx="8" y="85">
+                40–56
+              </text>
+            </Chart>
+      }
+    >
       <Section title="In one line">
         <p className="lede">
           I took large-diagram editing in a production editor from under 10 to 40–56 fps, measured with React Scan, and
@@ -98,44 +140,6 @@ export function Editors() {
             organisations, about 760k lines of code, 450+ database tables, 1,000+ releases.
           </li>
         </ul>
-        <Chart
-          legend={false}
-          label="Frames per second when editing large diagrams, measured with React Scan. Before: under 10. After: 40 to 56."
-          height={124}
-          caption="Frames per second on large diagrams, measured with React Scan. Before: under 10 fps (bar drawn to 10). After: 40–56 fps (the lighter segment is the range)."
-        >
-          <line className="grid" x1="0" x2="0" y1="18" y2="96" />
-          <text className="tick" x="0" y="116" textAnchor="start">
-            0
-          </text>
-          <line className="grid" x1="26.7%" x2="26.7%" y1="18" y2="96" />
-          <text className="tick" x="26.7%" y="116" textAnchor="middle">
-            20
-          </text>
-          <line className="grid" x1="53.3%" x2="53.3%" y1="18" y2="96" />
-          <text className="tick" x="53.3%" y="116" textAnchor="middle">
-            40
-          </text>
-          <line className="grid" x1="80.0%" x2="80.0%" y1="18" y2="96" />
-          <text className="tick" x="80.0%" y="116" textAnchor="middle">
-            60 fps
-          </text>
-          <text className="lab" x="0" y="14">
-            Before
-          </text>
-          <rect className="bar-b" x="0" y="22" width="13.3%" height="18" rx="2" />
-          <text x="13.3%" dx="8" y="35">
-            under 10
-          </text>
-          <text className="lab" x="0" y="64">
-            After
-          </text>
-          <rect className="bar-a" x="0" y="72" width="53.3%" height="18" rx="2" />
-          <rect className="bar-r" x="53.3%" y="72" width="21.3%" height="18" />
-          <text x="74.7%" dx="8" y="85">
-            40–56
-          </text>
-        </Chart>
         <p>
           <a href="/playground/">
             Try the demos <span aria-hidden="true">→</span>

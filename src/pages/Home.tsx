@@ -33,7 +33,7 @@ const metrics: Metric[] = [
     big: '11×',
     what: 'faster finance report',
     method: '/work/report-performance/#what-changed',
-    note: 'Measured locally · queries after: counted from the code',
+    note: 'Measured locally; after count from the code',
     summary: 'Database queries per load: 12,000+ before, about 9 after.',
     bars: [
       { label: 'Before', value: '12,000+', kind: 'old', left: 0, width: logPos(12000) },
@@ -44,7 +44,7 @@ const metrics: Metric[] = [
     big: '500+',
     what: 'merged PRs I contributed to, on a healthcare platform',
     method: '/work/editors/#what-changed',
-    note: '350+ of them my own, across four codebases',
+    note: '350+ of them my own',
     summary: '500+ merged pull requests contributed to, 350+ of them my own.',
     bars: [
       { label: 'All', value: '500+', kind: 'old', left: 0, width: 92 },
@@ -55,7 +55,7 @@ const metrics: Metric[] = [
     big: '40–56 fps',
     what: 'editing large diagrams, up from under 10',
     method: '/work/editors/#what-changed',
-    note: 'Measured with React Scan, same diagrams, in production',
+    note: 'React Scan, same diagrams, in production',
     summary: 'Frames per second editing large diagrams: under 10 before, 40 to 56 after.',
     bars: [
       { label: 'Before', value: '<10', kind: 'old', left: 0, width: 15 },
@@ -112,11 +112,6 @@ const work: WorkRowData[] = [
     figure: (
       <DataPanel
         label="Finance report · queries per load"
-        head={
-          <>
-            <span data-count>12,000+</span> <span className="to">→</span> <em data-count>~9</em>
-          </>
-        }
         summary="Before: 12,000+ database queries per load, measured. After: about 9, counted from the code."
         bars={[
           { label: 'Before', value: '12,000+', kind: 'old', left: 0, width: logPos(12000) },
@@ -157,11 +152,6 @@ const work: WorkRowData[] = [
     figure: (
       <DataPanel
         label="Diagram editor · frames per second"
-        head={
-          <>
-            <span>&lt;10</span> <span className="to">→</span> <em data-count>40–56</em>
-          </>
-        }
         summary="Before: under 10 frames per second. After: 40–56 frames per second."
         bars={[
           { label: 'Before', value: '<10', kind: 'old', left: 0, width: 15 },

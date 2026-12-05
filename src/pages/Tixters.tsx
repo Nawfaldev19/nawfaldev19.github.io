@@ -6,8 +6,8 @@ export function Tixters() {
     <CaseLayout
       c={tixters}
       hero={
-        <Figure name="01-organiser-dashboard" alt="The organiser dashboard, showing a list of demo events with filters." eager>
-          The organiser dashboard (my redesign). Demo data.
+        <Figure name="04-venue-builder-konva" alt="The Konva venue builder, showing a seated venue layout being edited." eager>
+          The canvas venue builder (my seat-map engine). Demo data.
         </Figure>
       }
     >
@@ -95,8 +95,8 @@ export function Tixters() {
           </a>
         </p>
 
-        <Figure name="04-venue-builder-konva" alt="The Konva venue builder, showing a seated venue layout being edited.">
-          Figure 1. The canvas venue builder. Demo data.
+        <Figure name="01-organiser-dashboard" alt="The organiser dashboard, showing a list of demo events with filters.">
+          Figure 1. The organiser dashboard (my redesign). Demo data.
         </Figure>
 
         <h3>4. Ship.</h3>
