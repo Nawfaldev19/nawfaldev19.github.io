@@ -541,6 +541,12 @@ main:focus {
 .hero .cta {
   margin-top: 32px;
 }
+/* Phones keep two actions in the hero; the profile links stay in the menu and footer. */
+@media (max-width: 640px) {
+  .hero .cta .link.quiet {
+    display: none;
+  }
+}
 
 /* Dossier sheet */
 .sheet {
