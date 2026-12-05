@@ -1,20 +1,49 @@
+/** A tiny seat map with one seat missing (drawn as an empty orange outline). Decorative. */
+function MissingSeat() {
+  const cols = 7
+  const rows = 4
+  const gone = [4, 2] // column, row of the missing seat
+  const seats = []
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const missing = c === gone[0] && r === gone[1]
+      seats.push(
+        <rect
+          key={`${c}-${r}`}
+          className={missing ? 'seat seat-gone' : 'seat'}
+          x={c * 22 + (c >= 4 ? 10 : 0)}
+          y={r * 22 + 22}
+          width="16"
+          height="16"
+          rx="4"
+        />,
+      )
+    }
+  }
+  return (
+    <svg className="nf-seats" viewBox="-2 0 166 110" width="166" height="110" aria-hidden="true" focusable="false">
+      <rect className="stage" x="30" y="0" width="102" height="8" rx="4" />
+      {seats}
+    </svg>
+  )
+}
+
 export function NotFound() {
   return (
-    <main id="main" tabIndex={-1}>
-      <div className="wrap case">
-        <header className="case-head">
-          <p className="label">404</p>
-          <h1>Page not found</h1>
-          <p className="role">This page doesn't exist.</p>
-          <div className="cta">
-            <a className="btn primary" href="/">
-              Go to the home page
-            </a>
-            <a className="btn" href="/#work">
-              See the work
-            </a>
-          </div>
-        </header>
+    <main id="main" tabIndex={-1} className="nf-main">
+      <div className="wrap nf">
+        <MissingSeat />
+        <p className="label">404</p>
+        <h1>Page not found</h1>
+        <p className="role">This page doesn't exist.</p>
+        <div className="cta">
+          <a className="btn primary" href="/">
+            Go to the home page
+          </a>
+          <a className="btn" href="/#work">
+            See the work
+          </a>
+        </div>
       </div>
     </main>
   )

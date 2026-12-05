@@ -2,6 +2,8 @@
 // lazily after first paint (it never blocks rendering). The field only starts when the page has
 // a [data-ink] layer, which Document.tsx renders when INK_FIELD is on. Everything else is static HTML.
 
+import { setupLightbox } from './lightbox'
+
 function setupCopy() {
   if (!navigator.clipboard) return
   for (const btn of document.querySelectorAll<HTMLButtonElement>('button.copy[data-copy]')) {
@@ -59,4 +61,5 @@ function whenIdle(fn: () => void) {
 }
 
 setupCopy()
+setupLightbox()
 whenIdle(startInk)

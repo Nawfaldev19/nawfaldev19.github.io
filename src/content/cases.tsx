@@ -5,6 +5,10 @@ export type CaseCard = {
   slug: string
   path: string
   title: string
+  /** Case-page h1 when the title is too long for one (about 8 words); defaults to title. */
+  headline?: string
+  /** The rest of the title, shown under the case-page h1. */
+  subtitle?: string
   /** The card's "Context" line, split on " · " into its three parts. */
   context: string
   status: string
@@ -79,6 +83,8 @@ export const editors: CaseCard = {
   slug: 'editors',
   path: '/work/editors/',
   title: 'A production diagram editor: large diagrams from under 10 to 40–56 fps',
+  headline: 'Large diagrams from under 10 to 40–56 fps',
+  subtitle: 'A production diagram editor',
   context: 'A multi-tenant healthcare data platform',
   status: 'in production',
   role: 'Sped up large-diagram editing, and planned and shipped the React Flow 11→12 upgrade',

@@ -39,8 +39,8 @@
   --orange: #f26b33;
   --lime: #cfe3a3;
   --on-accent: #170e04;
-  /* Colour roles: orange = actions (buttons, links), lime = data (metrics, charts, live status),
-     grey = decoration (bullets, rules, indices). */
+  /* Colour roles: orange = actions (buttons, links, focus, current page), lime = data only
+     (numbers, metric callouts, chart bars); never UI chrome. Grey = decoration (bullets, rules). */
   --orange-hi: color-mix(in srgb, var(--orange) 82%, white);
   --deco: #5f646c;
   /* Background field (src/client/ink-field.ts, switched by INK_FIELD in Document.tsx).
@@ -128,7 +128,7 @@ code {
   overflow-wrap: anywhere;
 }
 :focus-visible {
-  outline: 2px solid var(--lime);
+  outline: 2px solid var(--orange);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -231,19 +231,42 @@ main:focus {
   white-space: nowrap;
 }
 .links a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 32px;
   text-decoration: none;
+  transition: color 0.15s;
+}
+/* Underline that slides in from the left on hover; stays on for the current page. */
+.links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
 }
 .links a:hover,
 .links a[aria-current] {
   color: var(--text);
 }
+.links a:hover::after,
+.links a[aria-current]::after {
+  transform: scaleX(1);
+}
 /* The profile links sit after a thin divider. */
 .links a:not(.ext) + a.ext {
   padding-left: 22px;
   border-left: 1px solid var(--line);
+}
+.links a:not(.ext) + a.ext::after {
+  left: 22px;
 }
 .head-cta.btn {
   min-height: 38px;
@@ -328,7 +351,8 @@ main:focus {
   background: var(--raised);
 }
 .mnav nav a[aria-current] {
-  color: var(--lime);
+  color: var(--text);
+  box-shadow: inset 2px 0 0 var(--orange);
 }
 .mnav nav a:not(.ext) + a.ext {
   margin-top: 6px;
@@ -388,10 +412,22 @@ main:focus {
   color: var(--text);
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.15s, border-color 0.15s;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 .btn:hover {
   border-color: var(--muted);
+  background: var(--raised);
+}
+.btn.primary:hover {
+  box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--orange) 70%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+  .btn:active {
+    transform: translateY(0);
+  }
 }
 .btn.primary {
   background: var(--orange);
@@ -416,6 +452,7 @@ main:focus {
   text-decoration: underline;
   text-decoration-color: var(--deco);
   text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s, color 0.15s;
 }
 .link:hover {
   text-decoration-color: var(--orange);
@@ -464,8 +501,11 @@ main:focus {
   border-radius: 6px;
   cursor: pointer;
 }
+.copy {
+  transition: border-color 0.15s, color 0.15s;
+}
 .copy:hover {
-  border-color: var(--muted);
+  border-color: var(--orange);
 }
 @media (max-width: 640px) {
   .copy {
@@ -981,6 +1021,7 @@ details > summary::-webkit-details-marker {
   text-decoration: underline;
   text-decoration-color: var(--deco);
   text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s;
 }
 .foot-links a:hover {
   text-decoration-color: var(--orange);
@@ -1006,7 +1047,7 @@ main:not(:has(.contact)) + .site-foot {
   padding: 3px 9px;
 }
 
-/* Case pages: readable article column. */
+/* Case pages: readable article column, plus a sticky summary column on wide screens. */
 .case {
   padding-block: 48px 24px;
 }
@@ -1018,41 +1059,69 @@ main:not(:has(.contact)) + .site-foot {
   display: grid;
   gap: 14px;
   justify-items: start;
-  padding-bottom: 32px;
-  border-bottom: 1px solid var(--line);
+  padding-bottom: 24px;
 }
 .crumb a {
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
   min-height: 44px;
-  font: 500 14px var(--mono);
+  font: 500 15px var(--body);
   color: var(--muted);
   text-decoration: none;
+  transition: color 0.15s;
+}
+.crumb a span {
+  transition: transform 0.2s ease;
 }
 .crumb a:hover {
   color: var(--text);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .crumb a:hover span {
+    transform: translateX(-3px);
+  }
+}
+.case-ctx {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 15px;
+  color: var(--muted);
 }
 .case-head h1 {
   font-size: clamp(32px, 4.6vw, 52px);
   line-height: 1.06;
 }
+.case-sub {
+  font: 600 clamp(19px, 2vw, 23px) / 1.3 var(--display);
+  letter-spacing: -0.01em;
+  color: var(--muted);
+  margin-top: -4px;
+}
 .role {
   color: var(--muted);
 }
-.case-head .role {
-  font-size: 18px;
-}
+/* Status pill: the one uppercase label kept in the case header. */
 .status {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font: 500 11px/1.4 var(--mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--lime);
-  border: 1px solid color-mix(in srgb, var(--lime) 45%, var(--line));
+  color: var(--text);
+  border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 2px 9px;
-  vertical-align: 1px;
+  padding: 2px 10px 2px 8px;
+}
+.status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lime);
 }
 .item-num {
   font: 500 16px/1.4 var(--body);
@@ -1064,7 +1133,6 @@ main:not(:has(.contact)) + .site-foot {
   font-variant-numeric: tabular-nums;
 }
 .case-num {
-  margin-top: 4px;
   padding: 14px 18px;
   border: 1px solid var(--line);
   border-left: 3px solid var(--lime);
@@ -1072,6 +1140,98 @@ main:not(:has(.contact)) + .site-foot {
   background: var(--surface);
   color: var(--text);
   font-size: 17px;
+}
+.case-side {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  max-width: 760px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.case-side .role {
+  font-size: 16px;
+}
+.side-block {
+  display: grid;
+  gap: 8px;
+}
+/* Phones and tablets: the summary sits under the title, as before, without the small headings. */
+.side-h,
+.side-toc {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .case-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 760px) minmax(220px, 290px);
+    grid-template-areas:
+      "head side"
+      "body side";
+    grid-template-rows: auto 1fr;
+    justify-content: space-between;
+    column-gap: 56px;
+  }
+  .case-head {
+    grid-area: head;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+  }
+  .case-grid > .prose {
+    grid-area: body;
+  }
+  .case-side {
+    grid-area: side;
+    position: sticky;
+    top: 88px;
+    gap: 22px;
+    padding: 52px 0 0;
+    border-bottom: 0;
+  }
+  .case-side .case-num {
+    font-size: 15.5px;
+  }
+  .case-side .item-num strong {
+    font-size: 24px;
+  }
+  .side-h {
+    display: block;
+    font: 600 13px/1.4 var(--body);
+    color: var(--muted);
+  }
+  .case-side .role {
+    font-size: 15px;
+    color: var(--text);
+  }
+  .side-toc {
+    display: grid;
+    gap: 10px;
+    padding-top: 6px;
+  }
+  .side-toc ul {
+    list-style: none;
+    padding: 0;
+    border-left: 1px solid var(--line);
+  }
+  .side-toc li a {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    margin-left: -1px;
+    padding-left: 15px;
+    border-left: 1px solid transparent;
+    font-size: 15px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .side-toc li a:hover {
+    color: var(--text);
+    border-left-color: var(--orange);
+  }
+}
+.case-sec h2 {
+  scroll-margin-top: 88px;
 }
 .prose {
   display: grid;
@@ -1101,8 +1261,17 @@ main:not(:has(.contact)) + .site-foot {
 .prose li::marker {
   color: var(--deco);
 }
+/* Body links: off-white text, orange underline; orange text on hover. */
 .prose a {
-  color: var(--orange);
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: color 0.15s;
+}
+.prose a:hover {
+  color: var(--orange-hi);
 }
 .prose .lede {
   color: var(--text);
@@ -1136,12 +1305,58 @@ main:not(:has(.contact)) + .site-foot {
   display: grid;
   gap: 10px;
 }
+/* Light screenshots sit in a dark window frame, slightly dimmed so they don't glare on graphite. */
+.fig-frame {
+  padding: 0 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #15171b;
+  box-shadow: 0 28px 56px -28px #000, inset 0 1px 0 rgb(255 255 255 / 4%);
+}
+.fig-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding-left: 4px;
+}
+.fig-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+.prose a.zoom,
+.zoom {
+  position: relative;
+  display: block;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: zoom-in;
+  text-decoration: none;
+}
+.zoom::after {
+  /* Inner hairline so the light image edge doesn't bleed into the frame. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 35%);
+  pointer-events: none;
+}
+.prose a.zoom:focus-visible {
+  outline-offset: 2px;
+}
 .fig img {
   display: block;
   width: 100%;
-  border-radius: 8px;
-  border: 1px solid var(--line);
   background: var(--raised);
+  filter: brightness(0.86);
+  transition: filter 0.2s;
+}
+.zoom:hover img,
+.zoom:focus-visible img {
+  filter: none;
 }
 .fig figcaption {
   font-size: 14px;
@@ -1390,6 +1605,113 @@ details[open] > summary .chev {
 .cv-body h3 + p {
   color: var(--muted);
   font-size: 15px;
+}
+
+/* Lightbox (src/client/lightbox.ts) */
+html.lb-open {
+  overflow: hidden;
+}
+.lightbox {
+  max-width: min(96vw, 1600px);
+  max-height: 94vh;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+}
+.lightbox[open] {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+.lightbox::backdrop {
+  background: rgb(5 6 8 / 85%);
+  backdrop-filter: blur(4px);
+}
+.lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(94vh - 110px);
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+}
+.lightbox-close {
+  justify-self: end;
+  min-height: 36px;
+  padding: 0 14px;
+  font: 600 14px var(--body);
+  color: var(--text);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.lightbox-close:hover {
+  border-color: var(--orange);
+}
+.lightbox-cap {
+  justify-self: start;
+  font-size: 14px;
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] {
+    animation: reveal 0.2s ease-out;
+  }
+}
+
+/* 404: centred in the viewport, with a seat map missing one seat. */
+.nf-main {
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - 65px - 113px);
+}
+.nf {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding-block: 48px;
+  text-align: center;
+}
+.nf h1 {
+  font-size: clamp(40px, 6vw, 64px);
+}
+.nf .role {
+  font-size: 18px;
+}
+.nf .cta {
+  justify-content: center;
+  margin-top: 10px;
+}
+.nf-seats {
+  margin-bottom: 8px;
+}
+.nf-seats .stage {
+  fill: var(--line);
+}
+.nf-seats .seat {
+  fill: var(--raised);
+  stroke: var(--dot);
+  stroke-width: 1;
+}
+.nf-seats .seat-gone {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nf-seats .seat-gone {
+    animation: seat-blink 2.4s ease-in-out infinite;
+  }
+}
+@keyframes seat-blink {
+  50% {
+    opacity: 0.55;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
