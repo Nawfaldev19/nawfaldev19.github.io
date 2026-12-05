@@ -1,0 +1,409 @@
+// Home page mini seat map: 5,760 seats on one canvas, with a magnifying lens that shows the seats
+// up close (the level-of-detail idea from the Tixters seat-map engine). Hover or tap a seat to read
+// it, click, a second tap or Enter to hold it. Loaded only when the map nears the viewport (main.ts).
+// All data here is demo data, including the simulated sales.
+import { CX, CY, SECTIONS, STAGE, WORLD_H, WORLD_W, buildSeats, nearestSeat } from '../../playground/src/fig3/seats'
+import type { Seat } from '../../playground/src/fig3/seats'
+
+const COUNT = 5760
+const ZOOM = 4
+const LENS = 64 // lens radius in CSS pixels
+const TOUCH_LIFT = 78 // on touch the lens sits above the finger
+const SALE_EVERY = 1400 // ms between simulated sales
+
+/** Deterministic "sold" pattern: fuller near the stage and the centre, like a real on-sale map. */
+function soldPattern(seats: Seat[]): Uint8Array {
+  const out = new Uint8Array(seats.length)
+  const maxRow = seats.reduce((m, s) => Math.max(m, s.row), 1)
+  for (const s of seats) {
+    const noise = Math.abs(Math.sin(s.i * 12.9898 + s.row * 78.233) * 43758.5453) % 1
+    const centre = 1 - Math.min(1, Math.abs(s.x - CX) / 480)
+    const p = 0.62 - (s.row / maxRow) * 0.5 + centre * 0.18
+    out[s.i] = noise < p ? 1 : 0
+  }
+  return out
+}
+
+function token(name: string, fallback: string) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback
+}
+
+export function startSeatMap(root: HTMLElement) {
+  const box = root.querySelector<HTMLElement>('.smap-stage')
+  const canvas = root.querySelector<HTMLCanvasElement>('canvas')
+  const look = root.querySelector<HTMLElement>('[data-sm-look]') // visual only: hover and drift
+  const live = root.querySelector<HTMLElement>('[data-sm-live]') // screen readers: keyboard and holds
+  const timing = root.querySelector<HTMLElement>('[data-sm-ms]')
+  const freeEl = root.querySelector<HTMLElement>('[data-sm-free]')
+  const ctx = canvas?.getContext('2d')
+  const base = document.createElement('canvas')
+  const bctx = base.getContext('2d')
+  if (!box || !canvas || !ctx || !bctx || !look || !live) return
+
+  const seats = buildSeats(COUNT)
+  const sold = soldPattern(seats)
+  const held = new Set<number>()
+  // Seats are stored section by section, row by row, left to right: index of each row's first seat.
+  const rowStart = new Map<string, [number, number]>()
+  for (const s of seats) {
+    const key = `${s.sec}|${s.row}`
+    const r = rowStart.get(key)
+    if (r) r[1]++
+    else rowStart.set(key, [s.i, 1])
+  }
+  const col = {
+    seat: token('--muted', '#a3a8b1'),
+    sold: '#3a4048',
+    line: token('--line', '#25292f'),
+    orange: token('--orange', '#f26b33'),
+    lime: token('--lime', '#cfe3a3'),
+    bg: getComputedStyle(root.closest('.frame') ?? root).backgroundColor || '#111316',
+    mono: token('--mono', 'monospace'),
+  }
+  const motionQ = matchMedia('(prefers-reduced-motion: reduce)')
+  let reduce = motionQ.matches
+
+  let w = 0
+  let h = 0
+  let dpr = 1
+  let k = 1 // CSS pixels per world unit
+  let lens: { x: number; y: number } | null = null // CSS pixels
+  let cur = -1
+  let reveal = reduce ? 1 : 0 // 0..1, how far the seats have swept in from the stage
+  let raf = 0
+  let auto = !reduce
+  let autoT = 0
+  let visible = false
+  let ticking = false
+  let last = 0
+  let saleAt = 0
+  let pulse: { i: number; t: number } | null = null
+
+  const label = (i: number) => {
+    const s = seats[i]
+    return `Section ${SECTIONS[s.sec].name}, row ${s.row}, seat ${s.num}`
+  }
+  const state = (i: number) => (sold[i] ? 'sold' : held.has(i) ? 'held' : 'free')
+  const free = () => {
+    let n = 0
+    for (let i = 0; i < sold.length; i++) if (!sold[i] && !held.has(i)) n++
+    return n
+  }
+  const showFree = () => {
+    if (freeEl) freeEl.textContent = `${free().toLocaleString('en-US')} free`
+  }
+  const idle = () =>
+    held.size ? `${held.size} held · click a held seat to let it go` : 'Hover to look closer · click a free seat to hold it'
+
+  function drawSeats(c: CanvasRenderingContext2D, list: Seat[], lift = 1) {
+    for (const [fill, want, alpha] of [
+      [col.sold, 1, 1],
+      [col.seat, 0, 0.85],
+    ] as const) {
+      c.fillStyle = fill
+      c.globalAlpha = alpha
+      c.beginPath()
+      for (const s of list) {
+        if (sold[s.i] !== want || held.has(s.i)) continue
+        const r = s.r * lift
+        c.moveTo(s.x + r, s.y)
+        c.arc(s.x, s.y, r, 0, Math.PI * 2)
+      }
+      c.fill()
+    }
+    c.globalAlpha = 1
+    if (held.size) {
+      c.fillStyle = col.lime
+      c.beginPath()
+      for (const i of held) {
+        const s = seats[i]
+        c.moveTo(s.x + s.r * 1.25, s.y)
+        c.arc(s.x, s.y, s.r * 1.25, 0, Math.PI * 2)
+      }
+      c.fill()
+    }
+  }
+
+  function drawStage(c: CanvasRenderingContext2D, scale: number) {
+    c.strokeStyle = col.line
+    c.lineWidth = 1 / scale
+    c.strokeRect(STAGE.x, STAGE.y, STAGE.w, STAGE.h)
+    c.fillStyle = col.seat
+    c.font = `${11 / scale}px ${col.mono}`
+    c.textAlign = 'center'
+    c.textBaseline = 'middle'
+    c.fillText('STAGE', STAGE.x + STAGE.w / 2, STAGE.y + STAGE.h / 2)
+  }
+
+  /** The whole map at page scale, cached; redrawn when the size, the reveal, a sale or a hold changes it. */
+  function paintBase() {
+    const t0 = performance.now()
+    bctx!.setTransform(dpr, 0, 0, dpr, 0, 0)
+    bctx!.clearRect(0, 0, w, h)
+    bctx!.save()
+    bctx!.scale(k, k)
+    drawStage(bctx!, k)
+    const limit = (130 + reveal * 380) ** 2
+    const list = reveal >= 1 ? seats : seats.filter((s) => (s.x - CX) ** 2 + (s.y - CY) ** 2 < limit)
+    drawSeats(bctx!, list)
+    bctx!.restore()
+    if (timing && reveal >= 1) timing.textContent = `full redraw ${(performance.now() - t0).toFixed(1)} ms`
+  }
+
+  function frame() {
+    raf = 0
+    ctx!.setTransform(1, 0, 0, 1, 0, 0)
+    ctx!.clearRect(0, 0, canvas!.width, canvas!.height)
+    ctx!.drawImage(base, 0, 0)
+    ctx!.setTransform(dpr, 0, 0, dpr, 0, 0)
+    if (pulse) {
+      const s = seats[pulse.i]
+      const p = pulse.t
+      ctx!.globalAlpha = 1 - p
+      ctx!.strokeStyle = col.orange
+      ctx!.lineWidth = 1.5
+      ctx!.beginPath()
+      ctx!.arc(s.x * k, s.y * k, 3 + p * 10, 0, Math.PI * 2)
+      ctx!.stroke()
+      ctx!.globalAlpha = 1
+    }
+    if (!lens) return
+    // Lens: the same seats at ZOOM times the scale, clipped to a circle.
+    const { x, y } = lens
+    const wx = x / k
+    const wy = y / k
+    const z = k * ZOOM
+    const reach = LENS / z + 4
+    const near: Seat[] = []
+    for (const s of seats) if (Math.abs(s.x - wx) < reach && Math.abs(s.y - wy) < reach) near.push(s)
+    ctx!.save()
+    ctx!.beginPath()
+    ctx!.arc(x, y, LENS, 0, Math.PI * 2)
+    ctx!.fillStyle = col.bg
+    ctx!.fill()
+    ctx!.clip()
+    ctx!.translate(x - wx * z, y - wy * z)
+    ctx!.scale(z, z)
+    drawStage(ctx!, z)
+    drawSeats(ctx!, near, 0.9)
+    if (cur >= 0) {
+      const s = seats[cur]
+      ctx!.fillStyle = col.orange
+      ctx!.strokeStyle = col.orange
+      ctx!.lineWidth = 1.5 / z
+      ctx!.beginPath()
+      ctx!.arc(s.x, s.y, s.r * 1.5, 0, Math.PI * 2)
+      if (sold[cur]) ctx!.stroke()
+      else ctx!.fill()
+    }
+    ctx!.restore()
+    ctx!.strokeStyle = 'rgb(255 255 255 / 22%)'
+    ctx!.lineWidth = 1
+    ctx!.beginPath()
+    ctx!.arc(x, y, LENS, 0, Math.PI * 2)
+    ctx!.stroke()
+  }
+
+  const paint = () => {
+    if (!raf) raf = requestAnimationFrame(frame)
+  }
+
+  function size() {
+    const nw = box!.clientWidth
+    const nd = Math.min(2, devicePixelRatio || 1)
+    if (!nw || (nw === w && nd === dpr)) return
+    const ratio = w ? nw / w : 1
+    w = nw
+    h = Math.round((nw * WORLD_H) / WORLD_W)
+    dpr = nd
+    k = w / WORLD_W
+    if (lens) lens = { x: lens.x * ratio, y: lens.y * ratio }
+    for (const c of [canvas!, base]) {
+      c.width = Math.round(w * dpr)
+      c.height = Math.round(h * dpr)
+    }
+    canvas!.style.height = `${h}px`
+    paintBase()
+    paint()
+  }
+
+  /** Put the lens on seat i (or at a point, searching for the nearest seat). */
+  function focusSeat(i: number, at?: { x: number; y: number }) {
+    cur = i
+    const s = i >= 0 ? seats[i] : null
+    const p = at ?? (s ? { x: s.x * k, y: s.y * k } : null)
+    lens = p ? { x: Math.max(LENS * 0.4, Math.min(w - LENS * 0.4, p.x)), y: Math.max(LENS * 0.4, Math.min(h - LENS * 0.4, p.y)) } : null
+    look!.textContent = i >= 0 ? `${label(i)} · ${state(i)}` : idle()
+    paint()
+  }
+
+  function pickAt(x: number, y: number, lift = 0) {
+    const i = nearestSeat(seats, x / k, y / k, 10 / k)
+    focusSeat(i, { x, y: y - lift })
+    return i
+  }
+
+  function clearLens() {
+    lens = null
+    cur = -1
+    look!.textContent = idle()
+    paint()
+  }
+
+  function toggle(i: number) {
+    if (i < 0 || sold[i]) return
+    if (held.has(i)) held.delete(i)
+    else held.add(i)
+    paintBase()
+    showFree()
+    const msg = `${label(i)} ${held.has(i) ? 'held' : 'released'}. ${held.size} held.`
+    look!.textContent = `${label(i)} · ${state(i)} · ${held.size} held`
+    live!.textContent = msg
+    paint()
+  }
+
+  const stopAuto = () => {
+    if (auto) {
+      auto = false
+      clearLens()
+    }
+  }
+
+  const local = (e: PointerEvent) => {
+    const r = canvas!.getBoundingClientRect()
+    return [e.clientX - r.left, e.clientY - r.top] as const
+  }
+  let touchSeat = -1
+  canvas.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return
+    stopAuto()
+    pickAt(...local(e))
+  })
+  canvas.addEventListener('pointerdown', (e) => {
+    stopAuto()
+    if (e.pointerType !== 'touch') return
+    const [x, y] = local(e)
+    const i = nearestSeat(seats, x / k, y / k, 10 / k)
+    // First tap looks; a second tap on the same seat holds it.
+    if (i >= 0 && i === touchSeat) toggle(i)
+    touchSeat = i
+    pickAt(x, y, TOUCH_LIFT * 0.6)
+  })
+  canvas.addEventListener('click', (e) => {
+    if ((e as PointerEvent).pointerType === 'touch') return
+    toggle(cur)
+  })
+  canvas.addEventListener('pointercancel', () => {
+    touchSeat = -1
+    clearLens()
+  })
+  canvas.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'touch') return
+    clearLens()
+  })
+  canvas.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      toggle(cur)
+      return
+    }
+    const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]
+    if (!dir) return
+    e.preventDefault()
+    stopAuto()
+    if (cur < 0) cur = seats.length >> 1
+    const s = seats[cur]
+    const [start, n] = rowStart.get(`${s.sec}|${s.row}`)!
+    let next = cur
+    if (dir[0]) {
+      next = Math.max(start, Math.min(start + n - 1, cur + dir[0]))
+    } else {
+      const row = rowStart.get(`${s.sec}|${s.row + dir[1]}`)
+      if (row) {
+        const frac = (s.num - 0.5) / n
+        next = row[0] + Math.min(row[1] - 1, Math.floor(frac * row[1]))
+      }
+    }
+    focusSeat(next)
+    live!.textContent = `${label(next)}, ${state(next)}`
+  })
+  canvas.addEventListener('focus', () => {
+    stopAuto()
+    if (cur < 0) focusSeat(seats.length >> 1)
+  })
+  canvas.addEventListener('blur', clearLens)
+
+  // Intro: seats sweep out from the stage, the lens drifts across once, then demo sales tick over.
+  function tick(now: number) {
+    if (!visible) {
+      ticking = false
+      return
+    }
+    const dt = last ? Math.min(50, now - last) : 16
+    last = now
+    if (reveal < 1) {
+      reveal = Math.min(1, reveal + dt / 900)
+      paintBase()
+      paint()
+    } else if (auto) {
+      autoT += dt / 2600
+      if (autoT >= 1) stopAuto()
+      else {
+        const e = autoT < 0.5 ? 2 * autoT * autoT : 1 - (-2 * autoT + 2) ** 2 / 2
+        const wx = 250 + e * 500
+        const wy = 300 + Math.sin(e * Math.PI) * 120
+        pickAt(wx * k, wy * k)
+      }
+    } else {
+      saleAt += dt
+      if (saleAt > SALE_EVERY) {
+        saleAt = 0
+        const pool: number[] = []
+        for (let t = 0; t < 40 && pool.length < 1; t++) {
+          const i = (Math.random() * seats.length) | 0
+          if (!sold[i] && !held.has(i) && i !== cur) pool.push(i)
+        }
+        if (pool.length && free() > COUNT * 0.12) {
+          sold[pool[0]] = 1
+          pulse = { i: pool[0], t: 0 }
+          paintBase()
+          showFree()
+        }
+      }
+      if (pulse) {
+        pulse.t += dt / 700
+        if (pulse.t >= 1) pulse = null
+        paint()
+      }
+    }
+    requestAnimationFrame(tick)
+  }
+  const run = () => {
+    if (reduce || ticking || !visible) return
+    ticking = true
+    last = 0
+    requestAnimationFrame(tick)
+  }
+
+  size()
+  new ResizeObserver(size).observe(box)
+  matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener('change', size, { once: true })
+  motionQ.addEventListener('change', () => {
+    reduce = motionQ.matches
+    if (reduce) {
+      reveal = 1
+      auto = false
+      pulse = null
+      paintBase()
+      paint()
+    } else run()
+  })
+  look.textContent = idle()
+  showFree()
+  canvas.hidden = false
+  root.classList.add('smap-on')
+  new IntersectionObserver(([en]) => {
+    visible = en.isIntersecting
+    run()
+  }).observe(root)
+}

@@ -122,7 +122,30 @@ function showPath() {
   el.textContent = path.slice(0, 80)
 }
 
+/** Home: the live seat map loads when it comes within 400px of the viewport. */
+function setupSeatMap() {
+  const el = document.querySelector<HTMLElement>('[data-seatmap]')
+  if (!el) return
+  const go = () =>
+    import('./seatmap')
+      .then(({ startSeatMap }) => startSeatMap(el))
+      .catch(() => {
+        // The map is an extra; the row reads fine without it.
+      })
+  if (!('IntersectionObserver' in window)) return void go()
+  const io = new IntersectionObserver(
+    ([e]) => {
+      if (!e.isIntersecting) return
+      io.disconnect()
+      go()
+    },
+    { rootMargin: '400px 0px' },
+  )
+  io.observe(el)
+}
+
 setupReveal()
+setupSeatMap()
 showPath()
 openWide()
 setupCopy()

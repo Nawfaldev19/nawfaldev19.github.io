@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { editors, reportPerformance, tixters } from '../content/cases'
-import { Bars, FrameStrip, QueryShapes, Shot, WorkRow, type Bar, type WorkRowData } from '../components/WorkCard'
+import { Bars, FrameStrip, QueryShapes, SeatMap, WorkRow, type Bar, type WorkRowData } from '../components/WorkCard'
 import { ContactCta, HeroCta } from '../components/Contact'
 import { Quotes } from '../components/Quotes'
 import { tixtersQuotes } from '../content/quotes'
@@ -85,15 +85,7 @@ const work: WorkRowData[] = [
       ['Built', "The canvas seat-map engine that became the platform's shared seat-map package."],
     ],
     tags: ['React + Vite', 'Konva', 'Rails GraphQL'],
-    figure: (
-      <Shot
-        src="/img/tixters/02-event-wizard-seating.jpg"
-        alt="Tixters event wizard, seating step"
-        width={1440}
-        height={900}
-        label="Event wizard · seating · demo data"
-      />
-    ),
+    figure: <SeatMap />,
   },
   {
     slug: reportPerformance.slug,

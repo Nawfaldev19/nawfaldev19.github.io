@@ -1046,6 +1046,7 @@ main:focus {
   }
   .row:first-child {
     grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
   }
   .row:not(:first-child) {
     grid-template-columns: minmax(0, 1fr);
@@ -1164,6 +1165,97 @@ main:focus {
     border-color: rgb(255 255 255 / 14%);
   }
 }
+/* Home: live mini seat map (src/client/seatmap.ts). Sits above the row's whole-row link. */
+.smap {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+.smap-stage {
+  aspect-ratio: 1000 / 540;
+  padding: 0;
+}
+.smap-on .smap-stage {
+  aspect-ratio: auto;
+}
+.smap canvas {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+  touch-action: pan-y;
+  border-radius: 0;
+}
+.smap canvas:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: -2px;
+}
+.smap-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-top: 1px solid rgb(255 255 255 / 6%);
+  font: 12.5px/1.4 var(--mono);
+  color: var(--muted);
+}
+.smap-look {
+  flex: 1 1 100%;
+  min-width: 0;
+  color: var(--text);
+}
+.smap-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: auto;
+}
+.smap-key i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-left: 4px;
+}
+.smap-key i:first-child {
+  margin-left: 0;
+}
+.k-free {
+  background: color-mix(in srgb, var(--muted) 85%, transparent);
+}
+.k-sold {
+  background: #3a4048;
+}
+.k-held {
+  background: var(--lime);
+}
+.smap-key [data-sm-free] {
+  margin-left: 8px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.smap-ms:empty {
+  display: none;
+}
+.smap-full {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 28px;
+  color: var(--orange);
+  text-decoration: none;
+}
+.smap-full:hover {
+  text-decoration: underline;
+}
+.frame-seat .frame-body {
+  padding: 14px 14px 0;
+}
+.frame-seat {
+  width: 100%;
+  background: #111316;
+}
+
 /* Data panels: same chrome as the screenshot, with a big before → after head. */
 .dpanel {
   padding: 26px 24px 18px;
