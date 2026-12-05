@@ -148,27 +148,55 @@ export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () 
   const lowPower = matchMedia('(pointer: coarse)').matches || (navigator.hardwareConcurrency || 8) <= 4
   const minFrameMs = lowPower ? 1000 / 30 - 2 : 0
 
-  const cs = getComputedStyle(document.documentElement)
-  const css = (name: string, fallback: string) => cs.getPropertyValue(name).trim() || fallback
-  const dot = mix(hex(css('--dot', '#2c3138')), hex(css('--text', '#ECEFF4')), 0.22)
-  const c1 = hex(css('--orange', '#F26B33'))
-  const c2 = hex(css('--lime', '#CFE3A3'))
-  const c3: RGB = [233, 215, 154]
-
-  // Colour lookup: HUES steps along the flame→lime→gold gradient × ENERGY steps from the dot
-  // colour to the full hue. Built once, so no colour strings are made per frame.
+  // Colour lookup: HUES steps along the colour-1 → colour-2 → colour-3 gradient × ENERGY steps
+  // from the base colour to the full hue. Rebuilt only when the config changes.
   const HUES = 8
   const ENERGY = 4
   const ALPHAS = 4
   const WIDTHS = 16 // line width in 0.25px steps
   const palette: string[] = []
-  for (let e = 0; e < ENERGY; e++)
-    for (let h = 0; h < HUES; h++) {
-      const pp = (h + 0.5) / HUES
-      const hue = pp < 0.8 ? mix(c1, c2, pp / 0.8) : mix(c2, c3, (pp - 0.8) / 0.2)
-      const col = mix(dot, hue, e / (ENERGY - 1))
-      palette.push(`rgb(${col[0] | 0},${col[1] | 0},${col[2] | 0})`)
+
+  // Tunables, read from CSS custom properties on :root (see "Background field" in site.css).
+  // Dispatch a `ink-field:config` event on window after changing them to apply them live.
+  let INTENSITY = 0.5 // overall stroke opacity
+  let SPEED = 0.6 // time scale
+  let PUSH = 0.11 // how far the ring pushes particles outward
+  let DASH = 1.25 // dash length factor
+  let RING = 0.175 // ring radius, as a share of the field scale
+  let DENSITY = 1 // particle density (1 = default spacing)
+  let IDLE = 0.45 // brightness of particles away from the ring
+  function readConfig() {
+    const cs = getComputedStyle(document.documentElement)
+    const css = (name: string, fallback: string) => cs.getPropertyValue(name).trim() || fallback
+    const num = (name: string, fallback: number) => {
+      const v = parseFloat(css(name, ''))
+      return Number.isFinite(v) ? v : fallback
     }
+    INTENSITY = num('--field-intensity', 0.5)
+    SPEED = num('--field-speed', 0.6)
+    PUSH = num('--field-pull', 0.11)
+    DASH = num('--field-dash', 1.25)
+    RING = num('--field-ring', 0.175)
+    IDLE = num('--field-idle', 0.45)
+    const density = Math.min(3, Math.max(0.3, num('--field-density', 1)))
+    const baseVar = css('--field-base', '')
+    const base = baseVar ? hex(baseVar) : mix(hex(css('--dot', '#2c3138')), hex(css('--text', '#eceff4')), 0.22)
+    const c1 = hex(css('--field-color-1', css('--orange', '#f26b33')))
+    const c2 = hex(css('--field-color-2', css('--lime', '#cfe3a3')))
+    const c3 = hex(css('--field-color-3', '#e9d79a'))
+    palette.length = 0
+    for (let e = 0; e < ENERGY; e++)
+      for (let h = 0; h < HUES; h++) {
+        const pp = (h + 0.5) / HUES
+        const hue = pp < 0.8 ? mix(c1, c2, pp / 0.8) : mix(c2, c3, (pp - 0.8) / 0.2)
+        const col = mix(base, hue, e / (ENERGY - 1))
+        palette.push(`rgb(${col[0] | 0},${col[1] | 0},${col[2] | 0})`)
+      }
+    const reseed = density !== DENSITY
+    DENSITY = density
+    return reseed
+  }
+  readConfig()
   // Batch buffers: one flat [x0, y0, x1, y1, ...] list per (colour, opacity, width) key.
   const KEYS = HUES * ENERGY * ALPHAS * WIDTHS
   const segs: number[][] = Array.from({ length: KEYS }, () => [])
@@ -176,11 +204,6 @@ export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () 
   const used: number[] = []
 
   const M = 60 // particles extend this far past the canvas edge
-  // Background calm: overall stroke opacity, time scale and ring push, tuned so the field
-  // sits behind text without competing with it.
-  const INTENSITY = 0.5
-  const SPEED = 0.6
-  const PUSH = 0.11
   let W = 0, H = 0, K = 1, parts: Particle[] = []
   let raf = 0, last = 0, clock = 0
   let visible = !document.hidden, onScreen = true, stopped = false
@@ -200,7 +223,7 @@ export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () 
     const Href = Math.min(H, window.innerHeight || H)
     K = 2.77 * Href
     sizeCanvas()
-    const r = Math.max(30, 0.043 * Href)
+    const r = Math.max(14, (0.043 * Href) / Math.sqrt(DENSITY))
     parts = poisson(W + 2 * M, H + 2 * M, r, 20).map(([x, y]) => ({ hx: x - M, hy: y - M, x: x - M, y: y - M, s: 0.3, v: 0.15 }))
     if (!ring.x) {
       ring.x = W / 2
@@ -237,10 +260,10 @@ export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () 
     ring.x += (tx - ring.x) * ease(rate, f)
     ring.y += (ty - ring.y) * ease(rate, f)
 
-    const R = (0.175 + 0.03 * Math.sin(t) + 0.02 * Math.cos(3 * t)) * K
+    const R = (RING + 0.03 * Math.sin(t) + 0.02 * Math.cos(3 * t)) * K
     const w1 = 0.006 * K, w2 = 0.107 * K, tt = t * 0.5
     const kS = ease(0.2, f), kV = ease(0.5, f), kP = ease(0.2, f)
-    const size0 = 1.25 * (W / 1440)
+    const size0 = DASH * (W / 1440)
     const rx = ring.x, ry = ring.y
 
     for (let i = 0; i < parts.length; i++) {
@@ -259,7 +282,7 @@ export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () 
       let b = smooth(R - 2 * w2, R, hd) - smooth(R, R + w2, d2)
       b = b > 0 ? b * b * b : 0
       const cc = 1 - smooth(R, R + w2, hd)
-      const idle = 0.45 * Math.pow((noise(nx * 2, ny * 2, t * 0.25) + 1.5) / 2, 2)
+      const idle = IDLE * Math.pow((noise(nx * 2, ny * 2, t * 0.25) + 1.5) / 2, 2)
       const target = a + 3 * b + 0.4 * cc + 0.5 * cc * noise(nx * 30, ny * 30, t * 0.5) + idle
 
       p.s += (target - p.s) * kS
@@ -386,8 +409,14 @@ export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () 
     sync()
   })
 
+  const onConfig = () => {
+    if (readConfig() && W) layout()
+    if (reduce) drawStatic()
+  }
+
   layout()
   if (reduce) drawStatic()
+  window.addEventListener('ink-field:config', onConfig)
   if (fine) {
     window.addEventListener('pointermove', onMove, { passive: true })
     document.documentElement.addEventListener('pointerleave', onLeave)
@@ -404,6 +433,7 @@ export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () 
     ro.disconnect()
     io.disconnect()
     motionQuery.removeEventListener('change', onMotion)
+    window.removeEventListener('ink-field:config', onConfig)
     window.removeEventListener('pointermove', onMove)
     document.documentElement.removeEventListener('pointerleave', onLeave)
     document.removeEventListener('visibilitychange', onVis)

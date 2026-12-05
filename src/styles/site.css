@@ -43,6 +43,19 @@
      grey = decoration (bullets, rules, indices). */
   --orange-hi: color-mix(in srgb, var(--orange) 82%, white);
   --deco: #5f646c;
+  /* Background field (src/client/ink-field.ts). Colours must be 6-digit hex.
+     intensity: stroke opacity (0-1) · speed: time scale · density: particles (1 = default)
+     ring: ring radius · dash: dash length · pull: ring push · idle: brightness away from the ring */
+  --field-intensity: 0.5;
+  --field-speed: 0.6;
+  --field-density: 1;
+  --field-ring: 0.175;
+  --field-dash: 1.25;
+  --field-pull: 0.11;
+  --field-idle: 0.45;
+  --field-color-1: #f26b33;
+  --field-color-2: #cfe3a3;
+  --field-color-3: #e9d79a;
   --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", Roboto, Arial, sans-serif;
   --body: "Hanken Grotesk", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
