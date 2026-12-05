@@ -207,7 +207,6 @@ const aiWork = [
 
 const faq = [
   { q: 'How do you communicate?', a: 'Written first: tickets, docs and short updates, with calls when they help.' },
-  { q: 'When can you start?', a: 'Now.' },
   {
     q: 'Can I see your client work?',
     a: "Client names, code and data stay private. I'm happy to walk through the work on a call.",

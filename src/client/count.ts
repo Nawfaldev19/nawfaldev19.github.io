@@ -1,6 +1,5 @@
 // Count-up for numbers marked [data-count]: every number in the text runs from zero to its final value.
 // The final text is already in the HTML, so without JS or with reduced motion nothing changes.
-import { animate } from 'motion'
 
 const NUM = /\d[\d,]*(?:\.\d+)?/g
 
@@ -21,12 +20,16 @@ export function countUp(el: HTMLElement) {
     el.textContent = out
   }
   render(0)
-  animate(0, 1, {
-    duration: 1.1,
-    ease: [0.16, 1, 0.3, 1],
-    onUpdate: render,
-    onComplete: () => {
+  // Ease-out (expo) over 1.1s.
+  const start = performance.now()
+  const step = (now: number) => {
+    const p = Math.min((now - start) / 1100, 1)
+    if (p < 1) {
+      render(1 - Math.pow(2, -10 * p))
+      requestAnimationFrame(step)
+    } else {
       el.textContent = final
-    },
-  })
+    }
+  }
+  requestAnimationFrame(step)
 }

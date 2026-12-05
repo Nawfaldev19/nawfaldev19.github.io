@@ -23,7 +23,14 @@ export function Header({ current }: { current?: string }) {
     <header className="site-head">
       <div className="wrap nav">
         <a className="brand" href="/">
-          <i aria-hidden="true"></i>
+          <svg className="mark" viewBox="0 0 22 14" width="22" height="14" aria-hidden="true" focusable="false">
+            <rect x="0.5" y="0.5" width="5" height="5" rx="1.4" />
+            <rect x="8.5" y="0.5" width="5" height="5" rx="1.4" />
+            <rect x="16.5" y="0.5" width="5" height="5" rx="1.4" />
+            <rect x="0.5" y="8.5" width="5" height="5" rx="1.4" />
+            <rect className="gone" x="8.5" y="8.5" width="5" height="5" rx="1.4" />
+            <rect x="16.5" y="8.5" width="5" height="5" rx="1.4" />
+          </svg>
           {NAME}
         </a>
         <nav className="links" aria-label="Main">

@@ -214,12 +214,22 @@ main:focus {
   text-decoration: none;
   white-space: nowrap;
 }
-.brand i {
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-  background: var(--orange);
-  display: inline-block;
+.mark rect {
+  fill: #3a3e46;
+  transition: fill 0.2s;
+}
+.mark .gone {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 1;
+  stroke-dasharray: 2 1.4;
+}
+.brand:hover .mark rect:not(.gone) {
+  fill: #50555e;
+}
+.brand:hover .mark .gone {
+  fill: var(--orange);
+  stroke-dasharray: none;
 }
 .links {
   display: flex;
@@ -760,6 +770,12 @@ main:focus {
 }
 .frame-shot .frame-body {
   padding: 0;
+}
+.frame-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: brightness(0.82) saturate(0.9);
 }
 /* Bottom fade so the light screenshot settles into the dark page. */
 .frame-shot .frame-body {
