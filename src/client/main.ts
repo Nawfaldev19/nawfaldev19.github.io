@@ -60,6 +60,71 @@ function whenIdle(fn: () => void) {
   else addEventListener('load', go, { once: true })
 }
 
+/** Disclosures marked .wide are only folded on phones: open them on wider screens. */
+function openWide() {
+  const mq = matchMedia('(min-width: 641px)')
+  const apply = () => {
+    for (const d of document.querySelectorAll<HTMLDetailsElement>('details.wide')) d.open = mq.matches
+  }
+  apply()
+  mq.addEventListener('change', apply)
+}
+
+/**
+ * Reveals and bar growth. html.mo is set by an inline script before first paint (unless the reader
+ * prefers reduced motion). Blocks already on screen animate at once; blocks below the fold fade in
+ * when they arrive. Numbers marked [data-count] count up the first time they are seen.
+ */
+function setupReveal() {
+  const root = document.documentElement
+  if (!root.classList.contains('mo') || !('IntersectionObserver' in window)) {
+    root.classList.remove('mo')
+    return
+  }
+  const counted = new WeakSet<Element>()
+  let counter: Promise<typeof import('./count')> | undefined
+  const count = (scope: Element) => {
+    const els = [...scope.querySelectorAll<HTMLElement>('[data-count]')].filter((e) => !counted.has(e))
+    if (scope.matches('[data-count]')) els.push(scope as HTMLElement)
+    if (!els.length) return
+    els.forEach((e) => counted.add(e))
+    counter ??= import('./count')
+    counter.then(({ countUp }) => els.forEach(countUp)).catch(() => {})
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue
+        e.target.classList.add('in')
+        count(e.target)
+        io.unobserve(e.target)
+      }
+    },
+    { rootMargin: '0px 0px -12% 0px' },
+  )
+  for (const el of document.querySelectorAll<HTMLElement>('[data-rv]')) {
+    if (el.getBoundingClientRect().top > innerHeight) el.classList.add('below')
+    io.observe(el)
+  }
+  root.classList.add('mo-ok')
+}
+
+/** 404: show the address that was asked for. */
+function showPath() {
+  const el = document.querySelector<HTMLElement>('[data-path]')
+  if (!el) return
+  let path = location.pathname
+  try {
+    path = decodeURIComponent(path)
+  } catch {
+    // Keep the raw path if it isn't valid percent-encoding.
+  }
+  el.textContent = path.slice(0, 80)
+}
+
+setupReveal()
+showPath()
+openWide()
 setupCopy()
 setupLightbox()
 whenIdle(startInk)

@@ -1,5 +1,5 @@
 import { editors } from '../content/cases'
-import { CaseLayout, Chart, Engineers, Figure, RoleList, Section } from '../components/Case'
+import { CaseLayout, Chart, Engineers, Figure, Highlights, RoleList, Section } from '../components/Case'
 
 export function Editors() {
   return (
@@ -147,6 +147,22 @@ export function Editors() {
         <p>I'd save the React Scan recordings before and after as a repeatable check.</p>
       </Section>
 
+      <Highlights
+        items={[
+          [
+            'Narrow selectors, memoised nodes',
+            'Narrowed Zustand store selectors so a selection or a drag no longer re-renders the whole diagram, and memoised node parts across all 17 node types.',
+          ],
+          [
+            'Viewport-only alignment guides',
+            'Rebuilt on a sorted per-axis index that only scans nodes inside the viewport, in their own component, out of the main render path.',
+          ],
+          [
+            'One cut-over for three codebases',
+            "The app, the shared library and the EHR viewer share the library's types, so about 200 files moved to immutable updates and new types, and all three released together.",
+          ],
+        ]}
+      />
       <Engineers>
         <p>
           <strong>Codebases.</strong> A Rails + GraphQL API, the main React + TypeScript app with the React Flow editor, a

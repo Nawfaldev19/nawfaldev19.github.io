@@ -1,3 +1,6 @@
+import { flagships } from '../content/cases'
+import { EMAIL } from '../site'
+
 /** A tiny seat map with one seat missing (drawn as an empty orange outline). Decorative. */
 function MissingSeat() {
   const cols = 7
@@ -34,14 +37,28 @@ export function NotFound() {
       <div className="wrap nf">
         <MissingSeat />
         <p className="label">404</p>
-        <h1>Page not found</h1>
-        <p className="role">This page doesn't exist.</p>
+        <h1>This seat doesn't exist</h1>
+        <p className="role">
+          Nothing lives at <code className="nf-path" data-path>this address</code>. The work is one click away.
+        </p>
+        <ul className="nf-links">
+          {flagships.map((c) => (
+            <li key={c.slug}>
+              <a href={c.path}>
+                <span className="next-num">{c.number}</span>
+                <span className="next-t">
+                  {c.headline ?? c.title} <span className="arr" aria-hidden="true">→</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
         <div className="cta">
           <a className="btn primary" href="/">
             Go to the home page
           </a>
-          <a className="btn" href="/#work">
-            See the work
+          <a className="btn" href={`mailto:${EMAIL}`}>
+            Email me
           </a>
         </div>
       </div>

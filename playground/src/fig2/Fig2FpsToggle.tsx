@@ -76,7 +76,10 @@ function nodeLayout(id: number): { portY: number; w: number } {
 }
 
 /** One node: a body and two ports, laid out by nodeLayout. */
+let nodeRenders = 0;
+
 function NodeShape({ id, x, y }: { id: number; x: number; y: number }) {
+  nodeRenders++;
   const hot = IS_DRAG.has(id);
   const { portY, w } = nodeLayout(id);
   return (
@@ -187,7 +190,7 @@ function OptimisedView({ driverRef }: { driverRef: DriverRef }) {
       frame: (pan, drag) => {
         // pan: one transform on the group, no React work. drag: only the moved nodes update.
         gRef.current?.setAttribute('transform', `translate(${pan.x} ${pan.y})`);
-        store.setDrag(drag);
+        flushSync(() => store.setDrag(drag));
       },
     };
     return () => { driverRef.current = null; };
@@ -204,7 +207,7 @@ function OptimisedView({ driverRef }: { driverRef: DriverRef }) {
 
 /* ---------- the figure ---------- */
 type Mode = 'naive' | 'opt';
-interface Result { avg: number; low: number }
+interface Result { avg: number; low: number; work: number; renders: number }
 
 export default function Fig2FpsToggle() {
   const [mode, setMode] = useState<Mode>('naive');
@@ -225,8 +228,11 @@ export default function Fig2FpsToggle() {
     let sum = 0;
     let worst = 0;
     let frames = 0;
+    let driven = 0;
+    let work = 0;
+    nodeRenders = 0;
     const loop = (ts: number) => {
-      if (t0 < 0) { t0 = ts; last = ts; rafRef.current = requestAnimationFrame(loop); return; }
+      if (t0 < 0) { t0 = ts; last = ts; nodeRenders = 0; rafRef.current = requestAnimationFrame(loop); return; }
       const dt = ts - last;
       last = ts;
       frames++;
@@ -234,25 +240,36 @@ export default function Fig2FpsToggle() {
       if (dt > worst) worst = dt;
       const t = ts - t0;
       if (t >= DURATION) {
+        const renders = nodeRenders;
         driverRef.current?.frame(ZERO, ZERO);
-        setResults((r) => ({ ...r, [runMode]: { avg: (frames * 1000) / sum, low: 1000 / worst } }));
+        const d = Math.max(driven, 1);
+        setResults((r) => ({ ...r, [runMode]: { avg: (frames * 1000) / sum, low: 1000 / worst, work: work / d, renders: renders / d } }));
         setRunning(false);
         return;
       }
       const w = workload(t);
+      const w0 = performance.now();
       driver.frame(w.pan, w.drag);
+      work += performance.now() - w0;
+      driven++;
       rafRef.current = requestAnimationFrame(loop);
     };
     rafRef.current = requestAnimationFrame(loop);
   };
 
-  const fmt = (r?: Result) => (r ? `${Math.round(r.avg)} fps avg (low ${Math.round(r.low)})` : null);
-  const n = fmt(results.naive);
-  const o = fmt(results.opt);
+  const fmtFps = (r: Result) => `${Math.round(r.avg)} fps${r.avg >= 55 ? ' (display cap)' : ''}`;
+  const fmtWork = (r: Result) => `${r.work < 10 ? r.work.toFixed(1) : Math.round(r.work)} ms`;
+  const fmtRenders = (r: Result) => Math.round(r.renders).toLocaleString('en-US');
+  const rows: Array<[string, Mode]> = [['Naive', 'naive'], ['Optimised', 'opt']];
+  const done = rows.filter(([, m]) => results[m]);
+  const plain = (name: string, r: Result) =>
+    `${name}: ${fmtFps(r)}, low ${Math.round(r.low)} · ${fmtWork(r)} work/frame · ${fmtRenders(r)} node renders/frame`;
   let line = 'Press Run to measure this renderer on your device.';
-  if (n && o) line = `Naive: ${n} · Optimised: ${o} on this device`;
-  else if (n) line = `Naive: ${n} on this device. Run Optimised to compare.`;
-  else if (o) line = `Optimised: ${o} on this device. Run Naive to compare.`;
+  if (done.length === 1) {
+    const other = done[0][1] === 'naive' ? 'Optimised' : 'Naive';
+    line = `Run ${other} to compare.`;
+  } else if (done.length === 2) line = 'Measured on this device.';
+  const summary = done.map(([name, m]) => plain(name, results[m] as Result)).join(' · ');
 
   return (
     <div className="f2">
@@ -279,7 +296,34 @@ export default function Fig2FpsToggle() {
         {mode === 'naive' ? <NaiveView key="n" driverRef={driverRef} /> : <OptimisedView key="o" driverRef={driverRef} />}
       </div>
       <div className="f2-read">
-        <div className="f2-fps" role="status" aria-live="polite">{running ? 'Running a 3-second drag and pan…' : line}</div>
+        <div className="f2-fps" role="status" aria-live="polite">
+          {running ? 'Running a 3-second drag and pan…' : (
+            <>
+              <span className="f2-sr">{summary} </span>
+              {done.length > 0 && (
+                <table className="f2-table" aria-hidden="true">
+                  <thead>
+                    <tr><th /><th>Frame rate</th><th>Work / frame</th><th>Node renders / frame</th></tr>
+                  </thead>
+                  <tbody>
+                    {done.map(([name, m]) => {
+                      const r = results[m] as Result;
+                      return (
+                        <tr key={m}>
+                          <th scope="row">{name}</th>
+                          <td data-label="Frame rate">{fmtFps(r)}</td>
+                          <td data-label="Work / frame">{fmtWork(r)}</td>
+                          <td data-label="Node renders / frame">{fmtRenders(r)}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              )}
+              <span>{line}</span>
+            </>
+          )}
+        </div>
         <div className="f2-note">Numbers vary by device. The demo reproduces the technique, not the production editor's numbers.</div>
       </div>
     </div>

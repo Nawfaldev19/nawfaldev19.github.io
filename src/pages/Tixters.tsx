@@ -1,9 +1,16 @@
 import { tixters } from '../content/cases'
-import { CaseLayout, Engineers, Figure, RoleList, Section } from '../components/Case'
+import { CaseLayout, Engineers, Figure, Highlights, RoleList, Section } from '../components/Case'
 
 export function Tixters() {
   return (
-    <CaseLayout c={tixters}>
+    <CaseLayout
+      c={tixters}
+      hero={
+        <Figure name="01-organiser-dashboard" alt="The organiser dashboard, showing a list of demo events with filters." eager>
+          The organiser dashboard (my redesign). Demo data.
+        </Figure>
+      }
+    >
       <Section title="In one line">
         <p className="lede">
           Our small team took Tixters from idea to a live ticketing platform. I made the product calls, designed and
@@ -88,11 +95,8 @@ export function Tixters() {
           </a>
         </p>
 
-        <Figure name="01-organiser-dashboard" alt="The organiser dashboard, showing a list of demo events with filters.">
-          Figure 1. The organiser dashboard (my redesign). Demo data.
-        </Figure>
         <Figure name="04-venue-builder-konva" alt="The Konva venue builder, showing a seated venue layout being edited.">
-          Figure 2. The canvas venue builder. Demo data.
+          Figure 1. The canvas venue builder. Demo data.
         </Figure>
 
         <h3>4. Ship.</h3>
@@ -113,7 +117,7 @@ export function Tixters() {
           name="02-event-wizard-seating"
           alt="The event wizard's seating step, with the seat map locked on a live event and a note explaining why."
         >
-          Figure 3. The wizard's seating step on a live event, locked with its reason. Demo data.
+          Figure 2. The wizard's seating step on a live event, locked with its reason. Demo data.
         </Figure>
       </Section>
 
@@ -137,7 +141,7 @@ export function Tixters() {
           </li>
         </ul>
         <Figure name="03-door-check-in" alt="The door check-in screen, with a QR scanner beside the guest list.">
-          Figure 4. Door check-in (my app): scanner beside the guest list. Demo data.
+          Figure 3. Door check-in (my app): scanner beside the guest list. Demo data.
         </Figure>
       </Section>
 
@@ -148,6 +152,22 @@ export function Tixters() {
         </p>
       </Section>
 
+      <Highlights
+        items={[
+          [
+            'Level of detail on a canvas',
+            "Sections draw as blocks when zoomed out and as seats when zoomed in, as discrete states with hysteresis. The view lives in a ref with imperative layer redraws, so panning doesn't re-render React per seat.",
+          ],
+          [
+            'A fail-closed live-event allowlist',
+            "A new field is locked unless it's added on purpose. Values are compared, so re-sent unchanged fields pass.",
+          ],
+          [
+            'Rebuilt in logged parity steps',
+            'I froze the SVG builder as the reference, wrote a 572-line spec of its behaviour, and rebuilt it on canvas in logged parity steps.',
+          ],
+        ]}
+      />
       <Engineers>
         <ul>
           <li>

@@ -1,41 +1,81 @@
 import type { ReactNode } from 'react'
 import { editors, reportPerformance, tixters } from '../content/cases'
-import { BarChart, Shot, WorkRow, type WorkRowData } from '../components/WorkCard'
+import { Bars, DataPanel, Shot, WorkRow, type Bar, type WorkRowData } from '../components/WorkCard'
 import { ContactCta, HeroCta } from '../components/Contact'
 import { LINKS, NAME } from '../site'
 
-const sheet: { k: string; v: ReactNode; opt?: boolean }[] = [
-  { k: 'Now', v: 'Senior Full Stack Developer at DeltaLabs' },
-  { k: 'Experience', v: '4+ years shipping production software' },
-  { k: 'Also', v: 'Lead Developer of Tixters, a live ticketing platform' },
-  { k: 'Daily stack', v: 'React, TypeScript, Rails, GraphQL, PostgreSQL' },
-  { k: 'Works', v: 'Written first: tickets, docs, short updates', opt: true },
-  {
-    k: 'Start',
-    v: (
-      <>
-        <em>Now</em> · open to remote roles
-      </>
-    ),
-  },
-]
-
-const results = [
-  { big: '11×', small: 'faster finance report, measured locally; 12,000+ queries per load down to ~9, counted from the code' },
-  { big: '500+', small: 'merged PRs I contributed to, 350+ of them my own, on a healthcare platform (1M+ patient lives)' },
-  { big: '40–56 fps', small: 'editing large diagrams, up from under 10, measured with React Scan' },
+const facts: [string, ReactNode][] = [
+  ['Now', 'Senior Full Stack Developer at DeltaLabs'],
+  ['Also', 'Lead Developer of Tixters, a live ticketing platform'],
+  [
+    'Start',
+    <>
+      <em>Now</em> · open to remote roles
+    </>,
+  ],
 ]
 
 // Log scale from 1 to 100k: position = log10(value) / 5.
 const logPos = (v: number) => Math.round((Math.log10(v) / 5) * 1000) / 10
 
+type Metric = {
+  big: string
+  what: string
+  /** Where the method and caveats for this number live. */
+  method: string
+  note: string
+  summary: string
+  bars: Bar[]
+}
+
+const metrics: Metric[] = [
+  {
+    big: '11×',
+    what: 'faster finance report',
+    method: '/work/report-performance/#what-changed',
+    note: 'Measured locally · queries after: counted from the code',
+    summary: 'Database queries per load: 12,000+ before, about 9 after.',
+    bars: [
+      { label: 'Before', value: '12,000+', kind: 'old', left: 0, width: logPos(12000) },
+      { label: 'After', value: '~9', kind: 'new', left: 0, width: logPos(9) },
+    ],
+  },
+  {
+    big: '500+',
+    what: 'merged PRs I contributed to, on a healthcare platform',
+    method: '/work/editors/#what-changed',
+    note: '350+ of them my own, across four codebases',
+    summary: '500+ merged pull requests contributed to, 350+ of them my own.',
+    bars: [
+      { label: 'All', value: '500+', kind: 'old', left: 0, width: 92 },
+      { label: 'Mine', value: '350+', kind: 'own', left: 0, width: 64.4 },
+    ],
+  },
+  {
+    big: '40–56 fps',
+    what: 'editing large diagrams, up from under 10',
+    method: '/work/editors/#what-changed',
+    note: 'Measured with React Scan, same diagrams, in production',
+    summary: 'Frames per second editing large diagrams: under 10 before, 40 to 56 after.',
+    bars: [
+      { label: 'Before', value: '<10', kind: 'old', left: 0, width: 15 },
+      { label: 'After', value: '40–56', kind: 'new', left: 66.7, width: 26.7 },
+    ],
+  },
+]
+
 const work: WorkRowData[] = [
   {
     slug: tixters.slug,
     path: tixters.path,
+    big: '86%',
+    bigNote: "of the organiser app's code, by git blame",
+    stats: [
+      ['98%', 'of the door app'],
+      ['104 of 206', 'merged PRs'],
+    ],
     context: 'Tixters · live ticketing platform · lead developer',
     title: 'From idea to a live ticketing platform',
-    result: "86% of the organiser app's code, by git blame",
     rows: [
       ['Problem', 'Organisers needed one place to create an event, sell tickets, run the door and get paid.'],
       ['Call', 'On a live event, only venue, time and seating lock, and everything else stays editable.'],
@@ -48,15 +88,21 @@ const work: WorkRowData[] = [
         alt="Tixters event wizard, seating step"
         width={1440}
         height={900}
+        label="Event wizard · seating · demo data"
       />
     ),
   },
   {
     slug: reportPerformance.slug,
     path: reportPerformance.path,
+    big: '11×',
+    bigNote: 'faster finance report, measured locally',
+    stats: [
+      ['7 of 7', 'slow reports optimised'],
+      ['2', 'regressions caught by a JSON comparison'],
+    ],
     context: 'Field-sales and installation platform · senior full stack developer',
     title: reportPerformance.title,
-    result: '12,000+ database queries per load down to ~9 (counted from the code)',
     rows: [
       ['Problem', 'The finance report fired more than 12,000 database queries every time it loaded.'],
       ['Call', 'I treated "the output must not change" as the one hard rule, and trusted data, not code review.'],
@@ -64,9 +110,13 @@ const work: WorkRowData[] = [
     ],
     tags: ['Rails', 'PostgreSQL', 'AI-assisted'],
     figure: (
-      <BarChart
-        title="Database queries per report load"
-        sub="Log scale · after count from the code"
+      <DataPanel
+        label="Finance report · queries per load"
+        head={
+          <>
+            <span data-count>12,000+</span> <span className="to">→</span> <em data-count>~9</em>
+          </>
+        }
         summary="Before: 12,000+ database queries per load, measured. After: about 9, counted from the code."
         bars={[
           { label: 'Before', value: '12,000+', kind: 'old', left: 0, width: logPos(12000) },
@@ -80,15 +130,21 @@ const work: WorkRowData[] = [
           [80, '10k'],
           [100, '100k'],
         ]}
+        source="Log scale · before measured, after counted from the code"
       />
     ),
   },
   {
     slug: editors.slug,
     path: editors.path,
+    big: '40–56 fps',
+    bigNote: 'editing large diagrams, up from under 10',
+    stats: [
+      ['~200', 'files in the React Flow 11→12 upgrade'],
+      ['3', 'codebases released on the same day'],
+    ],
     context: 'Multi-tenant healthcare data platform · in production',
     title: editors.title,
-    result: 'Measured with React Scan on the same diagrams, in production',
     rows: [
       [
         'Problem',
@@ -99,9 +155,13 @@ const work: WorkRowData[] = [
     ],
     tags: ['React Flow', 'TypeScript', 'Performance'],
     figure: (
-      <BarChart
-        title="Editing large diagrams"
-        sub="Frames per second, measured with React Scan"
+      <DataPanel
+        label="Diagram editor · frames per second"
+        head={
+          <>
+            <span>&lt;10</span> <span className="to">→</span> <em data-count>40–56</em>
+          </>
+        }
         summary="Before: under 10 frames per second. After: 40–56 frames per second."
         bars={[
           { label: 'Before', value: '<10', kind: 'old', left: 0, width: 15 },
@@ -114,6 +174,7 @@ const work: WorkRowData[] = [
           [75, '45'],
           [100, '60'],
         ]}
+        source="Measured with React Scan on the same diagrams, in production"
       />
     ),
   },
@@ -153,7 +214,7 @@ const jobs: { when: string; title: string; co: string; points?: string[] }[] = [
 const moreWork: { title: string; text: string; href?: string }[] = [
   {
     title: 'Digital consent, end to end',
-    text: "Consent-form builder and per-patient scheduling on a clinic platform. Clients sign without a login; signed PDFs can't change.",
+    text: "Consent-form builder and per-patient scheduling on a clinic platform, in production. Clients sign without a login; signed PDFs can't change.",
   },
   {
     title: 'A clinic data migration',
@@ -161,7 +222,7 @@ const moreWork: { title: string; text: string; href?: string }[] = [
   },
   {
     title: 'Mobile discovery and prototype',
-    text: 'Compared 9 mobile stacks, then built a design system and a clickable prototype of every admin screen. Not adopted yet.',
+    text: 'Compared 9 mobile stacks, then built a design system and a clickable prototype of every admin screen.',
   },
   {
     title: 'Open-source demos',
@@ -199,12 +260,66 @@ const faq = [
   },
 ]
 
-function SectionHead({ id, title, intro }: { id: string; title: string; intro: string }) {
+function SectionHead({ id, n, title, intro }: { id: string; n: string; title: string; intro?: string }) {
   return (
-    <>
+    <header className="sec-head">
+      <p className="sec-n" aria-hidden="true">
+        {n}
+      </p>
       <h2 id={id}>{title}</h2>
-      <p className="intro">{intro}</p>
-    </>
+      {intro ? <p className="intro">{intro}</p> : null}
+    </header>
+  )
+}
+
+/** Below 641px this folds into a disclosure; on wider screens main.ts opens it and the summary is hidden. */
+function Fold({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <details className="m-fold wide">
+      <summary>
+        <span>{label}</span>
+        <span className="chev" aria-hidden="true"></span>
+      </summary>
+      <div className="m-fold-body">{children}</div>
+    </details>
+  )
+}
+
+function Readout() {
+  return (
+    <aside className="readout" aria-label="Measured results" data-rv>
+      <div className="frame">
+        <div className="frame-bar" aria-hidden="true">
+          <span className="frame-dots">
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>
+          <span className="frame-pill">Measured results · before → after</span>
+        </div>
+        <ul className="frame-body readout-list">
+          {metrics.map((m, i) => (
+            <li key={m.big}>
+              <p className="ro-top">
+                <span className="ro-big" data-count>
+                  {m.big}
+                </span>
+                <span className="ro-what">
+                  {m.what}
+                  <a className="fn" href={m.method}>
+                    <sup aria-hidden="true">{i + 1}</sup>
+                    <span className="vh"> (how this was measured)</span>
+                  </a>
+                </span>
+              </p>
+              <p className="vh">{m.summary}</p>
+              <Bars bars={m.bars} />
+              <p className="src">{m.note}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </aside>
   )
 }
 
@@ -213,7 +328,7 @@ export function Home() {
     <main id="main" tabIndex={-1}>
       <section className="hero" aria-labelledby="hero-h">
         <div className="wrap hero-grid">
-          <div>
+          <div className="hero-main">
             <div className="who">
               <img
                 src="/img/photo.jpg"
@@ -230,41 +345,33 @@ export function Home() {
                 </p>
               </div>
             </div>
-            <h1 id="hero-h">Full-stack developer who takes products from idea to production: design, build and ship.</h1>
+            <h1 id="hero-h">
+              Full-stack developer who takes products from idea to production: design, build and{' '}
+              <span className="h1-hot">
+                ship.
+                <svg className="scribble" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                  <path d="M3 9.5c18-4.6 39-6.4 60-5.6 17 .7 33 2.6 54 1.1" />
+                </svg>
+              </span>
+            </h1>
             <p className="lede">React, TypeScript, Ruby on Rails and GraphQL, on healthcare, clinic and ticketing platforms.</p>
             <HeroCta />
-          </div>
-          <aside className="sheet" aria-label="At a glance">
-            <dl>
-              {sheet.map((r) => (
-                <div key={r.k} className={r.opt ? 'opt' : undefined}>
-                  <dt>{r.k}</dt>
-                  <dd>{r.v}</dd>
+            <dl className="facts">
+              {facts.map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
                 </div>
               ))}
             </dl>
-          </aside>
+          </div>
+          <Readout />
         </div>
       </section>
 
-      <section className="results" aria-label="Results">
-        <ul className="wrap">
-          {results.map((r) => (
-            <li key={r.big}>
-              <span className="big">{r.big}</span>
-              <span className="small">{r.small}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <section className="sec" id="work" aria-labelledby="work-h">
-        <div className="wrap">
-          <SectionHead
-            id="work-h"
-            title="Selected work"
-            intro="Three projects, each with the problem, the call I made and the measured result."
-          />
+        <div className="wrap sec-grid">
+          <SectionHead id="work-h" n="01" title="Selected work" />
           <div className="work">
             {work.map((w) => (
               <WorkRow key={w.slug} w={w} />
@@ -274,21 +381,26 @@ export function Home() {
       </section>
 
       <section className="sec" id="experience" aria-labelledby="xp-h">
-        <div className="wrap">
-          <SectionHead id="xp-h" title="Experience" intro="Roles and dates first, details on the CV." />
+        <div className="wrap sec-grid">
+          <SectionHead id="xp-h" n="02" title="Experience" />
           <ol className="xp">
             {jobs.map((j) => (
-              <li className="job" key={j.title}>
+              <li className="job" key={j.title} data-rv>
                 <p className="when">{j.when}</p>
                 <div>
                   <h3>{j.title}</h3>
                   <p className="co">{j.co}</p>
                   {j.points ? (
-                    <ul>
-                      {j.points.map((p) => (
-                        <li key={p}>{p}</li>
-                      ))}
-                    </ul>
+                    <details className="job-more wide">
+                      <summary>
+                        <span className="chev" aria-hidden="true"></span>Highlights
+                      </summary>
+                      <ul className="job-pts">
+                        {j.points.map((p) => (
+                          <li key={p}>{p}</li>
+                        ))}
+                      </ul>
+                    </details>
                   ) : null}
                 </div>
               </li>
@@ -298,57 +410,65 @@ export function Home() {
       </section>
 
       <section className="sec" aria-labelledby="more-h">
-        <div className="wrap">
-          <SectionHead id="more-h" title="More work" intro="Smaller pieces. Client work is in production unless noted; the demos are open source." />
-          <div className="grid2">
-            {moreWork.map((w) => (
-              <div className="item" key={w.title}>
-                <h3>{w.href ? <a href={w.href}>{w.title}</a> : w.title}</h3>
-                <p>{w.text}</p>
-              </div>
-            ))}
-          </div>
-          <p className="also">
-            <em>Also:</em> an LLM step, in production, that splits dictated clinical notes into SOAP sections and writes
-            summaries, with retries, an input cap and cleaned-up output.
-          </p>
+        <div className="wrap sec-grid">
+          <SectionHead id="more-h" n="03" title="More work" />
+          <Fold label="Four smaller pieces, plus an LLM feature">
+            <p className="intro">Smaller pieces. The demos are open source.</p>
+            <div className="list2">
+              {moreWork.map((w) => (
+                <div className="item" key={w.title} data-rv>
+                  <h3>{w.href ? <a href={w.href}>{w.title}</a> : w.title}</h3>
+                  <p>{w.text}</p>
+                </div>
+              ))}
+            </div>
+            <p className="also">
+              <em>Also:</em> an LLM step, in production, that splits dictated clinical notes into SOAP sections and
+              writes summaries, with retries, an input cap and cleaned-up output.
+            </p>
+          </Fold>
         </div>
       </section>
 
       <section className="sec" id="how" aria-labelledby="how-h">
-        <div className="wrap">
-          <SectionHead id="how-h" title="How I work with AI" intro="Written the way I write tickets: plan, gates, evidence." />
-          <div className="grid2">
-            {aiWork.map((w) => (
-              <div className="item" key={w.title}>
-                <h3>{w.title}</h3>
-                <p>{w.text}</p>
-              </div>
-            ))}
-          </div>
+        <div className="wrap sec-grid">
+          <SectionHead id="how-h" n="04" title="How I work with AI" />
+          <Fold label="Plan, gates, evidence: four rules">
+            <p className="intro">Written the way I write tickets: plan, gates, evidence.</p>
+            <div className="list2">
+              {aiWork.map((w) => (
+                <div className="item" key={w.title} data-rv>
+                  <h3>{w.title}</h3>
+                  <p>{w.text}</p>
+                </div>
+              ))}
+            </div>
+          </Fold>
         </div>
       </section>
 
-      <section className="sec" aria-label="About and working with me">
-        <div className="wrap split">
-          <div id="about">
-            <h2>About</h2>
-            <p className="about">
-              4+ years shipping production software. Since 2023 I've worked on a healthcare data platform, a clinic
-              practice-management platform and a field-sales platform at DeltaLabs, and I led a ticketing product as a
-              side project with a small team. I started out building games in Unity, and I still build small games for
-              fun.
-            </p>
-          </div>
-          <div>
-            <h2>Working with me</h2>
-            <div className="faqs">
-              {faq.map((f) => (
-                <details className="faq" key={f.q}>
-                  <summary>{f.q}</summary>
-                  <p>{f.a}</p>
-                </details>
-              ))}
+      <section className="sec" aria-labelledby="about-h">
+        <div className="wrap sec-grid">
+          <SectionHead id="about-h" n="05" title="About" />
+          <div className="split">
+            <div id="about">
+              <p className="about">
+                4+ years shipping production software. At DeltaLabs I've worked on a healthcare data platform since
+                2023, a field-sales platform from March to May 2026, and a clinic practice-management platform since
+                June 2026. I've also led a ticketing product as a side project with a small team. I started out building
+                games in Unity, and I still build small games for fun.
+              </p>
+            </div>
+            <div>
+              <h3 className="faq-h">Working with me</h3>
+              <div className="faqs">
+                {faq.map((f) => (
+                  <details className="faq" key={f.q}>
+                    <summary>{f.q}</summary>
+                    <p>{f.a}</p>
+                  </details>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -356,7 +476,9 @@ export function Home() {
 
       <section id="contact" className="contact" aria-labelledby="contact-h">
         <div className="wrap">
-          <h2 id="contact-h">Hiring a senior full-stack developer? Email me.</h2>
+          <h2 id="contact-h">
+            Hiring a senior full-stack developer? <span className="hot">Email me.</span>
+          </h2>
           <ContactCta />
         </div>
       </section>

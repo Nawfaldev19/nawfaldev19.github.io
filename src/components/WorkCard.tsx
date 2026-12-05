@@ -12,92 +12,140 @@ export function Chips({ tags }: { tags: string[] }) {
   )
 }
 
+/** Dark window chrome: three dots and a centred label pill. Used for screenshots and data panels alike. */
+export function Frame({ label, className, children }: { label: string; className?: string; children: ReactNode }) {
+  return (
+    <div className={className ? `frame ${className}` : 'frame'}>
+      <div className="frame-bar" aria-hidden="true">
+        <span className="frame-dots">
+          <i></i>
+          <i></i>
+          <i></i>
+        </span>
+        <span className="frame-pill">{label}</span>
+      </div>
+      <div className="frame-body">{children}</div>
+    </div>
+  )
+}
+
 export type WorkRowData = {
   slug: string
   path: string
+  /** The headline number and what it measures. */
+  big: string
+  bigNote: string
+  /** Two smaller supporting numbers. */
+  stats: [string, string][]
   context: string
   title: string
-  result: string
-  /** Label/text pairs, e.g. Problem, Call, Result. */
+  /** Label/text pairs, e.g. Problem, Call, Result; folded under "Problem, call and result". */
   rows: [string, string][]
   tags: string[]
   figure: ReactNode
 }
 
-/** One selected-work row on the home page: text on one side, a figure on the other. */
+/** One selected-work row on the home page: the number leads, the visual sits on the right. */
 export function WorkRow({ w }: { w: WorkRowData }) {
   const hid = `work-${w.slug}`
   return (
-    <article className="row" aria-labelledby={hid}>
+    <article className="row" aria-labelledby={hid} data-rv>
       <div className="row-txt">
+        <p className="row-big" style={{ viewTransitionName: `vt-num-${w.slug}` }}>
+          <span className="row-num">{w.big}</span>
+          <span className="row-note">{w.bigNote}</span>
+        </p>
+        <h3 id={hid} style={{ viewTransitionName: `vt-title-${w.slug}` }}>
+          {w.title}
+        </h3>
         <p className="ctx">{w.context}</p>
-        <h3 id={hid}>{w.title}</h3>
-        <p className="res">{w.result}</p>
-        <dl className="pdr">
-          {w.rows.map(([k, v]) => (
-            <div key={k}>
-              <dt>{k}</dt>
-              <dd>{v}</dd>
-            </div>
+        <ul className="row-stats">
+          {w.stats.map(([n, t]) => (
+            <li key={t}>
+              <strong>{n}</strong> {t}
+            </li>
           ))}
-        </dl>
+        </ul>
         <Chips tags={w.tags} />
+        <details className="pdr-fold">
+          <summary>
+            <span className="chev" aria-hidden="true"></span>Problem, call and result
+          </summary>
+          <dl className="pdr">
+            {w.rows.map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
         <a className="link read" href={w.path}>
-          Read the case study<span className="vh">: {w.title}</span> <span aria-hidden="true">→</span>
+          Read the case study<span className="vh">: {w.title}</span> <span className="arr" aria-hidden="true">→</span>
         </a>
       </div>
-      {w.figure}
+      <div className="row-fig">{w.figure}</div>
     </article>
   )
 }
 
-/** Screenshot in a dark mat. A WebP source can be added here later with <picture>. */
-export function Shot({ src, alt, width, height }: { src: string; alt: string; width: number; height: number }) {
+/** Screenshot in window chrome. */
+export function Shot({
+  src,
+  alt,
+  width,
+  height,
+  label,
+}: {
+  src: string
+  alt: string
+  width: number
+  height: number
+  label: string
+}) {
   return (
-    <figure className="row-fig mat">
+    <Frame label={label} className="frame-shot">
       <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
-    </figure>
+    </Frame>
   )
 }
 
-type Bar = { label: string; value: string; kind: 'old' | 'new'; left: number; width: number }
+export type Bar = {
+  label: string
+  value: string
+  kind: 'old' | 'new' | 'own'
+  /** Start and width as percentages of the track. */
+  left: number
+  width: number
+}
 
-/**
- * Horizontal before/after bars on a fixed scale. `left`/`width` and tick positions are
- * percentages of the track; ticks are [position, label].
- */
-export function BarChart({
-  title,
-  sub,
-  summary,
-  bars,
-  ticks,
-}: {
-  title: string
-  sub: string
-  /** Text alternative for the bars, read by screen readers instead of the drawing. */
-  summary: string
-  bars: Bar[]
-  ticks: [number, string][]
-}) {
+/** Before/after bars on a fixed scale. They grow in when scrolled into view (src/client/main.ts). */
+export function Bars({ bars, ticks }: { bars: Bar[]; ticks?: [number, string][] }) {
   return (
-    <figure className="row-fig mat hchart">
-      <figcaption>
-        <span className="hchart-t">{title}</span>
-        <span className="hchart-s">{sub}</span>
-      </figcaption>
-      <p className="vh">{summary}</p>
-      <div aria-hidden="true">
-        {bars.map((b) => (
-          <div className="hbar" key={b.label}>
-            <span className="hbar-l">{b.label}</span>
-            <div className="track">
-              <div className={`fill ${b.kind}`} style={{ left: `${b.left}%`, width: `${b.width}%` }}>
-                {b.value}
-              </div>
-            </div>
+    <div className="bars" aria-hidden="true">
+      {bars.map((b, i) => (
+        <div className="hbar" key={b.label}>
+          <span className="hbar-l">{b.label}</span>
+          <div className="track">
+            <div
+              className={`fill ${b.kind}`}
+              style={{ left: `${b.left}%`, width: `${b.width}%`, animationDelay: `${0.1 + i * 0.45}s` }}
+            ></div>
+            <span
+              className="fill-v"
+              style={
+                b.left + b.width > 72
+                  ? { right: `calc(${100 - b.left - b.width}% + 8px)`, animationDelay: `${0.5 + i * 0.45}s` }
+                  : { left: `calc(${b.left + b.width}% + 8px)`, animationDelay: `${0.5 + i * 0.45}s` }
+              }
+              data-in={b.left + b.width > 72 ? '' : undefined}
+            >
+              {b.value}
+            </span>
           </div>
-        ))}
+        </div>
+      ))}
+      {ticks ? (
         <div className="axis">
           {ticks.map(([pos, label]) => (
             <span key={label} style={{ left: `${pos}%` }}>
@@ -105,7 +153,38 @@ export function BarChart({
             </span>
           ))}
         </div>
-      </div>
-    </figure>
+      ) : null}
+    </div>
+  )
+}
+
+/** A data panel in the same window chrome as the screenshots: a headline, bars and a source note. */
+export function DataPanel({
+  label,
+  head,
+  summary,
+  bars,
+  ticks,
+  source,
+}: {
+  label: string
+  head: ReactNode
+  /** Text alternative for the bars. */
+  summary: string
+  bars: Bar[]
+  ticks?: [number, string][]
+  source: string
+}) {
+  return (
+    <Frame label={label} className="frame-data">
+      <figure className="dpanel">
+        <p className="dpanel-head" aria-hidden="true">
+          {head}
+        </p>
+        <p className="vh">{summary}</p>
+        <Bars bars={bars} ticks={ticks} />
+        <figcaption className="src">{source}</figcaption>
+      </figure>
+    </Frame>
   )
 }

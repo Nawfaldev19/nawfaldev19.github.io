@@ -11,7 +11,12 @@
 .f3-btn:hover:not(:disabled) { border-color: var(--muted); }
 .f3-btn:disabled { opacity: 0.4; cursor: default; }
 .f3-seg button:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; }
-.f3-range { flex: 1 1 140px; min-width: 120px; max-width: 280px; accent-color: var(--orange); margin: 0; }
+.f3-range { flex: 1 1 140px; min-width: 120px; max-width: 280px; height: 24px; margin: 0; padding: 0; background: transparent; cursor: pointer; appearance: none; -webkit-appearance: none; }
+.f3-range::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--line); }
+.f3-range::-moz-range-track { height: 4px; border-radius: 2px; background: var(--line); }
+.f3-range::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -10px; border-radius: 50%; border: 0; background: var(--orange); }
+.f3-range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; border: 0; background: var(--orange); }
+.f3-range:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
 .f3-zoom { display: inline-flex; align-items: center; gap: 8px; }
 .f3-zoom .f3-lab { margin-right: 4px; }
 .f3-lod { color: var(--muted); min-width: 11ch; }

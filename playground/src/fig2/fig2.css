@@ -20,6 +20,21 @@
 .f2-edge { stroke: var(--line); stroke-width: 1; }
 .f2-hot { stroke: var(--orange); fill: var(--orange); }
 .f2-edge.f2-hot { opacity: 1; fill: none; }
-.f2-read { min-height: 64px; display: flex; flex-direction: column; gap: 6px; }
+.f2-read { min-height: 96px; display: flex; flex-direction: column; gap: 6px; }
 .f2-fps { color: var(--lime); }
 .f2-note { color: var(--muted); font-size: 12px; }
+
+.f2-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.f2-fps { display: flex; flex-direction: column; gap: 6px; }
+.f2-table { border-collapse: collapse; width: 100%; max-width: 640px; font-size: 12px; }
+.f2-table th, .f2-table td { text-align: left; padding: 4px 10px 4px 0; font-weight: 400; vertical-align: top; }
+.f2-table thead th { color: var(--muted); }
+.f2-table tbody th { color: var(--text); font-weight: 600; }
+.f2-table td { color: var(--lime); font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) {
+  .f2-table, .f2-table tbody, .f2-table tr, .f2-table th, .f2-table td { display: block; }
+  .f2-table thead { display: none; }
+  .f2-table tr { padding: 6px 0; border-top: 1px solid var(--line); }
+  .f2-table td { display: flex; justify-content: space-between; gap: 12px; padding: 1px 0; }
+  .f2-table td::before { content: attr(data-label); color: var(--muted); }
+}

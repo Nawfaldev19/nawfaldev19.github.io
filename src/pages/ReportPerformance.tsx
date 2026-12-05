@@ -1,5 +1,5 @@
 import { reportPerformance } from '../content/cases'
-import { CaseLayout, Chart, Engineers, RoleList, Section } from '../components/Case'
+import { CaseLayout, Chart, Engineers, Highlights, RoleList, Section } from '../components/Case'
 
 export function ReportPerformance() {
   return (
@@ -164,6 +164,22 @@ export function ReportPerformance() {
         </p>
       </Section>
 
+      <Highlights
+        items={[
+          [
+            'Find the shapes first',
+            'I grouped the SQL log by normalised statement shape before changing any code. Eight shapes repeated per row in the finance report.',
+          ],
+          [
+            'Fallbacks that keep other callers safe',
+            'The serializers are shared, so every change was additive. Each serializer method falls back in three tiers (SQL value, preloaded data, original query).',
+          ],
+          [
+            'Equivalence, checked with data',
+            'Before/after JSON captures, deep-compared. The traps were semantic: NULL versus 0 sums, soft-delete scopes and app-level time-zone rendering, which was a real regression.',
+          ],
+        ]}
+      />
       <Engineers>
         <ul>
           <li>

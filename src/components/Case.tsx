@@ -19,7 +19,7 @@ function sectionTitles(children: ReactNode): string[] {
   )
 }
 
-export function CaseLayout({ c, children }: { c: CaseCard; children: ReactNode }) {
+export function CaseLayout({ c, hero, children }: { c: CaseCard; hero?: ReactNode; children: ReactNode }) {
   const others = flagships.filter((o) => o.slug !== c.slug)
   const toc = sectionTitles(children)
   return (
@@ -34,11 +34,16 @@ export function CaseLayout({ c, children }: { c: CaseCard; children: ReactNode }
           <p className="case-ctx">
             {c.context} <span className="status">{c.status}</span>
           </p>
-          <h1 id="case-h">{c.headline ?? c.title}</h1>
+          <h1 id="case-h" style={{ viewTransitionName: `vt-title-${c.slug}` }}>
+            {c.headline ?? c.title}
+          </h1>
           {c.subtitle ? <p className="case-sub">{c.subtitle}</p> : null}
+          <p className="item-num case-num" style={{ viewTransitionName: `vt-num-${c.slug}` }}>
+            {c.number}
+          </p>
+          {hero ? <div className="case-hero">{hero}</div> : null}
         </header>
         <aside className="case-side" aria-label="Case summary">
-          <p className="item-num case-num">{c.number}</p>
           <div className="side-block">
             <p className="side-h">Role</p>
             <p className="role">{c.role}</p>
@@ -67,7 +72,10 @@ export function CaseLayout({ c, children }: { c: CaseCard; children: ReactNode }
           {others.map((o) => (
             <li key={o.slug}>
               <a href={o.path}>
-                {o.title} <span aria-hidden="true">→</span>
+                <span className="next-num">{o.number}</span>
+                <span className="next-t">
+                  {o.title} <span className="arr" aria-hidden="true">→</span>
+                </span>
               </a>
             </li>
           ))}
@@ -109,26 +117,60 @@ const IMG: Record<string, [number, number]> = {
   '04-venue-builder-konva': [1440, 663],
 }
 
-export function Figure({ name, alt, children }: { name: keyof typeof IMG & string; alt: string; children: ReactNode }) {
+export function Figure({
+  name,
+  alt,
+  eager,
+  children,
+}: {
+  name: keyof typeof IMG & string
+  alt: string
+  /** Load at once (for a figure in the first screen). */
+  eager?: boolean
+  children: ReactNode
+}) {
   const [w, h] = IMG[name]
   const src = `/img/tixters/${name}.jpg`
   return (
     <figure className="fig">
       {/* Dark window frame around the light screenshot. The link opens the full image; with JS,
           src/client/lightbox.ts shows it in a dialog instead. */}
-      <div className="fig-frame">
-        <span className="fig-bar" aria-hidden="true">
-          <i></i>
-          <i></i>
-          <i></i>
-        </span>
+      <div className="frame fig-frame">
+        <div className="frame-bar" aria-hidden="true">
+          <span className="frame-dots">
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>
+          <span className="frame-pill">Tixters · demo data</span>
+        </div>
         <a className="zoom" href={src} data-lightbox>
-          <img src={src} width={w} height={h} alt={alt} loading="lazy" decoding="async" />
+          <img src={src} width={w} height={h} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
           <span className="vh"> (open full size)</span>
         </a>
       </div>
       <figcaption>{children}</figcaption>
     </figure>
+  )
+}
+
+/** The strongest engineering points, shown open, ahead of the full collapsed list. */
+export function Highlights({ items }: { items: [string, ReactNode][] }) {
+  return (
+    <div className="hl">
+      <p className="hl-h">Engineering highlights</p>
+      <ol className="hl-list">
+        {items.map(([t, body], i) => (
+          <li key={t} data-rv>
+            <span className="hl-n" aria-hidden="true">
+              0{i + 1}
+            </span>
+            <h3>{t}</h3>
+            <p>{body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
   )
 }
 
@@ -159,7 +201,7 @@ export function Chart({
   children: ReactNode
 }) {
   return (
-    <figure className="chart">
+    <figure className="chart" data-rv>
       {legend ? (
         <p className="chart-key" aria-hidden="true">
           <span className="key key-b"></span>Before <span className="key key-a"></span>After

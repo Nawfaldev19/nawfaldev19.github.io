@@ -74,8 +74,9 @@ Jun 2025 – Present · A live ticketing platform built as a side project with a
 
 ## Skills
 
-- **Daily:** React, TypeScript, React Flow, Ruby on Rails, GraphQL, PostgreSQL, MySQL, data migrations, Git, Claude Code (subagents, skills, hooks, MCP servers)
-- **Comfortable:** Next.js, REST APIs, Konva, MUI (including large migrations), React Router, accessibility, frontend performance, Tiptap, SEO, background jobs (Sidekiq, Solid Queue), Action Cable, auth (sessions, JWT, device sessions, 2FA, role-based access, Devise), query optimisation and indexing, transactions and row locking, caching, MongoDB, Supabase, Firebase, Stripe, Docker, Vercel, Netlify, DigitalOcean, Cloudflare, Heroku, Cursor, GitHub
+- **Daily:** React, TypeScript, React Flow, Ruby on Rails, GraphQL, PostgreSQL, MySQL, data migrations, Git
+- **Comfortable:** REST APIs, Konva, MUI (including large migrations), accessibility, frontend performance, query optimisation and indexing
+- **AI tooling:** Claude Code (subagents, skills, hooks, MCP servers), Cursor
 - **Testing:** React Testing Library, Vitest, RSpec, Minitest, Playwright
 - **Ways of working:** Scrum, code review, written async communication, remote teams
 

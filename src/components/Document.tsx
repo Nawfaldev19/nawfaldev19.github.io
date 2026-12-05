@@ -50,7 +50,15 @@ export function Document({ meta, assets, children }: { meta: PageMeta; assets: A
         {meta.noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
         <meta name="theme-color" content="#0B0C0E" />
         <meta name="color-scheme" content="dark" />
+        <link rel="icon" href="/favicon.ico" sizes="32x32" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        {/* Motion flag before first paint, so animated blocks never flash. Removed again if main.ts never runs. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('mo');setTimeout(function(){if(!d.classList.contains('mo-ok'))d.classList.remove('mo')},2500)})(document.documentElement)",
+          }}
+        />
         {assets.preload.map((href) => (
           <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="" />
         ))}
