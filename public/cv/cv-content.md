@@ -6,7 +6,7 @@
 
 ## Summary
 
-Full-stack developer who takes products from idea to production: design, build and ship. 4+ years shipping production software, working daily in React, TypeScript, Ruby on Rails, GraphQL and PostgreSQL. At DeltaLabs since 2023 on healthcare, clinic and field-sales platforms: I made a finance report about 11× faster, took large-diagram editing from under 10 to 40–56 fps (measured with React Scan), and built digital consent and clinical charting for a clinic platform in production. Lead Developer of Tixters, a live ticketing platform built as a side project with a small team, where I made the product calls and built most of the staff-facing apps. I design and run a gated multi-agent AI workflow (six roles per ticket, three human approval gates, 50+ tickets) and review changes against a spec and tests before they merge.
+Full-stack developer who takes products from idea to production: design, build and ship. 4+ years shipping production software, working daily in React, TypeScript, Ruby on Rails, GraphQL and PostgreSQL. At DeltaLabs since 2023 on healthcare, clinic and field-sales platforms: I made a finance report about 11× faster, took large-diagram editing from under 10 to 40–56 fps (measured with React Scan), and built digital consent and clinical charting for a clinic platform in production. Lead Frontend & Product Engineer at Tixters, a live ticketing platform built as a side project with a small team, where I made the product calls and built most of the staff-facing apps. I design and run a gated multi-agent AI workflow (six roles per ticket, three human approval gates, 50+ tickets) and review changes against a spec and tests before they merge.
 
 ## Experience
 
@@ -51,7 +51,7 @@ Mar – May 2026 · shipped · AI-assisted (Cursor)
 - Moved must-never rules from prompts into hooks and scripts (blocked pushes, secret and schema edits, unsafe database commands) and ran tickets in parallel, isolated workspaces with their own clones, ports and databases.
 - The workflow grew out of an AI test-case generation agent I prototyped on the healthcare platform; the team built its test-automation tooling on its approach.
 
-### Lead Developer · Tixters
+### Lead Frontend & Product Engineer · Tixters
 
 Jun 2025 – Present · A live ticketing platform built as a side project with a small team (2–4 developers) · [tixters.com](https://tixters.com)
 

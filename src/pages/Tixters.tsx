@@ -1,5 +1,7 @@
 import { tixters } from '../content/cases'
 import { CaseLayout, Engineers, Figure, Highlights, RoleList, Section } from '../components/Case'
+import { Quotes } from '../components/Quotes'
+import { tixtersQuotes } from '../content/quotes'
 
 export function Tixters() {
   return (
@@ -26,7 +28,7 @@ export function Tixters() {
           rows={[
             [
               'Title',
-              'Lead developer, on a small team (2–4 developers), June 2025 to present. I shaped the product with the owner as their direct contact.',
+              'Lead frontend and product engineer, on a small team (2–4 developers), June 2025 to present. I shaped the product with the owner as their direct contact.',
             ],
             [
               'Mine',
@@ -143,6 +145,10 @@ export function Tixters() {
         <Figure name="03-door-check-in" alt="The door check-in screen, with a QR scanner beside the guest list.">
           Figure 3. Door check-in (my app): scanner beside the guest list. Demo data.
         </Figure>
+      </Section>
+
+      <Section title="What the team says">
+        <Quotes quotes={tixtersQuotes} />
       </Section>
 
       <Section title="What I'd do differently">

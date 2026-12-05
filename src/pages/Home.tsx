@@ -2,11 +2,13 @@ import type { ReactNode } from 'react'
 import { editors, reportPerformance, tixters } from '../content/cases'
 import { Bars, FrameStrip, QueryShapes, Shot, WorkRow, type Bar, type WorkRowData } from '../components/WorkCard'
 import { ContactCta, HeroCta } from '../components/Contact'
+import { Quotes } from '../components/Quotes'
+import { tixtersQuotes } from '../content/quotes'
 import { LINKS, NAME } from '../site'
 
 const facts: [string, ReactNode][] = [
   ['Now', 'Senior Full Stack Developer at DeltaLabs'],
-  ['Also', 'Lead Developer of Tixters, a live ticketing platform'],
+  ['Also', 'Lead Frontend & Product Engineer at Tixters, a live ticketing platform'],
   [
     'Start',
     <>
@@ -73,8 +75,9 @@ const work: WorkRowData[] = [
     stats: [
       ['98%', 'of the door app'],
       ['104 of 206', 'merged PRs'],
+      ['5,760', 'seats in the seat-map stress test'],
     ],
-    context: 'Tixters · live ticketing platform · lead developer',
+    context: 'Tixters · live ticketing platform · lead frontend & product engineer',
     title: 'From idea to a live ticketing platform',
     rows: [
       ['Problem', 'Organisers needed one place to create an event, sell tickets, run the door and get paid.'],
@@ -148,7 +151,7 @@ const jobs: { when: string; title: string; co: string; points?: string[] }[] = [
   },
   {
     when: 'Jun 2025 – Present',
-    title: 'Lead Developer',
+    title: 'Lead Frontend & Product Engineer',
     co: 'Tixters · a live ticketing platform, side project with a small team',
     points: [
       'Shaped the product with the owner as their direct contact, specified the June 2026 rebuild, built most of the staff-facing apps.',
@@ -166,7 +169,7 @@ const jobs: { when: string; title: string; co: string; points?: string[] }[] = [
   },
 ]
 
-const moreWork: { title: string; text: string; href?: string }[] = [
+const moreWork: { title: string; text: string; href?: string; links?: [string, string][] }[] = [
   {
     title: 'Digital consent, end to end',
     text: "Consent-form builder and per-patient scheduling on a clinic platform, in production. Clients sign without a login; signed PDFs can't change.",
@@ -181,8 +184,13 @@ const moreWork: { title: string; text: string; href?: string }[] = [
   },
   {
     title: 'Open-source demos',
-    text: 'Ten small public projects with tests. Live Canvas, a multi-user diagram editor, has a live demo.',
+    text: 'Ten small public projects with tests. Live demos:',
     href: LINKS.github,
+    links: [
+      ['Live Canvas', 'https://live-canvas-web.onrender.com'],
+      ['SVG Floorplan Studio', 'https://nawfaldev19.github.io/svg-floorplan-studio/'],
+      ['React Inclusive UI', 'https://nawfaldev19.github.io/react-inclusive-ui/'],
+    ],
   },
 ]
 
@@ -206,6 +214,7 @@ const aiWork = [
 ]
 
 const faq = [
+  { q: 'Which hours can you work?', a: 'Comfortable working US hours.' },
   { q: 'How do you communicate?', a: 'Written first: tickets, docs and short updates, with calls when they help.' },
   {
     q: 'Can I see your client work?',
@@ -335,6 +344,7 @@ export function Home() {
               <WorkRow key={w.slug} w={w} />
             ))}
           </div>
+          <Quotes quotes={tixtersQuotes} />
         </div>
       </section>
 
@@ -377,6 +387,17 @@ export function Home() {
                 <div className="item" key={w.title} data-rv>
                   <h3>{w.href ? <a href={w.href}>{w.title}</a> : w.title}</h3>
                   <p>{w.text}</p>
+                  {w.links ? (
+                    <ul className="demo-links">
+                      {w.links.map(([t, h]) => (
+                        <li key={h}>
+                          <a href={h}>
+                            {t} <span aria-hidden="true">↗</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </div>
               ))}
             </div>

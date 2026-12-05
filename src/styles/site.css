@@ -1010,6 +1010,9 @@ main:focus {
     top: 96px;
     gap: 12px;
   }
+  .sec-grid > .quotes {
+    grid-column: 2;
+  }
   .sec-head h2 {
     font-size: 30px;
   }
@@ -1285,6 +1288,102 @@ main:focus {
   }
   .mo [data-rv].in .qs-rep {
     transform: none;
+  }
+}
+
+/* Quotes */
+.quotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+.quote {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: 18px;
+  padding: 26px 26px 22px 26px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.quote::before {
+  content: "\201C";
+  position: absolute;
+  top: 6px;
+  right: 18px;
+  font: 700 72px/1 var(--display);
+  color: color-mix(in srgb, var(--orange) 55%, transparent);
+  pointer-events: none;
+}
+.quote blockquote {
+  margin: 0;
+}
+.quote p {
+  font: 500 17.5px/1.5 var(--body);
+  color: var(--text);
+  max-width: 60ch;
+}
+.quote figcaption {
+  font: 12.5px var(--mono);
+  color: var(--muted);
+}
+.prose .quotes {
+  margin-top: 4px;
+}
+.demo-links {
+  list-style: none;
+  padding: 0;
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+.demo-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: 14.5px;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--deco);
+  text-underline-offset: 4px;
+}
+.demo-links a:hover {
+  text-decoration-color: var(--orange);
+}
+.oss-stats {
+  list-style: none;
+  padding: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px !important;
+}
+.oss-stats li {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.oss-stats strong {
+  font: 700 19px/1.2 var(--display);
+  color: var(--lime);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 640px) {
+  .oss-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .quote {
+    padding: 20px 18px 18px;
+  }
+  .quote p {
+    font-size: 16px;
   }
 }
 
@@ -2230,8 +2329,10 @@ details[open] > summary .chev {
   navigation: auto;
 }
 @media (prefers-reduced-motion: reduce) {
-  @view-transition {
-    navigation: none;
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 ::view-transition-group(*) {

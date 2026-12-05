@@ -85,7 +85,7 @@ export function Page() {
             On the canvas renderer, zoom in: sections draw as blocks until you zoom in, then seats appear.
           </p>
           <p>
-            On Tixters, a live ticketing platform where I am lead developer, my venue seat-map editor went through these
+            On Tixters, a live ticketing platform where I am lead frontend and product engineer, my venue seat-map editor went through these
             three generations (grid, SVG, then a Konva canvas with level of detail) and became the shared seat-map
             package. I stress-tested it with a 5,760-seat venue. <a href="/work/tixters/">Read the Tixters case study</a>.
           </p>

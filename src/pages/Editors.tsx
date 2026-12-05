@@ -266,6 +266,21 @@ export function Editors() {
           editing one diagram at once (React Flow, TypeScript, Rails, Action Cable), with tests and a{' '}
           <a href="https://live-canvas-web.onrender.com">live demo</a>.
         </p>
+        <ul className="oss-stats" aria-label="The open-source demo's measured numbers">
+          <li>
+            <strong>2,195.6 → 160.6 ms</strong> to open a 2,000-node diagram
+          </li>
+          <li>
+            <strong>92.4 → 6.5 ms</strong> median drag handling
+          </li>
+          <li>
+            <strong>1 operation</strong> per drag instead of 89, by batching
+          </li>
+        </ul>
+        <p className="note">
+          These are the open-source demo's numbers, not the client editor's: median of 3 runs on one laptop, in headless
+          Chromium.
+        </p>
       </Section>
 
       <Section title="Confidentiality note">
