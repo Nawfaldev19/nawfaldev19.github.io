@@ -179,9 +179,10 @@ main:focus {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: color-mix(in srgb, var(--bg) 86%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  /* Near-solid so content never reads through it; the blur softens what little shows. */
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
   border-bottom: 1px solid var(--line);
 }
 .nav {
@@ -227,11 +228,59 @@ main:focus {
   position: relative;
   margin-left: auto;
 }
-.mnav > summary {
+.menu-btn {
+  list-style: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  cursor: pointer;
   color: var(--text);
 }
-.mnav[open] > summary {
-  border-color: var(--muted);
+.menu-btn:hover {
+  background: var(--surface);
+}
+/* Three-line icon that turns into a cross when the menu is open. */
+.menu-btn .bars,
+.menu-btn .bars::before,
+.menu-btn .bars::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.menu-btn .bars {
+  position: relative;
+}
+.menu-btn .bars::before,
+.menu-btn .bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+.menu-btn .bars::before {
+  top: -6px;
+}
+.menu-btn .bars::after {
+  top: 6px;
+}
+.mnav[open] .bars {
+  background: transparent;
+}
+.mnav[open] .bars::before {
+  transform: translateY(6px) rotate(45deg);
+}
+.mnav[open] .bars::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-btn .bars::before,
+  .menu-btn .bars::after {
+    transition: none;
+  }
 }
 .mnav nav {
   position: absolute;

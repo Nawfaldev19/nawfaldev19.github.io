@@ -18,7 +18,10 @@ export function Header({ current }: { current?: string }) {
         </nav>
         {/* Below 760px the links collapse into a disclosure; it works without JS. */}
         <details className="mnav">
-          <summary className="btn sm">Menu</summary>
+          <summary className="menu-btn">
+            <span className="vh">Menu</span>
+            <span className="bars" aria-hidden="true"></span>
+          </summary>
           <nav aria-label="Main">
             {NAV.map(([href, label]) => (
               <a key={href} href={href} aria-current={href === current ? 'page' : undefined}>
