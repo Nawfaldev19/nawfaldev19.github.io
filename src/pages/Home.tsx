@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { editors, reportPerformance, tixters } from '../content/cases'
-import { Bars, DataPanel, Shot, WorkRow, type Bar, type WorkRowData } from '../components/WorkCard'
+import { Bars, FrameStrip, QueryShapes, Shot, WorkRow, type Bar, type WorkRowData } from '../components/WorkCard'
 import { ContactCta, HeroCta } from '../components/Contact'
 import { LINKS, NAME } from '../site'
 
@@ -33,7 +33,7 @@ const metrics: Metric[] = [
     big: '11×',
     what: 'faster finance report',
     method: '/work/report-performance/#what-changed',
-    note: 'Measured locally; after count from the code',
+    note: 'Speed measured locally. Bars: queries per load, log scale; after counted from the code',
     summary: 'Database queries per load: 12,000+ before, about 9 after.',
     bars: [
       { label: 'Before', value: '12,000+', kind: 'old', left: 0, width: logPos(12000) },
@@ -41,14 +41,14 @@ const metrics: Metric[] = [
     ],
   },
   {
-    big: '500+',
-    what: 'merged PRs I contributed to, on a healthcare platform',
+    big: '350+',
+    what: 'merged PRs of my own, on a healthcare platform',
     method: '/work/editors/#what-changed',
-    note: '350+ of them my own',
-    summary: '500+ merged pull requests contributed to, 350+ of them my own.',
+    note: '500+ merged PRs I contributed to',
+    summary: '350+ merged pull requests of my own, out of 500+ I contributed to.',
     bars: [
+      { label: 'Mine', value: '350+', kind: 'new', left: 0, width: 64.4 },
       { label: 'All', value: '500+', kind: 'old', left: 0, width: 92 },
-      { label: 'Mine', value: '350+', kind: 'own', left: 0, width: 64.4 },
     ],
   },
   {
@@ -109,25 +109,7 @@ const work: WorkRowData[] = [
       ['Result', 'All 7 slow reports optimised in under two weeks of work; a JSON comparison caught 2 regressions.'],
     ],
     tags: ['Rails', 'PostgreSQL', 'AI-assisted'],
-    figure: (
-      <DataPanel
-        label="Finance report · queries per load"
-        summary="Before: 12,000+ database queries per load, measured. After: about 9, counted from the code."
-        bars={[
-          { label: 'Before', value: '12,000+', kind: 'old', left: 0, width: logPos(12000) },
-          { label: 'After', value: '~9', kind: 'new', left: 0, width: logPos(9) },
-        ]}
-        ticks={[
-          [0, '1'],
-          [20, '10'],
-          [40, '100'],
-          [60, '1k'],
-          [80, '10k'],
-          [100, '100k'],
-        ]}
-        source="Log scale · before measured, after counted from the code"
-      />
-    ),
+    figure: <QueryShapes />,
   },
   {
     slug: editors.slug,
@@ -149,24 +131,7 @@ const work: WorkRowData[] = [
       ['Result', '40–56 fps on the same diagrams. The upgrade (about 200 files) shipped in all three codebases on one day.'],
     ],
     tags: ['React Flow', 'TypeScript', 'Performance'],
-    figure: (
-      <DataPanel
-        label="Diagram editor · frames per second"
-        summary="Before: under 10 frames per second. After: 40–56 frames per second."
-        bars={[
-          { label: 'Before', value: '<10', kind: 'old', left: 0, width: 15 },
-          { label: 'After', value: '40–56', kind: 'new', left: 66.7, width: 26.7 },
-        ]}
-        ticks={[
-          [0, '0'],
-          [25, '15'],
-          [50, '30'],
-          [75, '45'],
-          [100, '60'],
-        ]}
-        source="Measured with React Scan on the same diagrams, in production"
-      />
-    ),
+    figure: <FrameStrip />,
   },
 ]
 
@@ -241,7 +206,6 @@ const aiWork = [
 ]
 
 const faq = [
-  { q: 'Which hours can you work?', a: 'Flexible hours.' },
   { q: 'How do you communicate?', a: 'Written first: tickets, docs and short updates, with calls when they help.' },
   { q: 'When can you start?', a: 'Now.' },
   {
@@ -254,6 +218,11 @@ function SectionHead({ id, n, title, intro }: { id: string; n: string; title: st
   return (
     <header className="sec-head">
       <p className="sec-n" aria-hidden="true">
+        <span className="seats">
+          {[1, 2, 3, 4, 5].map((i) => (
+            <i key={i} className={i === Number(n) ? 'on' : undefined}></i>
+          ))}
+        </span>
         {n}
       </p>
       <h2 id={id}>{title}</h2>

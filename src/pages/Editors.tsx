@@ -131,9 +131,9 @@ export function Editors() {
         <ul>
           <li>
             Large-diagram editing went from under 10 fps to 40–56 fps on the same diagrams, measured with React Scan on
-            the production editor. In production.
+            the production editor.
           </li>
-          <li>Three codebases moved to React Flow 12 in one release, with no long freeze. Shipped.</li>
+          <li>Three codebases moved to React Flow 12 in one release, with no long freeze.</li>
           <li>500+ merged PRs I contributed to on this platform, 350+ of them my own, across four codebases.</li>
           <li>
             <strong>Platform scale (the platform's figures, not my results):</strong> 1M+ patient lives, 30–45 physician

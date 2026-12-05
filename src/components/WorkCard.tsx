@@ -158,27 +158,73 @@ export function Bars({ bars, ticks }: { bars: Bar[]; ticks?: [number, string][] 
   )
 }
 
-/** A data panel in the same window chrome as the screenshots: bars and a source note. */
-export function DataPanel({
-  label,
-  summary,
-  bars,
-  ticks,
-  source,
-}: {
-  label: string
-  /** Text alternative for the bars. */
-  summary: string
-  bars: Bar[]
-  ticks?: [number, string][]
-  source: string
-}) {
+/** Frames in one second, drawn as ticks: before (under 10) and after (40, up to 56). The ticks run in left to right. */
+export function FrameStrip() {
+  const strip = (solid: number, faint: number) =>
+    Array.from({ length: solid + faint }, (_, i) => (
+      <i key={i} className={i < solid ? undefined : 'faint'} style={{ transitionDelay: `${0.1 + i * 0.012}s` }}></i>
+    ))
   return (
-    <Frame label={label} className="frame-data">
+    <Frame label="Diagram editor · frames per second" className="frame-data">
       <figure className="dpanel">
-        <p className="vh">{summary}</p>
-        <Bars bars={bars} ticks={ticks} />
-        <figcaption className="src">{source}</figcaption>
+        <p className="vh">
+          Frames drawn in one second while editing a large diagram: under 10 before, 40 to 56 after.
+        </p>
+        <div className="fstrip" aria-hidden="true">
+          <div className="fs-row">
+            <span className="hbar-l">Before</span>
+            <span className="fs-ticks fs-old">{strip(9, 0)}</span>
+            <span className="fs-v">&lt;10</span>
+          </div>
+          <div className="fs-row">
+            <span className="hbar-l">After</span>
+            <span className="fs-ticks fs-new">{strip(40, 16)}</span>
+            <span className="fs-v">40–56</span>
+          </div>
+        </div>
+        <figcaption className="src">One tick per frame drawn in a second · measured with React Scan, in production</figcaption>
+      </figure>
+    </Frame>
+  )
+}
+
+/** The report fix as a picture: eight query shapes repeated for every row, then loaded once. */
+export function QueryShapes() {
+  const rows = Array.from({ length: 8 }, (_, r) => r)
+  return (
+    <Frame label="Finance report · queries per load" className="frame-data">
+      <figure className="dpanel">
+        <p className="vh">
+          Before: eight query shapes repeated for every row of the report, 12,000+ queries per load. After: each loaded
+          once with preloads, about 9 queries.
+        </p>
+        <div className="qs" aria-hidden="true">
+          <div className="qs-col">
+            <p className="qs-h">
+              Before <b>12,000+</b>
+            </p>
+            {rows.map((r) => (
+              <span className="qs-line" key={r} style={{ transitionDelay: `${0.05 + r * 0.06}s` }}>
+                <span className="qs-k">q{r + 1}</span>
+                <span className="qs-rep"></span>
+              </span>
+            ))}
+          </div>
+          <div className="qs-col">
+            <p className="qs-h">
+              After <b className="lime">~9</b>
+            </p>
+            {rows.map((r) => (
+              <span className="qs-line" key={r} style={{ transitionDelay: `${0.6 + r * 0.06}s` }}>
+                <span className="qs-k">q{r + 1}</span>
+                <span className="qs-one"></span>
+              </span>
+            ))}
+          </div>
+        </div>
+        <figcaption className="src">
+          8 query shapes repeated per row, then preloaded · before measured, after counted from the code
+        </figcaption>
       </figure>
     </Frame>
   )
