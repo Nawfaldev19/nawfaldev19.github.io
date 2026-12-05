@@ -41,7 +41,7 @@ export function Document({ meta, assets, children }: { meta: PageMeta; assets: A
         <title>{meta.title}</title>
         <meta name="description" content={meta.description} />
         {meta.noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
-        <meta name="theme-color" content="#090C13" />
+        <meta name="theme-color" content="#0B0C0E" />
         <meta name="color-scheme" content="dark" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         {assets.preload.map((href) => (

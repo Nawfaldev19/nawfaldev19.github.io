@@ -150,10 +150,10 @@ export function startInkField(canvas: HTMLCanvasElement, host: HTMLElement): () 
 
   const cs = getComputedStyle(document.documentElement)
   const css = (name: string, fallback: string) => cs.getPropertyValue(name).trim() || fallback
-  const dot = mix(hex(css('--dot', '#283141')), hex(css('--text', '#ECEFF4')), 0.22)
-  const c1 = hex(css('--orange', '#FF6A2B'))
-  const c2 = hex(css('--lime', '#D7F25C'))
-  const c3: RGB = [255, 210, 92]
+  const dot = mix(hex(css('--dot', '#2c3138')), hex(css('--text', '#ECEFF4')), 0.22)
+  const c1 = hex(css('--orange', '#F26B33'))
+  const c2 = hex(css('--lime', '#CFE3A3'))
+  const c3: RGB = [233, 215, 154]
 
   // Colour lookup: HUES steps along the flame→lime→gold gradient × ENERGY steps from the dot
   // colour to the full hue. Built once, so no colour strings are made per frame.

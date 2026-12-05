@@ -7,8 +7,8 @@ export type AccentKey = 'orange' | 'lime' | 'sky' | 'violet';
 
 /** Each accent keeps at least 4.5:1 contrast on its theme's preview background. */
 export const ACCENTS: Record<AccentKey, { label: string; dark: string; light: string }> = {
-  orange: { label: 'Flame', dark: '#FF6A2B', light: '#B93D0B' },
-  lime: { label: 'Lime', dark: '#D7F25C', light: '#4B6B0A' },
+  orange: { label: 'Ember', dark: '#F26B33', light: '#B93D0B' },
+  lime: { label: 'Pale lime', dark: '#CFE3A3', light: '#4B6B0A' },
   sky: { label: 'Sky', dark: '#6CB6FF', light: '#1F5FAD' },
   violet: { label: 'Violet', dark: '#B69CFF', light: '#6B3FD0' },
 };

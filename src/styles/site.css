@@ -29,20 +29,20 @@
 /* Ink theme: dark palette with flame and lime accents. 12-column grid, 1120px max. */
 :root {
   color-scheme: dark;
-  --bg: #090c13;
-  --surface: #0f131c;
-  --raised: #151b27;
-  --line: #222a38;
-  --dot: #283141;
+  --bg: #0b0c0e;
+  --surface: #121417;
+  --raised: #181b1f;
+  --line: #25292f;
+  --dot: #2c3138;
   --text: #eceff4;
-  --muted: #949dad;
-  --orange: #ff6a2b;
-  --lime: #d7f25c;
+  --muted: #9a9fa8;
+  --orange: #f26b33;
+  --lime: #cfe3a3;
   --on-accent: #170e04;
   /* Colour roles: orange = actions (buttons, links), lime = data (metrics, charts, live status),
      grey = decoration (bullets, rules, indices). */
   --orange-hi: color-mix(in srgb, var(--orange) 82%, white);
-  --deco: #5b6578;
+  --deco: #5f646c;
   --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", Roboto, Arial, sans-serif;
   --body: "Hanken Grotesk", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;

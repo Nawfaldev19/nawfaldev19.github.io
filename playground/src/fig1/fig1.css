@@ -577,10 +577,10 @@
   border-left: 1px solid var(--line);
 }
 .fig1-mini {
-  --m-bg: #090c13;
-  --m-raised: #151b27;
+  --m-bg: #0b0c0e;
+  --m-raised: #181b1f;
   --m-text: #eceff4;
-  --m-muted: #949dad;
+  --m-muted: #9a9fa8;
   --m-line: #2a3343;
   overflow: hidden;
   border: 1px solid var(--m-line);
@@ -598,8 +598,8 @@
   --m-line: #d5dae2;
 }
 .fig1-svg {
-  --m-bg: #090c13;
-  --m-raised: #151b27;
+  --m-bg: #0b0c0e;
+  --m-raised: #181b1f;
   --m-text: #eceff4;
   --m-line: #2a3343;
 }
