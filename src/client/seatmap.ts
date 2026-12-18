@@ -2,7 +2,7 @@
 // up close (the level-of-detail idea from the Tixters seat-map engine). Hover or tap a seat to read
 // it, click, a second tap or Enter to hold it. Loaded only when the map nears the viewport (main.ts).
 // All data here is demo data, including the simulated sales.
-import { CX, CY, SECTIONS, STAGE, WORLD_H, WORLD_W, buildSeats, nearestSeat } from '../../playground/src/fig3/seats'
+import { CX, CY, SECTIONS, STAGE, buildSeats, nearestSeat } from '../../playground/src/fig3/seats'
 import type { Seat } from '../../playground/src/fig3/seats'
 
 const COUNT = 5760
@@ -40,6 +40,22 @@ export function startSeatMap(root: HTMLElement) {
   if (!box || !canvas || !ctx || !bctx || !look || !live) return
 
   const seats = buildSeats(COUNT)
+  // The view is cropped to the seats and the stage, so the map fills its frame.
+  const PAD = 12
+  let x0 = STAGE.x
+  let y0 = STAGE.y
+  let x1 = STAGE.x + STAGE.w
+  let y1 = STAGE.y + STAGE.h
+  for (const s of seats) {
+    x0 = Math.min(x0, s.x - s.r)
+    y0 = Math.min(y0, s.y - s.r)
+    x1 = Math.max(x1, s.x + s.r)
+    y1 = Math.max(y1, s.y + s.r)
+  }
+  const ox = x0 - PAD
+  const oy = y0 - PAD
+  const VIEW_W = x1 - x0 + PAD * 2
+  const VIEW_H = y1 - y0 + PAD * 2
   const sold = soldPattern(seats)
   const held = new Set<number>()
   // Seats are stored section by section, row by row, left to right: index of each row's first seat.
@@ -51,12 +67,13 @@ export function startSeatMap(root: HTMLElement) {
     else rowStart.set(key, [s.i, 1])
   }
   const col = {
-    seat: token('--muted', '#a3a8b1'),
-    sold: '#3a4048',
+    seat: token('--seat-free', '#978f86'),
+    sold: token('--seat-sold', '#e7e2d9'),
+    label: token('--muted', '#57534e'),
     line: token('--line', '#25292f'),
     orange: token('--orange', '#f26b33'),
     lime: token('--lime', '#cfe3a3'),
-    bg: getComputedStyle(root.closest('.frame') ?? root).backgroundColor || '#111316',
+    bg: getComputedStyle(root.closest('.frame') ?? root).backgroundColor || '#ffffff',
     mono: token('--mono', 'monospace'),
   }
   const motionQ = matchMedia('(prefers-reduced-motion: reduce)')
@@ -97,7 +114,7 @@ export function startSeatMap(root: HTMLElement) {
   function drawSeats(c: CanvasRenderingContext2D, list: Seat[], lift = 1) {
     for (const [fill, want, alpha] of [
       [col.sold, 1, 1],
-      [col.seat, 0, 0.85],
+      [col.seat, 0, 1],
     ] as const) {
       c.fillStyle = fill
       c.globalAlpha = alpha
@@ -127,7 +144,7 @@ export function startSeatMap(root: HTMLElement) {
     c.strokeStyle = col.line
     c.lineWidth = 1 / scale
     c.strokeRect(STAGE.x, STAGE.y, STAGE.w, STAGE.h)
-    c.fillStyle = col.seat
+    c.fillStyle = col.label
     c.font = `${11 / scale}px ${col.mono}`
     c.textAlign = 'center'
     c.textBaseline = 'middle'
@@ -140,6 +157,7 @@ export function startSeatMap(root: HTMLElement) {
     bctx!.clearRect(0, 0, w, h)
     bctx!.save()
     bctx!.scale(k, k)
+    bctx!.translate(-ox, -oy)
     drawStage(bctx!, k)
     const limit = (130 + reveal * 380) ** 2
     const list = reveal >= 1 ? seats : seats.filter((s) => (s.x - CX) ** 2 + (s.y - CY) ** 2 < limit)
@@ -160,15 +178,15 @@ export function startSeatMap(root: HTMLElement) {
       ctx!.strokeStyle = col.orange
       ctx!.lineWidth = 1.5
       ctx!.beginPath()
-      ctx!.arc(s.x * k, s.y * k, 3 + p * 10, 0, Math.PI * 2)
+      ctx!.arc((s.x - ox) * k, (s.y - oy) * k, 3 + p * 10, 0, Math.PI * 2)
       ctx!.stroke()
       ctx!.globalAlpha = 1
     }
     if (!lens) return
     // Lens: the same seats at ZOOM times the scale, clipped to a circle.
     const { x, y } = lens
-    const wx = x / k
-    const wy = y / k
+    const wx = x / k + ox
+    const wy = y / k + oy
     const z = k * ZOOM
     const reach = LENS / z + 4
     const near: Seat[] = []
@@ -194,7 +212,7 @@ export function startSeatMap(root: HTMLElement) {
       else ctx!.fill()
     }
     ctx!.restore()
-    ctx!.strokeStyle = 'rgb(255 255 255 / 22%)'
+    ctx!.strokeStyle = 'rgb(28 25 23 / 28%)'
     ctx!.lineWidth = 1
     ctx!.beginPath()
     ctx!.arc(x, y, LENS, 0, Math.PI * 2)
@@ -211,9 +229,9 @@ export function startSeatMap(root: HTMLElement) {
     if (!nw || (nw === w && nd === dpr)) return
     const ratio = w ? nw / w : 1
     w = nw
-    h = Math.round((nw * WORLD_H) / WORLD_W)
+    h = Math.round((nw * VIEW_H) / VIEW_W)
     dpr = nd
-    k = w / WORLD_W
+    k = w / VIEW_W
     if (lens) lens = { x: lens.x * ratio, y: lens.y * ratio }
     for (const c of [canvas!, base]) {
       c.width = Math.round(w * dpr)
@@ -228,14 +246,14 @@ export function startSeatMap(root: HTMLElement) {
   function focusSeat(i: number, at?: { x: number; y: number }) {
     cur = i
     const s = i >= 0 ? seats[i] : null
-    const p = at ?? (s ? { x: s.x * k, y: s.y * k } : null)
+    const p = at ?? (s ? { x: (s.x - ox) * k, y: (s.y - oy) * k } : null)
     lens = p ? { x: Math.max(LENS * 0.4, Math.min(w - LENS * 0.4, p.x)), y: Math.max(LENS * 0.4, Math.min(h - LENS * 0.4, p.y)) } : null
     look!.textContent = i >= 0 ? `${label(i)} · ${state(i)}` : idle()
     paint()
   }
 
   function pickAt(x: number, y: number, lift = 0) {
-    const i = nearestSeat(seats, x / k, y / k, 10 / k)
+    const i = nearestSeat(seats, x / k + ox, y / k + oy, 10 / k)
     focusSeat(i, { x, y: y - lift })
     return i
   }
@@ -280,7 +298,7 @@ export function startSeatMap(root: HTMLElement) {
     stopAuto()
     if (e.pointerType !== 'touch') return
     const [x, y] = local(e)
-    const i = nearestSeat(seats, x / k, y / k, 10 / k)
+    const i = nearestSeat(seats, x / k + ox, y / k + oy, 10 / k)
     // First tap looks; a second tap on the same seat holds it.
     if (i >= 0 && i === touchSeat) toggle(i)
     touchSeat = i
@@ -349,7 +367,7 @@ export function startSeatMap(root: HTMLElement) {
         const e = autoT < 0.5 ? 2 * autoT * autoT : 1 - (-2 * autoT + 2) ** 2 / 2
         const wx = 250 + e * 500
         const wy = 300 + Math.sin(e * Math.PI) * 120
-        pickAt(wx * k, wy * k)
+        pickAt((wx - ox) * k, (wy - oy) * k)
       }
     } else {
       saleAt += dt

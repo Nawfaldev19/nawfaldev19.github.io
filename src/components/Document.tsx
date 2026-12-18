@@ -48,8 +48,8 @@ export function Document({ meta, assets, children }: { meta: PageMeta; assets: A
         <title>{meta.title}</title>
         <meta name="description" content={meta.description} />
         {meta.noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
-        <meta name="theme-color" content="#0B0C0E" />
-        <meta name="color-scheme" content="dark" />
+        <meta name="theme-color" content="#FAF8F4" />
+        <meta name="color-scheme" content="light" />
         <link rel="icon" href="/favicon.ico" sizes="32x32" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         {/* Motion flag before first paint, so animated blocks never flash. Removed again if main.ts never runs. */}

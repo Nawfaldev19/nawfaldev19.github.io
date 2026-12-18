@@ -144,6 +144,16 @@ function setupSeatMap() {
   io.observe(el)
 }
 
+/** Header: a hairline appears once the page has scrolled. */
+function setupHeader() {
+  const head = document.querySelector<HTMLElement>('.site-head')
+  if (!head) return
+  const set = () => head.classList.toggle('scrolled', scrollY > 8)
+  set()
+  addEventListener('scroll', set, { passive: true })
+}
+
+setupHeader()
 setupReveal()
 setupSeatMap()
 showPath()

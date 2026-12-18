@@ -75,7 +75,6 @@ const work: WorkRowData[] = [
     stats: [
       ['98%', 'of the door app'],
       ['104 of 206', 'merged PRs'],
-      ['5,760', 'seats in the seat-map stress test'],
     ],
     context: 'Tixters · live ticketing platform · lead frontend & product engineer',
     title: 'From idea to a live ticketing platform',
@@ -90,8 +89,6 @@ const work: WorkRowData[] = [
   {
     slug: reportPerformance.slug,
     path: reportPerformance.path,
-    big: '11×',
-    bigNote: 'faster finance report, measured locally',
     stats: [
       ['7 of 7', 'slow reports optimised'],
       ['2', 'regressions caught by a JSON comparison'],
@@ -109,8 +106,6 @@ const work: WorkRowData[] = [
   {
     slug: editors.slug,
     path: editors.path,
-    big: '40–56 fps',
-    bigNote: 'editing large diagrams, up from under 10',
     stats: [
       ['~200', 'files in the React Flow 11→12 upgrade'],
       ['3', 'codebases released on the same day'],
@@ -244,77 +239,67 @@ function Fold({ label, children }: { label: string; children: ReactNode }) {
   )
 }
 
-function Readout() {
+/** The three measured results as one strip under the hero: number, label, bars, caveat. */
+function Proof() {
   return (
-    <aside className="readout" aria-label="Measured results" data-rv>
-      <div className="frame">
-        <div className="frame-bar" aria-hidden="true">
-          <span className="frame-dots">
-            <i></i>
-            <i></i>
-            <i></i>
-          </span>
-          <span className="frame-pill">Measured results · before → after</span>
-        </div>
-        <ul className="frame-body readout-list">
-          {metrics.map((m, i) => (
-            <li key={m.big}>
-              <p className="ro-top">
-                <span className="ro-big" data-count>
-                  {m.big}
-                </span>
-                <span className="ro-what">
-                  {m.what}
-                  <a className="fn" href={m.method}>
-                    <sup aria-hidden="true">{i + 1}</sup>
-                    <span className="vh"> (how this was measured)</span>
-                  </a>
-                </span>
-              </p>
-              <p className="vh">{m.summary}</p>
-              <Bars bars={m.bars} />
-              <p className="src">{m.note}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </aside>
+    <section className="proof" aria-label="Measured results" data-rv>
+      <ul className="proof-list">
+        {metrics.map((m, i) => (
+          <li key={m.big}>
+            <p className="ro-top">
+              <span className="ro-big" data-count>
+                {m.big}
+              </span>
+              <span className="ro-what">
+                {m.what}
+                <a className="fn" href={m.method}>
+                  <sup aria-hidden="true">{i + 1}</sup>
+                  <span className="vh"> (how this was measured)</span>
+                </a>
+              </span>
+            </p>
+            <p className="vh">{m.summary}</p>
+            <Bars bars={m.bars} />
+            <p className="src">{m.note}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
+
+const [leadWork, ...otherWork] = work
+const highlights = jobs.filter((j) => j.points)
 
 export function Home() {
   return (
     <main id="main" tabIndex={-1}>
       <section className="hero" aria-labelledby="hero-h">
-        <div className="wrap hero-grid">
-          <div className="hero-main">
-            <div className="who">
-              <img
-                src="/img/photo.jpg"
-                width={104}
-                height={104}
-                alt={`Portrait of ${NAME}`}
-                fetchPriority="high"
-              />
-              <div>
-                <p className="who-name">{NAME}</p>
-                <p className="who-line">
-                  <span className="dot" aria-hidden="true"></span>Senior Full Stack Developer · 4+ years · Available
-                  for remote work
-                </p>
-              </div>
+        <div className="wrap">
+          <div className="who">
+            <img src="/img/photo.jpg" width={104} height={104} alt={`Portrait of ${NAME}`} fetchPriority="high" />
+            <div>
+              <p className="who-name">{NAME}</p>
+              <p className="who-line">
+                <span className="dot" aria-hidden="true"></span>Senior Full Stack Developer · 4+ years · Available for
+                remote work
+              </p>
             </div>
-            <h1 id="hero-h">
-              Full-stack developer who takes products from idea to production: design, build and{' '}
-              <span className="h1-hot">
-                ship.
-                <svg className="scribble" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                  <path d="M3 9.5c18-4.6 39-6.4 60-5.6 17 .7 33 2.6 54 1.1" />
-                </svg>
-              </span>
-            </h1>
-            <p className="lede">React, TypeScript, Ruby on Rails and GraphQL, on healthcare, clinic and ticketing platforms.</p>
-            <HeroCta />
+          </div>
+          <h1 id="hero-h">
+            Full-stack developer who takes products from idea to production: design, build and{' '}
+            <span className="h1-hot">
+              ship.
+              <svg className="scribble" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path d="M3 9.5c18-4.6 39-6.4 60-5.6 17 .7 33 2.6 54 1.1" />
+              </svg>
+            </span>
+          </h1>
+          <div className="hero-sub">
+            <div>
+              <p className="lede">React, TypeScript, Ruby on Rails and GraphQL, on healthcare, clinic and ticketing platforms.</p>
+              <HeroCta />
+            </div>
             <dl className="facts">
               {facts.map(([k, v]) => (
                 <div key={k}>
@@ -324,59 +309,62 @@ export function Home() {
               ))}
             </dl>
           </div>
-          <Readout />
+          <Proof />
         </div>
       </section>
 
       <section className="sec" id="work" aria-labelledby="work-h">
-        <div className="wrap sec-grid">
+        <div className="wrap">
           <SectionHead id="work-h" n="01" title="Selected work" />
           <div className="work">
-            {work.map((w) => (
+            <WorkRow w={leadWork} />
+            {otherWork.map((w) => (
               <WorkRow key={w.slug} w={w} />
             ))}
+            <Quotes quotes={tixtersQuotes} />
           </div>
-          <Quotes quotes={tixtersQuotes} />
         </div>
       </section>
 
       <section className="sec" id="experience" aria-labelledby="xp-h">
-        <div className="wrap sec-grid">
+        <div className="wrap">
           <SectionHead id="xp-h" n="02" title="Experience" />
-          <ol className="xp">
+          <ol className="xp" data-rv>
             {jobs.map((j) => (
-              <li className="job" key={j.title} data-rv>
+              <li className="job" key={j.title}>
                 <p className="when">{j.when}</p>
-                <div>
-                  <h3>{j.title}</h3>
-                  <p className="co">{j.co}</p>
-                  {j.points ? (
-                    <details className="job-more wide">
-                      <summary>
-                        <span className="chev" aria-hidden="true"></span>Highlights
-                      </summary>
-                      <ul className="job-pts">
-                        {j.points.map((p) => (
-                          <li key={p}>{p}</li>
-                        ))}
-                      </ul>
-                    </details>
-                  ) : null}
-                </div>
+                <h3>{j.title}</h3>
+                <p className="co">{j.co}</p>
               </li>
             ))}
           </ol>
+          <details className="xp-more">
+            <summary>
+              <span className="chev" aria-hidden="true"></span>Highlights
+            </summary>
+            <div className="xp-hl">
+              {highlights.map((j) => (
+                <div key={j.title}>
+                  <h3>{j.title}</h3>
+                  <ul>
+                    {j.points!.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </details>
         </div>
       </section>
 
       <section className="sec" aria-labelledby="more-h">
-        <div className="wrap sec-grid">
-          <SectionHead id="more-h" n="03" title="More work" />
+        <div className="wrap">
+          <SectionHead id="more-h" n="03" title="More work" intro="Smaller pieces. The demos are open source." />
           <Fold label="Four smaller pieces, plus an LLM feature">
-            <p className="intro">Smaller pieces. The demos are open source.</p>
-            <div className="list2">
+            <div className="cards" data-rv>
               {moreWork.map((w) => (
-                <div className="item" key={w.title} data-rv>
+                <div className="item" key={w.title}>
                   <h3>{w.href ? <a href={w.href}>{w.title}</a> : w.title}</h3>
                   <p>{w.text}</p>
                   {w.links ? (
@@ -402,34 +390,29 @@ export function Home() {
       </section>
 
       <section className="sec" id="how" aria-labelledby="how-h">
-        <div className="wrap sec-grid">
-          <SectionHead id="how-h" n="04" title="How I work with AI" />
-          <Fold label="Plan, gates, evidence: four rules">
-            <p className="intro">Written the way I write tickets: plan, gates, evidence.</p>
-            <div className="list2">
-              {aiWork.map((w) => (
-                <div className="item" key={w.title} data-rv>
-                  <h3>{w.title}</h3>
-                  <p>{w.text}</p>
-                </div>
-              ))}
-            </div>
-          </Fold>
+        <div className="wrap">
+          <SectionHead id="how-h" n="04" title="How I work with AI" intro="Written the way I write tickets: plan, gates, evidence." />
+          <div className="cards" data-rv>
+            {aiWork.map((w) => (
+              <div className="item" key={w.title}>
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="sec" aria-labelledby="about-h">
-        <div className="wrap sec-grid">
+      <section className="sec closing" aria-labelledby="about-h">
+        <div className="wrap">
           <SectionHead id="about-h" n="05" title="About" />
-          <div className="split">
-            <div id="about">
-              <p className="about">
-                4+ years shipping production software. At DeltaLabs I've worked on a healthcare data platform since
-                2023, a field-sales platform from March to May 2026, and a clinic practice-management platform since
-                June 2026. I've also led a ticketing product as a side project with a small team. I started out building
-                games in Unity, and I still build small games for fun.
-              </p>
-            </div>
+          <div className="split" data-rv>
+            <p className="about" id="about">
+              4+ years shipping production software. At DeltaLabs I've worked on a healthcare data platform since 2023, a
+              field-sales platform from March to May 2026, and a clinic practice-management platform since June 2026.
+              I've also led a ticketing product as a side project with a small team. I started out building games in
+              Unity, and I still build small games for fun.
+            </p>
             <div>
               <h3 className="faq-h">Working with me</h3>
               <div className="faqs">
@@ -442,15 +425,12 @@ export function Home() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section id="contact" className="contact" aria-labelledby="contact-h">
-        <div className="wrap">
-          <h2 id="contact-h">
-            Hiring a senior full-stack developer? <span className="hot">Email me.</span>
-          </h2>
-          <ContactCta />
+          <div id="contact" className="contact">
+            <h2 id="contact-h">
+              Hiring a senior full-stack developer? <span className="hot">Email me.</span>
+            </h2>
+            <ContactCta />
+          </div>
         </div>
       </section>
     </main>

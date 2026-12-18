@@ -20,7 +20,7 @@ interface Props {
 function readTokens() {
   const cs = getComputedStyle(document.documentElement);
   const v = (n: string, fallback: string) => cs.getPropertyValue(n).trim() || fallback;
-  return { seat: v('--muted', '#9a9fa8'), line: v('--line', '#25292f'), accent: v('--orange', '#f26b33'), muted: v('--muted', '#9a9fa8'), font: v('--mono', 'monospace') };
+  return { seat: v('--seat-free', '#978f86'), line: v('--line', '#25292f'), accent: v('--orange', '#f26b33'), muted: v('--muted', '#9a9fa8'), font: v('--mono', 'monospace') };
 }
 
 const rad = (deg: number) => (deg * Math.PI) / 180;

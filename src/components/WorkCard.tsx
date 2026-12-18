@@ -32,9 +32,9 @@ export function Frame({ label, className, children }: { label: string; className
 export type WorkRowData = {
   slug: string
   path: string
-  /** The headline number and what it measures. */
-  big: string
-  bigNote: string
+  /** The headline number and what it measures (optional: rows whose number is already in the hero strip lead with the title). */
+  big?: string
+  bigNote?: string
   /** Two smaller supporting numbers. */
   stats: [string, string][]
   context: string
@@ -51,10 +51,12 @@ export function WorkRow({ w }: { w: WorkRowData }) {
   return (
     <article className="row" aria-labelledby={hid} data-rv>
       <div className="row-txt">
-        <p className="row-big" style={{ viewTransitionName: `vt-num-${w.slug}` }}>
-          <span className="row-num">{w.big}</span>
-          <span className="row-note">{w.bigNote}</span>
-        </p>
+        {w.big ? (
+          <p className="row-big" style={{ viewTransitionName: `vt-num-${w.slug}` }}>
+            <span className="row-num">{w.big}</span>
+            <span className="row-note">{w.bigNote}</span>
+          </p>
+        ) : null}
         <h3 id={hid} style={{ viewTransitionName: `vt-title-${w.slug}` }}>
           {w.title}
         </h3>
@@ -66,7 +68,6 @@ export function WorkRow({ w }: { w: WorkRowData }) {
             </li>
           ))}
         </ul>
-        <Chips tags={w.tags} />
         <details className="pdr-fold">
           <summary>
             <span className="chev" aria-hidden="true"></span>Problem, call and result
