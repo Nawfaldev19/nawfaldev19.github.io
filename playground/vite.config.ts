@@ -21,7 +21,7 @@ function staticShell(): Plugin {
       const buildDate = process.env.VITE_BUILD_DATE || new Date().toISOString().slice(0, 10)
       let out = html.replace('<!--shell-->', module.renderShell(buildDate))
       // Preload the display font (used by every heading), as the prerendered pages do.
-      const font = Object.keys(ctx.bundle ?? {}).find((f) => /bricolage-grotesque-latin-opsz-normal-.*\.woff2$/.test(f))
+      const font = Object.keys(ctx.bundle ?? {}).find((f) => /manrope-latin-wght-normal-.*\.woff2$/.test(f))
       if (font) {
         out = out.replace(
           '</title>',

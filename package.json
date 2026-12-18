@@ -10,9 +10,9 @@
     "preview": "vite preview --config scripts/vite.client.config.ts --port 4180 --strictPort"
   },
   "dependencies": {
-    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@fontsource-variable/geist-mono": "^5.3.0",
-    "@fontsource-variable/hanken-grotesk": "^5.3.0",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/instrument-serif": "^5.3.1",
     "@xyflow/react": "^12.12.1",
     "konva": "^10.9.1",
     "react": "^19.3.1",
