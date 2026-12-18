@@ -3177,3 +3177,111 @@ html.lb-open {
     padding-right: 40px;
   }
 }
+
+/* Hero, pass 3: facts beside the headline, larger photo, two buttons plus icon links. */
+.hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+  gap: var(--s-6) clamp(40px, 6vw, 112px);
+  align-items: center;
+}
+.hero-main .lede {
+  margin-top: clamp(20px, 2.4vw, 32px);
+}
+.hero h1 {
+  letter-spacing: -0.022em;
+  max-width: 20ch;
+}
+.who {
+  gap: 16px;
+  margin-bottom: clamp(20px, 2.4vw, 32px);
+}
+.who img {
+  width: 72px;
+  height: 72px;
+}
+.who-name {
+  font-size: 17px;
+}
+.who-line {
+  font-size: 15px;
+}
+.hero-top .facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+}
+.hero-top .facts > div {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: var(--s-3);
+  align-items: baseline;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.hero-top .facts > div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.hero-top .facts dt {
+  font: 500 11.5px/1.6 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.hero-top .facts dd {
+  margin: 0;
+  line-height: 1.45;
+}
+.hero-top .facts .dot {
+  margin-right: 6px;
+}
+.hero::before,
+.hero::after {
+  display: none;
+}
+.cta {
+  align-items: center;
+}
+.cta-icons {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: 4px;
+}
+.icon-link {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  color: var(--muted);
+  transition: color 0.16s var(--ease), background-color 0.16s var(--ease);
+}
+.icon-link:hover {
+  color: var(--text);
+  background: var(--raised);
+}
+.icon-link svg {
+  fill: currentColor;
+}
+@media (max-width: 900px) {
+  .hero-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .hero-top,
+  .hero-main {
+    display: contents;
+  }
+  .hero-top .facts {
+    order: 5;
+    margin-top: var(--s-5);
+  }
+  .who img {
+    width: 56px;
+    height: 56px;
+  }
+}

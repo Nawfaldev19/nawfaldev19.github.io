@@ -1,221 +1,290 @@
-import type { ReactNode } from 'react'
-import { editors, reportPerformance, tixters } from '../content/cases'
-import { Bars, FrameStrip, QueryShapes, SeatMap, WorkRow, type Bar, type WorkRowData } from '../components/WorkCard'
-import { ContactCta, HeroCta } from '../components/Contact'
-import { Quotes } from '../components/Quotes'
-import { tixtersQuotes } from '../content/quotes'
-import { LINKS, NAME } from '../site'
+import type { ReactNode } from "react";
+import { editors, reportPerformance, tixters } from "../content/cases";
+import {
+  Bars,
+  FrameStrip,
+  QueryShapes,
+  SeatMap,
+  WorkRow,
+  type Bar,
+  type WorkRowData,
+} from "../components/WorkCard";
+import { ContactCta, HeroCta } from "../components/Contact";
+import { Quotes } from "../components/Quotes";
+import { tixtersQuotes } from "../content/quotes";
+import { LINKS, NAME } from "../site";
 
 const facts: [string, ReactNode][] = [
-  ['Now', 'Senior Full Stack Developer at DeltaLabs'],
-  ['Also', 'Lead Frontend & Product Engineer at Tixters, a live ticketing platform'],
+  ["Now", "Senior Full Stack Developer at DeltaLabs"],
   [
-    'Start',
+    "Also",
+    "Lead Frontend & Product Engineer at Tixters, a live ticketing platform",
+  ],
+  [
+    "Start",
     <>
+      <span className="dot" aria-hidden="true"></span>
       <em>Now</em> · open to remote roles
     </>,
   ],
-]
+];
 
 // Log scale from 1 to 100k: position = log10(value) / 5.
-const logPos = (v: number) => Math.round((Math.log10(v) / 5) * 1000) / 10
+const logPos = (v: number) => Math.round((Math.log10(v) / 5) * 1000) / 10;
 
 type Metric = {
-  big: string
-  what: string
+  big: string;
+  what: string;
   /** Where the method and caveats for this number live. */
-  method: string
-  note: string
-  summary: string
-  bars: Bar[]
-}
+  method: string;
+  note: string;
+  summary: string;
+  bars: Bar[];
+};
 
 const metrics: Metric[] = [
   {
-    big: '11×',
-    what: 'faster finance report',
-    method: '/work/report-performance/#what-changed',
-    note: 'Speed measured locally. Bars: queries per load, log scale; after counted from the code',
-    summary: 'Database queries per load: 12,000+ before, about 9 after.',
+    big: "11×",
+    what: "faster finance report",
+    method: "/work/report-performance/#what-changed",
+    note: "Speed measured locally. Bars: queries per load, log scale; after counted from the code",
+    summary: "Database queries per load: 12,000+ before, about 9 after.",
     bars: [
-      { label: 'Before', value: '12,000+', kind: 'old', left: 0, width: logPos(12000) },
-      { label: 'After', value: '~9', kind: 'new', left: 0, width: logPos(9) },
+      {
+        label: "Before",
+        value: "12,000+",
+        kind: "old",
+        left: 0,
+        width: logPos(12000),
+      },
+      { label: "After", value: "~9", kind: "new", left: 0, width: logPos(9) },
     ],
   },
   {
-    big: '500+',
-    what: 'merged PRs I contributed to, on a healthcare platform',
-    method: '/work/editors/#what-changed',
-    note: '350+ of them my own',
-    summary: '500+ merged pull requests I contributed to, 350+ of them my own.',
+    big: "500+",
+    what: "merged PRs I contributed to, on a healthcare platform",
+    method: "/work/editors/#what-changed",
+    note: "350+ of them my own",
+    summary: "500+ merged pull requests I contributed to, 350+ of them my own.",
     bars: [
-      { label: 'Mine', value: '350+', kind: 'new', left: 0, width: 64.4 },
-      { label: 'All', value: '500+', kind: 'old', left: 0, width: 92 },
+      { label: "Mine", value: "350+", kind: "new", left: 0, width: 64.4 },
+      { label: "All", value: "500+", kind: "old", left: 0, width: 92 },
     ],
   },
   {
-    big: '40–56 fps',
-    what: 'editing large diagrams, up from under 10',
-    method: '/work/editors/#what-changed',
-    note: 'React Scan, same diagrams, in production',
-    summary: 'Frames per second editing large diagrams: under 10 before, 40 to 56 after.',
+    big: "40–56 fps",
+    what: "editing large diagrams, up from under 10",
+    method: "/work/editors/#what-changed",
+    note: "React Scan, same diagrams, in production",
+    summary:
+      "Frames per second editing large diagrams: under 10 before, 40 to 56 after.",
     bars: [
-      { label: 'Before', value: '<10', kind: 'old', left: 0, width: 15 },
-      { label: 'After', value: '40–56', kind: 'new', left: 66.7, width: 26.7 },
+      { label: "Before", value: "<10", kind: "old", left: 0, width: 15 },
+      { label: "After", value: "40–56", kind: "new", left: 66.7, width: 26.7 },
     ],
   },
-]
+];
 
 const work: WorkRowData[] = [
   {
     slug: tixters.slug,
     path: tixters.path,
-    big: '86%',
+    big: "86%",
     bigNote: "of the organiser app's code, by git blame",
     stats: [
-      ['98%', 'of the door app'],
-      ['104 of 206', 'merged PRs'],
+      ["98%", "of the door app"],
+      ["104 of 206", "merged PRs"],
     ],
-    context: 'Tixters · live ticketing platform · lead frontend & product engineer',
-    title: 'From idea to a live ticketing platform',
+    context:
+      "Tixters · live ticketing platform · lead frontend & product engineer",
+    title: "From idea to a live ticketing platform",
     rows: [
-      ['Problem', 'Organisers needed one place to create an event, sell tickets, run the door and get paid.'],
-      ['Call', 'On a live event, only venue, time and seating lock, and everything else stays editable.'],
-      ['Built', "The canvas seat-map engine that became the platform's shared seat-map package."],
+      [
+        "Problem",
+        "Organisers needed one place to create an event, sell tickets, run the door and get paid.",
+      ],
+      [
+        "Call",
+        "On a live event, only venue, time and seating lock, and everything else stays editable.",
+      ],
+      [
+        "Built",
+        "The canvas seat-map engine that became the platform's shared seat-map package.",
+      ],
     ],
-    tags: ['React + Vite', 'Konva', 'Rails GraphQL'],
+    tags: ["React + Vite", "Konva", "Rails GraphQL"],
     figure: <SeatMap />,
   },
   {
     slug: reportPerformance.slug,
     path: reportPerformance.path,
     stats: [
-      ['7 of 7', 'slow reports optimised'],
-      ['2', 'regressions caught by a JSON comparison'],
+      ["7 of 7", "slow reports optimised"],
+      ["2", "regressions caught by a JSON comparison"],
     ],
-    context: 'Field-sales and installation platform · senior full stack developer',
+    context:
+      "Field-sales and installation platform · senior full stack developer",
     title: reportPerformance.title,
     rows: [
-      ['Problem', 'The finance report fired more than 12,000 database queries every time it loaded.'],
-      ['Call', 'I treated "the output must not change" as the one hard rule, and trusted data, not code review.'],
-      ['Result', 'All 7 slow reports optimised in under two weeks of work; a JSON comparison caught 2 regressions.'],
+      [
+        "Problem",
+        "The finance report fired more than 12,000 database queries every time it loaded.",
+      ],
+      [
+        "Call",
+        'I treated "the output must not change" as the one hard rule, and trusted data, not code review.',
+      ],
+      [
+        "Result",
+        "All 7 slow reports optimised in under two weeks of work; a JSON comparison caught 2 regressions.",
+      ],
     ],
-    tags: ['Rails', 'PostgreSQL', 'AI-assisted'],
+    tags: ["Rails", "PostgreSQL", "AI-assisted"],
     figure: <QueryShapes />,
   },
   {
     slug: editors.slug,
     path: editors.path,
     stats: [
-      ['~200', 'files in the React Flow 11→12 upgrade'],
-      ['3', 'codebases released on the same day'],
+      ["~200", "files in the React Flow 11→12 upgrade"],
+      ["3", "codebases released on the same day"],
     ],
-    context: 'Multi-tenant healthcare data platform · in production',
+    context: "Multi-tenant healthcare data platform · in production",
     title: editors.title,
     rows: [
       [
-        'Problem',
-        'Large care-pathway diagrams ran below 10 fps, and a breaking library upgrade touched three codebases.',
+        "Problem",
+        "Large care-pathway diagrams ran below 10 fps, and a breaking library upgrade touched three codebases.",
       ],
-      ['Call', 'I removed the causes of re-renders instead of tuning nodes one by one.'],
-      ['Result', '40–56 fps on the same diagrams. The upgrade (about 200 files) shipped in all three codebases on one day.'],
+      [
+        "Call",
+        "I removed the causes of re-renders instead of tuning nodes one by one.",
+      ],
+      [
+        "Result",
+        "40–56 fps on the same diagrams. The upgrade (about 200 files) shipped in all three codebases on one day.",
+      ],
     ],
-    tags: ['React Flow', 'TypeScript', 'Performance'],
+    tags: ["React Flow", "TypeScript", "Performance"],
     figure: <FrameStrip />,
   },
-]
+];
 
 const jobs: { when: string; title: string; co: string; points?: string[] }[] = [
   {
-    when: 'May 2023 – Present',
-    title: 'Senior Full Stack Developer',
-    co: 'DeltaLabs · full-time · an engineering studio building products for clients',
+    when: "May 2023 – Present",
+    title: "Senior Full Stack Developer",
+    co: "DeltaLabs · full-time · an engineering studio building products for clients",
     points: [
-      'Healthcare data platform: lead earlier, then reviewer and lead over the diagram editor. 500+ merged PRs I contributed to, 350+ of them my own, across four codebases.',
-      'Clinic practice-management platform: digital consent end to end and clinical charting, in production.',
-      'Field-sales platform: a finance report about 11× faster.',
+      "Healthcare data platform: lead earlier, then reviewer and lead over the diagram editor. 500+ merged PRs I contributed to, 350+ of them my own, across four codebases.",
+      "Clinic practice-management platform: digital consent end to end and clinical charting, in production.",
+      "Field-sales platform: a finance report about 11× faster.",
     ],
   },
   {
-    when: 'Jun 2025 – Present',
-    title: 'Lead Frontend & Product Engineer',
-    co: 'Tixters · a live ticketing platform, side project with a small team',
+    when: "Jun 2025 – Present",
+    title: "Lead Frontend & Product Engineer",
+    co: "Tixters · a live ticketing platform, side project with a small team",
     points: [
-      'Shaped the product with the owner as their direct contact, specified the June 2026 rebuild, built most of the staff-facing apps.',
+      "Shaped the product with the owner as their direct contact, specified the June 2026 rebuild, built most of the staff-facing apps.",
     ],
   },
   {
-    when: '2021 – 2023',
-    title: 'Freelance client projects',
-    co: 'Part-time · private client work: game development and web',
+    when: "2021 – 2023",
+    title: "Freelance client projects",
+    co: "Part-time · private client work: game development and web",
   },
   {
-    when: 'Apr 2019 – May 2020',
-    title: 'Game Developer (Unity)',
-    co: 'vectographic · about a year part-time, plus a 3-month job',
+    when: "Apr 2019 – May 2020",
+    title: "Game Developer (Unity)",
+    co: "vectographic · about a year part-time, plus a 3-month job",
   },
-]
+];
 
-const moreWork: { title: string; text: string; href?: string; links?: [string, string][] }[] = [
+const moreWork: {
+  title: string;
+  text: string;
+  href?: string;
+  links?: [string, string][];
+}[] = [
   {
-    title: 'Digital consent, end to end',
+    title: "Digital consent, end to end",
     text: "Consent-form builder and per-patient scheduling on a clinic platform, in production. Clients sign without a login; signed PDFs can't change.",
   },
   {
-    title: 'A clinic data migration',
-    text: 'Records moved off a system with no export: resumable tools and a second independent count that caught a data-loss bug.',
+    title: "A clinic data migration",
+    text: "Records moved off a system with no export: resumable tools and a second independent count that caught a data-loss bug.",
   },
   {
-    title: 'Mobile discovery and prototype',
-    text: 'Compared 9 mobile stacks, then built a design system and a clickable prototype of every admin screen.',
+    title: "Mobile discovery and prototype",
+    text: "Compared 9 mobile stacks, then built a design system and a clickable prototype of every admin screen.",
   },
   {
-    title: 'Open-source demos',
-    text: 'Ten small public projects with tests. Live demos:',
+    title: "Open-source demos",
+    text: "Ten small public projects with tests. Live demos:",
     href: LINKS.github,
     links: [
-      ['Live Canvas', 'https://live-canvas-web.onrender.com'],
-      ['SVG Floorplan Studio', 'https://nawfaldev19.github.io/svg-floorplan-studio/'],
-      ['React Inclusive UI', 'https://nawfaldev19.github.io/react-inclusive-ui/'],
+      ["Live Canvas", "https://live-canvas-web.onrender.com"],
+      [
+        "SVG Floorplan Studio",
+        "https://nawfaldev19.github.io/svg-floorplan-studio/",
+      ],
+      [
+        "React Inclusive UI",
+        "https://nawfaldev19.github.io/react-inclusive-ui/",
+      ],
     ],
   },
-]
+];
 
 const aiWork = [
   {
-    title: 'AI drafts, I decide',
-    text: 'I plan the work. Agents implement it, and I review changes against a spec and tests before they merge.',
+    title: "AI drafts, I decide",
+    text: "I plan the work. Agents implement it, and I review changes against a spec and tests before they merge.",
   },
   {
-    title: 'Humans at the gates',
-    text: 'Six roles per ticket and three approval gates: scope, go and ready. It has handled 50+ tickets.',
+    title: "Humans at the gates",
+    text: "Six roles per ticket and three approval gates: scope, go and ready. It has handled 50+ tickets.",
   },
   {
-    title: 'Rules the agents follow',
-    text: 'Agent guidelines for the codebases I work in: conventions, architecture, tests and what never to touch.',
+    title: "Rules the agents follow",
+    text: "Agent guidelines for the codebases I work in: conventions, architecture, tests and what never to touch.",
   },
   {
-    title: 'Measured, not claimed',
+    title: "Measured, not claimed",
     text: "I quote speed-ups only where there's a before and after, like the 11× report.",
   },
-]
+];
 
 const faq = [
-  { q: 'Which hours can you work?', a: 'Comfortable working US hours.' },
-  { q: 'How do you communicate?', a: 'Written first: tickets, docs and short updates, with calls when they help.' },
+  { q: "Which hours can you work?", a: "Comfortable working US hours." },
   {
-    q: 'Can I see your client work?',
+    q: "How do you communicate?",
+    a: "Written first: tickets, docs and short updates, with calls when they help.",
+  },
+  {
+    q: "Can I see your client work?",
     a: "Client names, code and data stay private. I'm happy to walk through the work on a call.",
   },
-]
+];
 
-function SectionHead({ id, n, title, intro }: { id: string; n: string; title: string; intro?: string }) {
+function SectionHead({
+  id,
+  n,
+  title,
+  intro,
+}: {
+  id: string;
+  n: string;
+  title: string;
+  intro?: string;
+}) {
   return (
     <header className="sec-head">
       <p className="sec-n" aria-hidden="true">
         <span className="seats">
           {[1, 2, 3, 4, 5].map((i) => (
-            <i key={i} className={i === Number(n) ? 'on' : undefined}></i>
+            <i key={i} className={i === Number(n) ? "on" : undefined}></i>
           ))}
         </span>
         {n}
@@ -223,7 +292,7 @@ function SectionHead({ id, n, title, intro }: { id: string; n: string; title: st
       <h2 id={id}>{title}</h2>
       {intro ? <p className="intro">{intro}</p> : null}
     </header>
-  )
+  );
 }
 
 /** Below 641px this folds into a disclosure; on wider screens main.ts opens it and the summary is hidden. */
@@ -236,7 +305,7 @@ function Fold({ label, children }: { label: string; children: ReactNode }) {
       </summary>
       <div className="m-fold-body">{children}</div>
     </details>
-  )
+  );
 }
 
 /** The three measured results as one strip under the hero: number, label, bars, caveat. */
@@ -265,39 +334,52 @@ function Proof() {
         ))}
       </ul>
     </section>
-  )
+  );
 }
 
-const [leadWork, ...otherWork] = work
-const highlights = jobs.filter((j) => j.points)
+const [leadWork, ...otherWork] = work;
+const highlights = jobs.filter((j) => j.points);
 
 export function Home() {
   return (
     <main id="main" tabIndex={-1}>
       <section className="hero" aria-labelledby="hero-h">
         <div className="wrap">
-          <div className="who">
-            <img src="/img/photo.jpg" width={104} height={104} alt={`Portrait of ${NAME}`} fetchPriority="high" />
-            <div>
-              <p className="who-name">{NAME}</p>
-              <p className="who-line">
-                <span className="dot" aria-hidden="true"></span>Senior Full Stack Developer · 4+ years · Available for
-                remote work
+          <div className="hero-top">
+            <div className="hero-main">
+              <div className="who">
+                <img
+                  src="/img/photo.jpg"
+                  width={144}
+                  height={144}
+                  alt={`Portrait of ${NAME}`}
+                  fetchPriority="high"
+                />
+                <div>
+                  <p className="who-name">{NAME}</p>
+                  <p className="who-line">4+ years</p>
+                </div>
+              </div>
+              <h1 id="hero-h">
+                Full-stack developer who takes products from idea to production:
+                design, build and{" "}
+                <span className="h1-hot">
+                  ship.
+                  <svg
+                    className="scribble"
+                    viewBox="0 0 120 14"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M3 9.5c18-4.6 39-6.4 60-5.6 17 .7 33 2.6 54 1.1" />
+                  </svg>
+                </span>
+              </h1>
+              <p className="lede">
+                React, TypeScript, Ruby on Rails and GraphQL, on healthcare,
+                clinic and ticketing platforms.
               </p>
-            </div>
-          </div>
-          <h1 id="hero-h">
-            Full-stack developer who takes products from idea to production: design, build and{' '}
-            <span className="h1-hot">
-              ship.
-              <svg className="scribble" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                <path d="M3 9.5c18-4.6 39-6.4 60-5.6 17 .7 33 2.6 54 1.1" />
-              </svg>
-            </span>
-          </h1>
-          <div className="hero-sub">
-            <div>
-              <p className="lede">React, TypeScript, Ruby on Rails and GraphQL, on healthcare, clinic and ticketing platforms.</p>
               <HeroCta />
             </div>
             <dl className="facts">
@@ -360,7 +442,12 @@ export function Home() {
 
       <section className="sec" aria-labelledby="more-h">
         <div className="wrap">
-          <SectionHead id="more-h" n="03" title="More work" intro="Smaller pieces. The demos are open source." />
+          <SectionHead
+            id="more-h"
+            n="03"
+            title="More work"
+            intro="Smaller pieces. The demos are open source."
+          />
           <Fold label="Four smaller pieces, plus an LLM feature">
             <div className="cards" data-rv>
               {moreWork.map((w) => (
@@ -382,8 +469,9 @@ export function Home() {
               ))}
             </div>
             <p className="also">
-              <em>Also:</em> an LLM step, in production, that splits dictated clinical notes into SOAP sections and
-              writes summaries, with retries, an input cap and cleaned-up output.
+              <em>Also:</em> an LLM step, in production, that splits dictated
+              clinical notes into SOAP sections and writes summaries, with
+              retries, an input cap and cleaned-up output.
             </p>
           </Fold>
         </div>
@@ -391,7 +479,12 @@ export function Home() {
 
       <section className="sec" id="how" aria-labelledby="how-h">
         <div className="wrap">
-          <SectionHead id="how-h" n="04" title="How I work with AI" intro="Written the way I write tickets: plan, gates, evidence." />
+          <SectionHead
+            id="how-h"
+            n="04"
+            title="How I work with AI"
+            intro="Written the way I write tickets: plan, gates, evidence."
+          />
           <div className="cards" data-rv>
             {aiWork.map((w) => (
               <div className="item" key={w.title}>
@@ -408,10 +501,12 @@ export function Home() {
           <SectionHead id="about-h" n="05" title="About" />
           <div className="split" data-rv>
             <p className="about" id="about">
-              4+ years shipping production software. At DeltaLabs I've worked on a healthcare data platform since 2023, a
-              field-sales platform from March to May 2026, and a clinic practice-management platform since June 2026.
-              I've also led a ticketing product as a side project with a small team. I started out building games in
-              Unity, and I still build small games for fun.
+              4+ years shipping production software. At DeltaLabs I've worked on
+              a healthcare data platform since 2023, a field-sales platform from
+              March to May 2026, and a clinic practice-management platform since
+              June 2026. I've also led a ticketing product as a side project
+              with a small team. I started out building games in Unity, and I
+              still build small games for fun.
             </p>
             <div>
               <h3 className="faq-h">Working with me</h3>
@@ -427,12 +522,13 @@ export function Home() {
           </div>
           <div id="contact" className="contact">
             <h2 id="contact-h">
-              Hiring a senior full-stack developer? <span className="hot">Email me.</span>
+              Hiring a senior full-stack developer?{" "}
+              <span className="hot">Email me.</span>
             </h2>
             <ContactCta />
           </div>
         </div>
       </section>
     </main>
-  )
+  );
 }
