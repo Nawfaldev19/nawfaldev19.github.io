@@ -371,19 +371,12 @@ export function Home() {
                 React, TypeScript, Ruby on Rails and GraphQL, on healthcare, clinic and ticketing platforms.
               </p>
               <HeroCta />
-              <a className="hero-proof" href="/work/report-performance/">
-                <span className="hp-k">Fast &amp; safe</span>
-                <span>7 slow reports optimised in under 2 weeks; data checks caught 2 bugs first.</span>
-                <span className="hp-go" aria-hidden="true">
-                  →
-                </span>
-              </a>
               <ul className="trust" aria-label="How I work">
                 <li>
                   <strong>Tested</strong> 40 unit tests on the seat-map engine, stress-tested at 5,760 seats
                 </li>
                 <li>
-                  <strong>Checked</strong> output compared value by value before every commit
+                  <strong>Checked</strong> a data comparison caught 2 regressions before they were committed
                 </li>
                 <li>
                   <strong>Owned</strong> I review every diff, test in the browser, and own the bugs
