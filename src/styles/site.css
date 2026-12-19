@@ -4504,3 +4504,23 @@ main > .band .sec-n,
     font-size: 36px;
   }
 }
+
+/* Phone swipe rows: cards size to their own text; a small hint above says they scroll. */
+.swipe-hint {
+  display: none;
+}
+@media (max-width: 640px) {
+  .quotes,
+  #how .cards {
+    align-items: start;
+  }
+  .swipe-hint {
+    display: block;
+    margin: 24px 0 -4px;
+    text-align: right;
+    font: 500 11px/1.4 var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+}

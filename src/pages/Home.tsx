@@ -496,6 +496,9 @@ export function Home() {
             }
             intro="Written the way I write tickets: plan, gates, evidence."
           />
+          <p className="swipe-hint" aria-hidden="true">
+            Swipe →
+          </p>
           <div className="cards" data-rv>
             {aiWork.map((w) => (
               <div className="item" key={w.title}>
