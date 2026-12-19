@@ -4348,3 +4348,159 @@ main > .band .sec-n,
     margin-top: 28px;
   }
 }
+
+/* Outcomes strip under the hero: plain results, each a link to its evidence. */
+.proof.outcomes {
+  border-top: 0;
+  padding-top: 0;
+}
+.out-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.out-list > li {
+  display: flex;
+  border: 0;
+  padding: 0;
+}
+.out-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  padding: 24px 24px 20px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.out-card:hover {
+  border-color: var(--dot);
+  box-shadow: 0 10px 28px rgb(28 25 23 / 8%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .out-card:hover {
+    transform: translateY(-2px);
+  }
+}
+.out-big {
+  font-weight: 800;
+  font-size: clamp(36px, 3.4vw, 48px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: proportional-nums;
+  color: var(--orange);
+}
+.out-what {
+  font-size: 17px;
+  line-height: 1.45;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.out-note {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.out-go {
+  display: inline-block;
+  transition: transform 0.18s var(--ease);
+}
+.out-card:hover .out-go {
+  transform: translateX(3px);
+}
+@media (max-width: 900px) {
+  .out-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .out-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 16px;
+    row-gap: 6px;
+    padding: 18px;
+  }
+  .out-big {
+    grid-row: span 2;
+    min-width: 2.6em;
+    font-size: 30px;
+  }
+  .out-what {
+    font-size: 16px;
+  }
+  .out-note {
+    padding-top: 0;
+  }
+}
+
+/* ---------- Phone polish ---------- */
+.out-go {
+  margin-left: 4px;
+}
+@media (max-width: 640px) {
+  :root {
+    --sec-pad: 56px;
+  }
+  .h1-sub {
+    max-width: none;
+  }
+  /* Smaller portrait card so the page gets to the work sooner. */
+  .hero .hero-side .portrait {
+    height: 268px;
+  }
+  .hero .portrait-ring {
+    padding: 8px;
+  }
+  .hero .portrait-ring img {
+    width: 164px;
+    height: 164px;
+  }
+  .facts-side {
+    margin-top: 12px;
+    padding: 14px 16px;
+  }
+  .out-big {
+    min-width: 2.2em;
+  }
+  /* Quotes and AI cards swipe sideways instead of stacking into a long column. */
+  .quotes,
+  #how .cards {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    grid-template-columns: none;
+    gap: 12px;
+    margin-left: calc(-1 * var(--gutter));
+    margin-right: calc(-1 * var(--gutter));
+    padding: 4px var(--gutter) 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--gutter);
+    scrollbar-width: none;
+  }
+  .quotes::-webkit-scrollbar,
+  #how .cards::-webkit-scrollbar {
+    display: none;
+  }
+  .quotes > *,
+  #how .cards > * {
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+  .quote p {
+    font-size: 16px;
+  }
+  .contact h2 {
+    font-size: 36px;
+  }
+}

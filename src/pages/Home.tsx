@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { editors, reportPerformance, tixters } from '../content/cases'
-import { Bars, FrameStrip, QueryShapes, SeatMap, WorkRow, type Bar, type WorkRowData } from '../components/WorkCard'
+import { FrameStrip, QueryShapes, SeatMap, WorkRow, type WorkRowData } from '../components/WorkCard'
 import { ContactCta, HeroCta } from '../components/Contact'
 import { Quotes } from '../components/Quotes'
 import { tixtersQuotes } from '../content/quotes'
@@ -20,58 +20,35 @@ const facts: [string, ReactNode][] = [
   ],
 ]
 
-// Log scale from 1 to 100k: position = log10(value) / 5.
-const logPos = (v: number) => Math.round((Math.log10(v) / 5) * 1000) / 10
-
-type Metric = {
+type Outcome = {
   big: string
   what: string
-  /** Where the method and caveats for this number live. */
-  method: string
+  /** Where the evidence and caveats for this outcome live. */
+  href: string
   note: string
-  summary: string
-  bars: Bar[]
+  count?: boolean
 }
 
-const metrics: Metric[] = [
+// Outcomes in plain words; the numbers behind them stay on the case pages.
+const outcomes: Outcome[] = [
+  {
+    big: 'Live',
+    what: 'Took a ticketing platform from idea to live, used by real organisers.',
+    href: '/work/tixters/',
+    note: 'Tixters · lead frontend & product engineer',
+  },
   {
     big: '11×',
-    what: 'faster finance report',
-    method: '/work/report-performance/#what-changed',
-    note: 'Speed measured locally. Bars: queries per load, log scale; after counted from the code',
-    summary: 'Database queries per load: 12,000+ before, about 9 after.',
-    bars: [
-      {
-        label: 'Before',
-        value: '12,000+',
-        kind: 'old',
-        left: 0,
-        width: logPos(12000),
-      },
-      { label: 'After', value: '~9', kind: 'new', left: 0, width: logPos(9) },
-    ],
+    what: 'Faster finance report. All 7 slow reports done in under two weeks, output unchanged.',
+    href: '/work/report-performance/',
+    note: 'Database queries per load: 12,000+ before, about 9 after',
+    count: true,
   },
   {
-    big: '500+',
-    what: 'merged PRs I contributed to, on a healthcare platform',
-    method: '/work/editors/#what-changed',
-    note: '350+ of them my own',
-    summary: '500+ merged pull requests I contributed to, 350+ of them my own.',
-    bars: [
-      { label: 'Mine', value: '350+', kind: 'new', left: 0, width: 64.4 },
-      { label: 'All', value: '500+', kind: 'old', left: 0, width: 92 },
-    ],
-  },
-  {
-    big: '40–56 fps',
-    what: 'editing large diagrams, up from under 10',
-    method: '/work/editors/#what-changed',
-    note: 'React Scan, same diagrams, in production',
-    summary: 'Frames per second editing large diagrams: under 10 before, 40 to 56 after.',
-    bars: [
-      { label: 'Before', value: '<10', kind: 'old', left: 0, width: 15 },
-      { label: 'After', value: '40–56', kind: 'new', left: 66.7, width: 26.7 },
-    ],
+    big: '1 day',
+    what: 'One breaking library upgrade, about 200 files, released in three codebases on the same day.',
+    href: '/work/editors/',
+    note: 'Healthcare platform · no long freeze',
   },
 ]
 
@@ -123,8 +100,8 @@ const work: WorkRowData[] = [
     slug: editors.slug,
     path: editors.path,
     stats: [
-      ['~200', 'files in a breaking library upgrade (React Flow 11→12)'],
-      ['3', 'codebases released on the same day'],
+      ['40–56 fps', 'editing large diagrams, up from under 10'],
+      ['500+', 'merged PRs I contributed to, 350+ of them my own'],
     ],
     context: 'Multi-tenant healthcare data platform · in production',
     title: editors.title,
@@ -276,25 +253,23 @@ function Fold({ label, children }: { label: string; children: ReactNode }) {
 /** The three measured results as one strip under the hero: number, label, bars, caveat. */
 function Proof() {
   return (
-    <section className="proof" aria-label="Measured results" data-rv>
-      <ul className="proof-list">
-        {metrics.map((m, i) => (
-          <li key={m.big}>
-            <p className="ro-top">
-              <span className="ro-big" data-count>
-                {m.big}
+    <section className="proof outcomes" aria-label="Results" data-rv>
+      <ul className="out-list">
+        {outcomes.map((o) => (
+          <li key={o.big}>
+            <a className="out-card" href={o.href}>
+              <span className="out-big" data-count={o.count ? '' : undefined}>
+                {o.big}
               </span>
-              <span className="ro-what">
-                {m.what}
-                <a className="fn" href={m.method}>
-                  <sup aria-hidden="true">{i + 1}</sup>
-                  <span className="vh"> (how this was measured)</span>
-                </a>
+              <span className="out-what">{o.what}</span>
+              <span className="out-note">
+                {o.note}
+                <span className="out-go" aria-hidden="true">
+                  {' '}
+                  →
+                </span>
               </span>
-            </p>
-            <p className="vh">{m.summary}</p>
-            <Bars bars={m.bars} />
-            <p className="src">{m.note}</p>
+            </a>
           </li>
         ))}
       </ul>
@@ -365,7 +340,7 @@ export function Home() {
                 <span className="h1-main">
                   Design, build and <em className="h1-hot">ship.</em>
                 </span>{' '}
-                <span className="h1-sub">Full-stack developer who takes products from idea to production.</span>
+                <span className="h1-sub">Senior full-stack developer who takes products from idea to production.</span>
               </h1>
               <p className="lede">
                 React, TypeScript, Ruby on Rails and GraphQL, on healthcare, clinic and ticketing platforms.
