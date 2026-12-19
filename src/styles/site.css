@@ -4243,3 +4243,55 @@ main > .band .sec-n,
     margin: 0;
   }
 }
+
+/* One proof line under the hero buttons. */
+.hero-proof {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  margin-top: 28px;
+  padding: 8px 16px 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.hero-proof:hover {
+  border-color: var(--dot);
+  box-shadow: 0 6px 18px rgb(28 25 23 / 7%);
+}
+.hp-k {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--orange) 12%, transparent);
+  color: #b53c0b;
+  font: 700 11px/1.4 var(--body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.hp-go {
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.18s var(--ease);
+}
+.hero-proof:hover .hp-go {
+  transform: translateX(3px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mo .hero-proof {
+    animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+  }
+}
+@media (max-width: 640px) {
+  .hero-proof {
+    border-radius: 18px;
+    align-items: flex-start;
+    padding: 10px 14px 10px 10px;
+  }
+}

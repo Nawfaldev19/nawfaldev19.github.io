@@ -364,6 +364,13 @@ export function Home() {
                 React, TypeScript, Ruby on Rails and GraphQL, on healthcare, clinic and ticketing platforms.
               </p>
               <HeroCta />
+              <a className="hero-proof" href="/work/editors/">
+                <span className="hp-k">Fast</span>
+                <span>Shipped link-based access across four codebases in five days.</span>
+                <span className="hp-go" aria-hidden="true">
+                  →
+                </span>
+              </a>
             </div>
             <div className="hero-side">
               <figure className="portrait">
