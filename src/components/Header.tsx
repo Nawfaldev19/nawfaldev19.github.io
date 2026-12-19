@@ -1,27 +1,34 @@
-import { EMAIL, NAME, NAV, PROFILES } from '../site'
+import type { ReactNode } from 'react'
+import { EMAIL, LINKS, NAME, NAV, NAV_MORE } from '../site'
+import {
+  IconFile,
+  IconGitHub,
+  IconLayers,
+  IconLinkedIn,
+  IconMail,
+  IconPlay,
+  IconSpark,
+  IconUser,
+  IconWork,
+} from './Icons'
 
-function NavLinks({ current }: { current?: string }) {
-  return (
-    <>
-      {NAV.map(([href, label]) => (
-        <a key={href} href={href} aria-current={href === current ? 'page' : undefined}>
-          {label}
-        </a>
-      ))}
-      {PROFILES.map(([href, label]) => (
-        <a key={href} className="ext" href={href} rel="me">
-          {label}
-        </a>
-      ))}
-    </>
-  )
+const SHEET_ICONS: Record<string, ReactNode> = {
+  Work: <IconWork />,
+  Experience: <IconLayers />,
+  'How I work': <IconSpark />,
+  About: <IconUser />,
+  Playground: <IconPlay />,
+  CV: <IconFile />,
 }
 
-/** `current` marks the matching nav link with aria-current. */
+const isPage = (href: string) => !href.includes('#')
+
+/** `current` marks the matching page link (CV, Playground) with aria-current="page". */
 export function Header({ current }: { current?: string }) {
+  const sheet = [...NAV.slice(0, 2), NAV_MORE[0], NAV[2], NAV_MORE[1], NAV[3]]
   return (
     <header className="site-head">
-      <div className="wrap nav">
+      <div className="nav-shell">
         <a className="brand" href="/">
           <svg className="mark" viewBox="0 0 22 14" width="22" height="14" aria-hidden="true" focusable="false">
             <rect x="0.5" y="0.5" width="5" height="5" rx="1.4" />
@@ -31,24 +38,58 @@ export function Header({ current }: { current?: string }) {
             <rect className="gone" x="8.5" y="8.5" width="5" height="5" rx="1.4" />
             <rect x="16.5" y="8.5" width="5" height="5" rx="1.4" />
           </svg>
-          {NAME}
+          <span className="brand-name">{NAME}</span>
         </a>
         <nav className="links" aria-label="Main">
-          <NavLinks current={current} />
+          <span className="nav-ind" aria-hidden="true"></span>
+          {NAV.map(([href, label]) => (
+            <a key={href} href={href} data-nav aria-current={isPage(href) && href === current ? 'page' : undefined}>
+              {label === 'CV' ? <IconFile size={16} /> : null}
+              {label}
+            </a>
+          ))}
         </nav>
-        {/* Below 900px the links collapse into a disclosure; it works without JS. */}
-        <details className="mnav">
-          <summary className="menu-btn">
-            <span className="vh">Menu</span>
-            <span className="bars" aria-hidden="true"></span>
-          </summary>
-          <nav aria-label="Main">
-            <NavLinks current={current} />
-          </nav>
-        </details>
-        <a className="btn primary head-cta" href={`mailto:${EMAIL}`}>
-          Email me
-        </a>
+        <div className="nav-end">
+          <a className="icon-btn" href={LINKS.linkedin} rel="me" aria-label="LinkedIn profile" data-tip="LinkedIn">
+            <IconLinkedIn size={17} />
+          </a>
+          <a className="icon-btn" href={LINKS.github} rel="me" aria-label="GitHub profile" data-tip="GitHub">
+            <IconGitHub size={18} />
+          </a>
+          <a className="btn primary head-cta" href={`mailto:${EMAIL}`}>
+            <IconMail size={16} />
+            Email me
+          </a>
+          {/* Below 900px the links collapse into a sheet; it works without JS. */}
+          <details className="mnav">
+            <summary className="menu-btn">
+              <span className="vh">Menu</span>
+              <span className="bars" aria-hidden="true"></span>
+            </summary>
+            <div className="sheet">
+              <nav aria-label="Main">
+                {sheet.map(([href, label]) => (
+                  <a key={href} href={href} aria-current={isPage(href) && href === current ? 'page' : undefined}>
+                    {SHEET_ICONS[label]}
+                    {label}
+                  </a>
+                ))}
+              </nav>
+              <div className="sheet-foot">
+                <a className="icon-btn" href={LINKS.linkedin} rel="me" aria-label="LinkedIn profile">
+                  <IconLinkedIn size={18} />
+                </a>
+                <a className="icon-btn" href={LINKS.github} rel="me" aria-label="GitHub profile">
+                  <IconGitHub size={19} />
+                </a>
+                <a className="btn primary" href={`mailto:${EMAIL}`}>
+                  <IconMail size={16} />
+                  Email me
+                </a>
+              </div>
+            </div>
+          </details>
+        </div>
       </div>
     </header>
   )

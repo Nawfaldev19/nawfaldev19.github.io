@@ -144,17 +144,116 @@ function setupSeatMap() {
   io.observe(el)
 }
 
-/** Header: a hairline appears once the page has scrolled. */
+/** Header: shadow once scrolled; hides on the way down, returns on the way up or on focus. */
 function setupHeader() {
   const head = document.querySelector<HTMLElement>('.site-head')
   if (!head) return
-  const set = () => head.classList.toggle('scrolled', scrollY > 8)
-  set()
-  addEventListener('scroll', set, { passive: true })
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const menu = head.querySelector<HTMLDetailsElement>('details.mnav')
+  let lastY = scrollY
+  const onScroll = () => {
+    const y = scrollY
+    head.classList.toggle('scrolled', y > 8)
+    if (!reduce) {
+      const down = y - lastY > 8
+      const up = lastY - y > 4
+      if (down && y > 160 && !menu?.open && !head.querySelector(':focus-visible')) head.classList.add('hide')
+      else if (up || y <= 160) head.classList.remove('hide')
+    }
+    if (Math.abs(y - lastY) > 4) lastY = y
+  }
+  onScroll()
+  addEventListener('scroll', onScroll, { passive: true })
+  head.addEventListener('focusin', () => head.classList.remove('hide'))
+
+  // Phone menu: close on Escape, on a link tap and on a tap outside; focus goes back to the button.
+  if (!menu) return
+  const close = (refocus: boolean) => {
+    if (!menu.open) return
+    menu.open = false
+    if (refocus) menu.querySelector<HTMLElement>('summary')?.focus()
+  }
+  menu.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') close(true)
+  })
+  menu.querySelectorAll('.sheet a').forEach((a) => a.addEventListener('click', () => close(false)))
+  document.addEventListener('pointerdown', (e) => {
+    if (menu.open && !menu.contains(e.target as Node)) close(false)
+  })
+}
+
+/** Skills strip: repeat the set to cover the screen, then loop it with a CSS animation. */
+function setupMarquee() {
+  const root = document.querySelector<HTMLElement>('[data-marquee]')
+  const track = root?.querySelector<HTMLElement>('.mq-track')
+  const set = track?.querySelector<HTMLElement>('.mq-set')
+  const btn = root?.querySelector<HTMLButtonElement>('.mq-pause')
+  if (!root || !track || !set || !btn) return
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const SPEED = 32 // px per second
+  const build = () => {
+    track.querySelectorAll('.mq-clone').forEach((c) => c.remove())
+    root.classList.add('mq-on')
+    const w = set.getBoundingClientRect().width
+    if (!w) return
+    // One "unit" = enough copies to cover the viewport; the track holds two units.
+    const per = Math.max(1, Math.ceil((innerWidth + 200) / w))
+    const total = per * 2
+    for (let i = 1; i < total; i++) {
+      const c = set.cloneNode(true) as HTMLElement
+      c.classList.add('mq-clone')
+      c.removeAttribute('aria-labelledby')
+      c.setAttribute('aria-hidden', 'true')
+      c.setAttribute('inert', '')
+      track.append(c)
+    }
+    root.style.setProperty('--mq-shift', `-${w * per}px`)
+    root.style.setProperty('--mq-dur', `${((w * per) / SPEED).toFixed(1)}s`)
+  }
+  const KEY = 'mq-paused'
+  const setPaused = (p: boolean) => {
+    root.classList.toggle('mq-paused', p)
+    btn.setAttribute('aria-pressed', String(p))
+    btn.setAttribute('aria-label', p ? 'Play skills strip' : 'Pause skills strip')
+    try {
+      sessionStorage.setItem(KEY, p ? '1' : '')
+    } catch {
+      // Storage can be blocked; the choice then lasts for this page only.
+    }
+  }
+  btn.hidden = false
+  btn.addEventListener('click', () => setPaused(!root.classList.contains('mq-paused')))
+  try {
+    if (sessionStorage.getItem(KEY)) setPaused(true)
+  } catch {
+    // Ignore blocked storage.
+  }
+  // Pause while off screen or in a hidden tab.
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => root.classList.toggle('mq-off', !e.isIntersecting)).observe(root)
+  }
+  const ready = document.fonts?.ready ?? Promise.resolve()
+  ready.then(build, build)
+  let t = 0
+  let lastW = innerWidth
+  addEventListener('resize', () => {
+    if (innerWidth === lastW) return
+    lastW = innerWidth
+    clearTimeout(t)
+    t = window.setTimeout(build, 200)
+  })
+}
+
+/** Motion layer: loaded right away but never blocks anything; the page works without it. */
+function startMotion() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  import('./motion-fx').then(({ startFx }) => startFx()).catch(() => {})
 }
 
 setupHeader()
 setupReveal()
+setupMarquee()
+startMotion()
 setupSeatMap()
 showPath()
 openWide()

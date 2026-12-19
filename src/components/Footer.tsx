@@ -1,4 +1,4 @@
-import { LINKS, NAME } from '../site'
+import { LINKS, NAME, NAV_MORE } from '../site'
 
 export function Footer({ buildDate }: { buildDate: string }) {
   return (
@@ -8,6 +8,11 @@ export function Footer({ buildDate }: { buildDate: string }) {
           © {buildDate.slice(0, 4)} {NAME} · last updated <time dateTime={buildDate}>{buildDate}</time>
         </p>
         <nav className="foot-links" aria-label="Footer">
+          {NAV_MORE.map(([href, label]) => (
+            <a key={href} href={href}>
+              {label}
+            </a>
+          ))}
           <a href={LINKS.cvPdf}>Download CV</a>
           <a href={LINKS.linkedin} rel="me">
             LinkedIn

@@ -14,10 +14,14 @@ export const OG_IMAGE = '/og.png'
 export const NAV = [
   ['/#work', 'Work'],
   ['/#experience', 'Experience'],
-  ['/#how', 'How I work'],
   ['/#about', 'About'],
-  ['/playground/', 'Playground'],
   ['/cv/', 'CV'],
+] as const
+
+/** Extra links shown in the phone menu and the footer, not in the desktop bar. */
+export const NAV_MORE = [
+  ['/#how', 'How I work'],
+  ['/playground/', 'Playground'],
 ] as const
 
 /** Profile links shown after the main navigation. */

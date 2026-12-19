@@ -5,6 +5,8 @@ import { ContactCta, HeroCta } from '../components/Contact'
 import { Quotes } from '../components/Quotes'
 import { tixtersQuotes } from '../content/quotes'
 import { LINKS, NAME } from '../site'
+import * as si from 'simple-icons'
+import { IconPause } from '../components/Icons'
 
 const facts: [string, ReactNode][] = [
   ['Now', 'Senior Full Stack Developer at DeltaLabs'],
@@ -296,6 +298,55 @@ function Proof() {
 const [leadWork, ...otherWork] = work
 const highlights = jobs.filter((j) => j.points)
 
+// Skills strip: the CV's Skills section. Daily tools are bold wordmarks; others are icon pills.
+const DAILY = ['React', 'TypeScript', 'React Flow', 'Ruby on Rails', 'GraphQL', 'PostgreSQL', 'MySQL', 'Git']
+const OTHER: [string, { path: string } | null][] = [
+  ['Next.js', si.siNextdotjs],
+  ['Docker', si.siDocker],
+  ['Sidekiq', si.siSidekiq],
+  ['Stripe', si.siStripe],
+  ['Supabase', si.siSupabase],
+  ['Vercel', si.siVercel],
+  ['Cloudflare', si.siCloudflare],
+  ['Playwright', null],
+]
+
+function Marquee() {
+  const items: { name: string; daily: boolean; icon: { path: string } | null }[] = []
+  DAILY.forEach((name, i) => {
+    items.push({ name, daily: true, icon: null })
+    const o = OTHER[i]
+    if (o) items.push({ name: o[0], daily: false, icon: o[1] })
+  })
+  return (
+    <section className="marquee" aria-labelledby="mq-h" data-marquee>
+      <p className="mq-label" id="mq-h">
+        Skills · daily in bold
+      </p>
+      <div className="mq-view">
+        <div className="mq-track">
+          <ul className="mq-set" aria-labelledby="mq-h">
+            {items.map((it) => (
+              <li key={it.name} className={it.daily ? 'mq-word' : 'mq-pill'}>
+                {it.icon ? (
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                    <path d={it.icon.path} />
+                  </svg>
+                ) : null}
+                {it.name}
+                {it.daily ? <span className="vh"> (daily)</span> : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <button className="mq-pause" type="button" aria-pressed="false" aria-label="Pause skills strip" hidden>
+        <IconPause size={14} />
+      </button>
+    </section>
+  )
+}
+
 export function Home() {
   return (
     <main id="main" tabIndex={-1}>
@@ -304,24 +355,17 @@ export function Home() {
           <div className="hero-top">
             <div className="hero-main">
               <h1 id="hero-h">
-                Full-stack developer who takes products from idea to production: design, build and{' '}
-                <em className="h1-hot">ship.</em>
+                <span className="h1-main">
+                  Design, build and <em className="h1-hot">ship.</em>
+                </span>{' '}
+                <span className="h1-sub">Full-stack developer who takes products from idea to production.</span>
               </h1>
               <p className="lede">
                 React, TypeScript, Ruby on Rails and GraphQL, on healthcare, clinic and ticketing platforms.
               </p>
               <HeroCta />
-            </div>
-            <div className="hero-card">
-              <div className="who">
-                <img src="/img/photo.jpg" width={160} height={160} alt={`Portrait of ${NAME}`} fetchPriority="high" />
-                <div>
-                  <p className="who-name">{NAME}</p>
-                  <p className="who-line">4+ years</p>
-                </div>
-              </div>
-              <dl className="facts">
-                {facts.map(([k, v]) => (
+              <dl className="facts-row">
+                {facts.slice(0, 2).map(([k, v]) => (
                   <div key={k}>
                     <dt>{k}</dt>
                     <dd>{v}</dd>
@@ -329,10 +373,25 @@ export function Home() {
                 ))}
               </dl>
             </div>
+            <figure className="portrait">
+              <div className="portrait-ring">
+                <img src="/img/photo.jpg" width={264} height={264} alt={`Portrait of ${NAME}`} fetchPriority="high" />
+              </div>
+              <p className="chip chip-tr">
+                <span className="chip-k">{facts[2][0]}</span>
+                <span className="chip-v">{facts[2][1]}</span>
+              </p>
+              <p className="chip chip-bl">
+                <strong>4+</strong>
+                <span>years</span>
+              </p>
+            </figure>
           </div>
           <Proof />
         </div>
       </section>
+
+      <Marquee />
 
       <section className="sec" id="work" aria-labelledby="work-h">
         <div className="wrap">
