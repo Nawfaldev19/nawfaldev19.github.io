@@ -364,7 +364,22 @@ export function Home() {
                 React, TypeScript, Ruby on Rails and GraphQL, on healthcare, clinic and ticketing platforms.
               </p>
               <HeroCta />
-              <dl className="facts-row">
+            </div>
+            <div className="hero-side">
+              <figure className="portrait">
+                <div className="portrait-ring">
+                  <img src="/img/photo.jpg" width={264} height={264} alt={`Portrait of ${NAME}`} fetchPriority="high" />
+                </div>
+                <p className="chip chip-tr">
+                  <span className="chip-k">{facts[2][0]}</span>
+                  <span className="chip-v">{facts[2][1]}</span>
+                </p>
+                <p className="chip chip-bl">
+                  <strong>4+</strong>
+                  <span>years</span>
+                </p>
+              </figure>
+              <dl className="facts-side">
                 {facts.slice(0, 2).map(([k, v]) => (
                   <div key={k}>
                     <dt>{k}</dt>
@@ -373,19 +388,6 @@ export function Home() {
                 ))}
               </dl>
             </div>
-            <figure className="portrait">
-              <div className="portrait-ring">
-                <img src="/img/photo.jpg" width={264} height={264} alt={`Portrait of ${NAME}`} fetchPriority="high" />
-              </div>
-              <p className="chip chip-tr">
-                <span className="chip-k">{facts[2][0]}</span>
-                <span className="chip-v">{facts[2][1]}</span>
-              </p>
-              <p className="chip chip-bl">
-                <strong>4+</strong>
-                <span>years</span>
-              </p>
-            </figure>
           </div>
           <Proof />
         </div>

@@ -46,7 +46,7 @@ function drawHeads() {
 /** The portrait drifts up a little as the hero scrolls away (desktop only). */
 function parallax() {
   const hero = document.querySelector<HTMLElement>('.hero')
-  const card = document.querySelector<HTMLElement>('.portrait')
+  const card = document.querySelector<HTMLElement>('.hero-side')
   if (!hero || !card || !matchMedia('(min-width: 1001px)').matches) return
   scroll((p: number) => card.style.setProperty('--px', `${(-16 * p).toFixed(2)}px`), {
     target: hero,
