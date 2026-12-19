@@ -3864,7 +3864,7 @@ main > .band .sec-n,
   background: var(--raised);
   box-shadow: 0 18px 40px rgb(28 25 23 / 14%);
 }
-.chip {
+.float {
   position: absolute;
   margin: 0;
   padding: 10px 14px;
@@ -3873,40 +3873,40 @@ main > .band .sec-n,
   box-shadow: 0 8px 24px rgb(28 25 23 / 8%), 0 1px 0 rgb(28 25 23 / 4%);
   line-height: 1.3;
 }
-.chip-tr {
+.float-tr {
   top: 28px;
   right: -18px;
   display: grid;
   gap: 2px;
   font-size: 14px;
 }
-.chip-k {
+.float-k {
   font: 500 10.5px/1.4 var(--mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
 }
-.chip-v em {
+.float-v em {
   font-style: normal;
   font-weight: 700;
   color: #b53c0b;
 }
-.chip .dot {
+.float .dot {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 20%, transparent);
 }
-.chip-bl {
+.float-bl {
   bottom: 36px;
   left: -22px;
   display: grid;
   padding: 12px 18px;
 }
-.chip-bl strong {
+.float-bl strong {
   font-size: 30px;
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1;
 }
-.chip-bl span {
+.float-bl span {
   font: 500 11px/1.6 var(--mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -3954,15 +3954,15 @@ main > .band .sec-n,
     width: 184px;
     height: 184px;
   }
-  .chip {
+  .float {
     transform: scale(0.88);
   }
-  .chip-tr {
+  .float-tr {
     top: 10px;
     right: 10px;
     transform-origin: top right;
   }
-  .chip-bl {
+  .float-bl {
     bottom: 10px;
     left: 10px;
     transform-origin: bottom left;
@@ -4107,10 +4107,10 @@ main > .band .sec-n,
   .mo .portrait {
     animation: settle 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  .mo .chip-tr {
+  .mo .float-tr {
     animation: pop 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) 0.45s both;
   }
-  .mo .chip-bl {
+  .mo .float-bl {
     animation: pop 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) 0.55s both;
   }
 }
@@ -4144,7 +4144,7 @@ main > .band .sec-n,
     clip-path: inset(0 -0.2em 0 0);
   }
 }
-.chip {
+.float {
   font-family: var(--body);
 }
 .portrait {

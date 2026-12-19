@@ -377,11 +377,11 @@ export function Home() {
                 <div className="portrait-ring">
                   <img src="/img/photo.jpg" width={264} height={264} alt={`Portrait of ${NAME}`} fetchPriority="high" />
                 </div>
-                <p className="chip chip-tr">
-                  <span className="chip-k">{facts[2][0]}</span>
-                  <span className="chip-v">{facts[2][1]}</span>
+                <p className="float float-tr">
+                  <span className="float-k">{facts[2][0]}</span>
+                  <span className="float-v">{facts[2][1]}</span>
                 </p>
-                <p className="chip chip-bl">
+                <p className="float float-bl">
                   <strong>4+</strong>
                   <span>years</span>
                 </p>
