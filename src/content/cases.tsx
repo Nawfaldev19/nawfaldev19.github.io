@@ -32,7 +32,7 @@ export const tixters: CaseCard = {
   role: 'Shaped and specified the product, and built most of the staff-facing apps, as lead frontend and product engineer',
   number: (
     <>
-      <strong>86%</strong> of the organiser app's code, by git blame
+      <strong>86%</strong> of the organiser app's code is mine, counted line by line
     </>
   ),
   tags: ['Product design', 'React + Vite', 'Konva canvas', 'Rails GraphQL'],
@@ -72,7 +72,7 @@ export const reportPerformance: CaseCard = {
     'Checked the output with a before/after JSON comparison, which caught 2 regressions before they were committed.',
   ],
   judgment:
-    'I treated "the output must not change" as the one hard rule, and trusted data, not code review. The AI agent\'s code looked right; the comparison is what found the two regressions.',
+    'I treated "the output must not change" as the one hard rule, and checked it against real data, not just by reading the code. The AI agent\'s code looked right; the comparison is what found the two regressions.',
   differently:
     'Make the data comparison the gate from the very first commit, and turn the captures into automated tests.',
   oneLine:
@@ -103,8 +103,7 @@ export const editors: CaseCard = {
   ],
   judgment:
     "The three codebases share the library's types, so I cut them over together in one release instead of letting them drift apart over weeks.",
-  differently:
-    'Save the React Scan recordings from before and after as a repeatable check.',
+  differently: 'Save the React Scan recordings from before and after as a repeatable check.',
   oneLine:
     'I took large-diagram editing in a production editor from under 10 to 40–56 fps, measured with React Scan, and shipped its major library upgrade across three codebases in one release.',
 }

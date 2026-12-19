@@ -80,10 +80,11 @@ const work: WorkRowData[] = [
     slug: tixters.slug,
     path: tixters.path,
     big: '86%',
-    bigNote: "of the organiser app's code, by git blame",
+    bigNote: "of the organiser app's code is mine, counted line by line",
     stats: [
       ['98%', 'of the door app'],
       ['104 of 206', 'merged PRs'],
+      ['31 of 103', 'test files'],
     ],
     context: 'Tixters · live ticketing platform · lead frontend & product engineer',
     title: 'From idea to a live ticketing platform',
@@ -100,14 +101,20 @@ const work: WorkRowData[] = [
     path: reportPerformance.path,
     stats: [
       ['7 of 7', 'slow reports optimised'],
-      ['2', 'regressions caught by a JSON comparison'],
+      ['2', 'bugs caught before commit, output checked value by value'],
     ],
     context: 'Field-sales and installation platform · senior full stack developer',
     title: reportPerformance.title,
     rows: [
       ['Problem', 'The finance report fired more than 12,000 database queries every time it loaded.'],
-      ['Call', 'I treated "the output must not change" as the one hard rule, and trusted data, not code review.'],
-      ['Result', 'All 7 slow reports optimised in under two weeks of work; a JSON comparison caught 2 regressions.'],
+      [
+        'Call',
+        'I made "the output must not change" the one hard rule, and checked it against real data before every commit.',
+      ],
+      [
+        'Result',
+        'All 7 slow reports optimised in under two weeks of work; a data comparison caught 2 bugs before commit.',
+      ],
     ],
     tags: ['Rails', 'PostgreSQL', 'AI-assisted'],
     figure: <QueryShapes />,
@@ -116,7 +123,7 @@ const work: WorkRowData[] = [
     slug: editors.slug,
     path: editors.path,
     stats: [
-      ['~200', 'files in the React Flow 11→12 upgrade'],
+      ['~200', 'files in a breaking library upgrade (React Flow 11→12)'],
       ['3', 'codebases released on the same day'],
     ],
     context: 'Multi-tenant healthcare data platform · in production',
@@ -184,7 +191,7 @@ const moreWork: {
   },
   {
     title: 'Mobile discovery and prototype',
-    text: 'Compared 9 mobile stacks, then built a design system and a clickable prototype of every admin screen.',
+    text: 'Compared 9 mobile stacks, then built a design system and a clickable prototype of every admin screen: 0 broken interactions in 4,834 automated taps.',
   },
   {
     title: 'Open-source demos',
@@ -364,13 +371,24 @@ export function Home() {
                 React, TypeScript, Ruby on Rails and GraphQL, on healthcare, clinic and ticketing platforms.
               </p>
               <HeroCta />
-              <a className="hero-proof" href="/work/editors/">
-                <span className="hp-k">Fast</span>
-                <span>Shipped link-based access across four codebases in five days.</span>
+              <a className="hero-proof" href="/work/report-performance/">
+                <span className="hp-k">Fast &amp; safe</span>
+                <span>7 slow reports optimised in under 2 weeks; data checks caught 2 bugs first.</span>
                 <span className="hp-go" aria-hidden="true">
                   →
                 </span>
               </a>
+              <ul className="trust" aria-label="How I work">
+                <li>
+                  <strong>Tested</strong> 40 unit tests on the seat-map engine, stress-tested at 5,760 seats
+                </li>
+                <li>
+                  <strong>Checked</strong> output compared value by value before every commit
+                </li>
+                <li>
+                  <strong>Owned</strong> I review every diff, test in the browser, and own the bugs
+                </li>
+              </ul>
             </div>
             <div className="hero-side">
               <figure className="portrait">
@@ -467,9 +485,9 @@ export function Home() {
                 <em>More</em> work
               </>
             }
-            intro="Smaller pieces. The demos are open source."
+            intro="More shipped work. The demos are open source."
           />
-          <Fold label="Four smaller pieces, plus an LLM feature">
+          <Fold label="Four more pieces of shipped work, plus an LLM feature">
             <div className="cards" data-rv>
               {moreWork.map((w) => (
                 <div className="item" key={w.title}>
