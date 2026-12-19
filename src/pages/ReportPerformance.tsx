@@ -86,7 +86,7 @@ export function ReportPerformance() {
             ],
             [
               'Shared',
-              "the earlier report-optimisation pattern is the senior developer's; I studied it and extended it. Most of the code was written by an AI agent (Cursor) under my direction. I set the rules and captured the data; I plan each change, review every diff, test it, and own the bugs.",
+              "the earlier report-optimisation pattern is the senior developer's; I studied it and extended it. I set the rules, captured the data, planned each change, reviewed every diff and tested it; an AI agent (Cursor) wrote most of the code under my direction, and I own the bugs.",
             ],
             ['Not mine', "the platform's offline desktop app, its installer web app and the code written before March 2026."],
           ]}

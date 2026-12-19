@@ -338,9 +338,11 @@ export function Home() {
             <div className="hero-main">
               <h1 id="hero-h">
                 <span className="h1-main">
-                  Design, build and <em className="h1-hot">ship.</em>
+                  From idea to <em className="h1-hot">production.</em>
                 </span>{' '}
-                <span className="h1-sub">Senior full-stack developer who takes products from idea to production.</span>
+                <span className="h1-sub">
+                  Senior full-stack developer. I design, build and ship, then own what I ship.
+                </span>
               </h1>
               <p className="lede">
                 React, TypeScript, Ruby on Rails and GraphQL, on healthcare, clinic and ticketing platforms.
@@ -517,8 +519,8 @@ export function Home() {
             <p className="about" id="about">
               4+ years shipping production software. At DeltaLabs I've worked on a healthcare data platform since 2023,
               a field-sales platform from March to May 2026, and a clinic practice-management platform since June 2026.
-              I've also led a ticketing product as a side project with a small team. I started out building games in
-              Unity, and I still build small games for fun.
+              I've also led a ticketing product as a side project with a small team. I started out building games
+              in Unity, and I still build small games for fun.
             </p>
             <div>
               <h3 className="faq-h">Working with me</h3>
