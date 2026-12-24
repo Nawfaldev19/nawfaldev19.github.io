@@ -144,6 +144,21 @@ function setupSeatMap() {
   io.observe(el)
 }
 
+/** Home: Tixters' waves behind the lead project. They stay still for reduced motion. */
+function setupWaves() {
+  const box = document.querySelector<HTMLElement>('[data-waves]')
+  if (!box || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const io = new IntersectionObserver(
+    ([e]) => {
+      if (!e.isIntersecting) return
+      io.disconnect()
+      import('./waves').then(({ startWaves }) => startWaves(box)).catch(() => {})
+    },
+    { rootMargin: '400px 0px' },
+  )
+  io.observe(box)
+}
+
 /** Header: shadow once scrolled; hides on the way down, returns on the way up or on focus. */
 function setupHeader() {
   const head = document.querySelector<HTMLElement>('.site-head')
@@ -315,6 +330,7 @@ startMotion()
 setupStory()
 setupCue()
 setupSeatMap()
+setupWaves()
 showPath()
 openWide()
 setupCopy()

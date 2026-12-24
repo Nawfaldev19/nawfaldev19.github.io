@@ -45,52 +45,78 @@ a.h-read:hover .arr,
   margin-top: 26px;
 }
 
-/* Lead project: one panel in the product's own blue, with its screens as a deck. */
+/* Lead project: Tixters' own live background, with the product floating on it. */
 .h-lead {
-  --lead-ink: #c9d3ff;
+  --sky-ink: #1b2559;
+  --sky-muted: #4a5588;
+  --sky-blue: #2340c0;
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  padding: clamp(28px, 3.6vw, 52px) clamp(20px, 3.6vw, 52px) 0;
+  padding: clamp(36px, 4vw, 60px) clamp(20px, 3vw, 44px) clamp(20px, 2.4vw, 34px);
   border-radius: 32px;
-  background: radial-gradient(90% 80% at 85% 0%, #3350d6 0%, transparent 70%), #1b2f9e;
-  color: #fff;
+  background: radial-gradient(125% 85% at 50% -12%, #fdfdff 0%, #f1f4fe 44%, #dfe6fc 100%);
+  color: var(--sky-ink);
+}
+.waves {
+  position: absolute;
+  inset: 34% 0 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.waves::after {
+  content: '';
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0%), rgb(255 255 255 / 42%) 60%, rgb(255 255 255 / 60%));
+}
+.waves svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 100%;
+  will-change: transform;
+}
+.waves svg:nth-child(1) {
+  fill: rgb(123 143 230 / 24%);
+}
+.waves svg:nth-child(2) {
+  height: 88%;
+  fill: rgb(35 64 192 / 15%);
+}
+.waves svg:nth-child(3) {
+  height: 74%;
+  fill: rgb(170 187 243 / 70%);
+}
+.waves svg:nth-child(4) {
+  height: 58%;
+  fill: rgb(90 111 216 / 26%);
+}
+.waves svg:nth-child(5) {
+  height: 42%;
+  fill: rgb(255 255 255 / 62%);
 }
 .h-lead-head {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  align-items: start;
-  gap: 16px clamp(32px, 5vw, 72px);
+  max-width: 640px;
+  margin: 0 auto clamp(26px, 2.8vw, 40px);
+  text-align: center;
 }
 .h-lead h3 {
-  font-size: clamp(27px, 3.3vw, 44px);
+  font-size: clamp(36px, 4.6vw, 62px);
   font-weight: 800;
-  line-height: 1.06;
-  letter-spacing: -0.035em;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.h-lead h3 em {
+  font: italic 400 1.1em/0.9 var(--serif);
+  letter-spacing: -0.01em;
+  color: var(--sky-blue);
 }
 .h-lead-head p {
-  padding-top: 4px;
-  text-wrap: pretty;
-  color: var(--lead-ink);
-}
-.h-lead-go {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  margin-top: 6px;
-  font-weight: 700;
-  text-decoration: none;
-}
-.h-lead-go .arr {
-  transition: transform 0.25s var(--ease);
-}
-.h-lead-go:hover .arr {
-  transform: translateX(5px);
-}
-.h-lead :focus-visible,
-.tour-tabs:has(:focus-visible) {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
+  margin-top: 16px;
+  text-wrap: balance;
+  color: var(--sky-muted);
 }
 .tour {
   --a: 0;
@@ -104,28 +130,77 @@ a.h-read:hover .arr,
 .tour:has(.tour-tab:nth-of-type(4) :checked) {
   --a: 3;
 }
+.tour-win {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 7px;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 60%);
+  box-shadow:
+    0 0 0 1px rgb(123 143 230 / 26%),
+    0 40px 80px -32px rgb(27 47 158 / 45%);
+}
+.tour-deck {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1440 / 690;
+  border-radius: 17px;
+  background: #fff;
+}
+.tour-deck > img,
+.tour-deck > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transform: scale(1.025);
+  transition:
+    transform 0.7s var(--ease),
+    opacity 0.35s var(--ease);
+}
+.tour-deck > :nth-child(2) {
+  object-position: left top;
+}
+@media (min-width: 641px) {
+  .tour-deck > :nth-child(3) {
+    object-fit: contain;
+  }
+}
+.tour:has(.tour-tab:nth-of-type(1) :checked) .tour-deck > :nth-child(1),
+.tour:has(.tour-tab:nth-of-type(2) :checked) .tour-deck > :nth-child(2),
+.tour:has(.tour-tab:nth-of-type(3) :checked) .tour-deck > :nth-child(3),
+.tour:has(.tour-tab:nth-of-type(4) :checked) .tour-deck > :nth-child(4) {
+  z-index: 1;
+  opacity: 1;
+  transform: none;
+}
 .tour-bar {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: 12px 24px;
-  margin: clamp(22px, 2.2vw, 30px) 0 clamp(44px, 3.8vw, 52px);
+  gap: 12px 28px;
+  margin-top: clamp(22px, 2.4vw, 32px);
 }
 .tour-tabs {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4, 92px);
+  grid-template-columns: repeat(4, 88px);
   margin: 0;
-  padding: 4px;
+  padding: 5px;
   border: 0;
   border-radius: 999px;
-  background: rgb(10 20 80 / 38%);
+  background: #fff;
+  box-shadow: 0 14px 34px -14px rgb(27 47 158 / 45%);
 }
 .tour-thumb {
   position: absolute;
-  inset: 4px auto 4px 4px;
-  width: calc((100% - 8px) / 4);
+  inset: 5px auto 5px 5px;
+  width: calc((100% - 10px) / 4);
   border-radius: 999px;
-  background: #fff;
+  background: var(--sky-blue);
   transform: translateX(calc(var(--a) * 100%));
   transition: transform 0.45s var(--ease);
 }
@@ -135,14 +210,21 @@ a.h-read:hover .arr,
   place-items: center;
   min-height: 44px;
   border-radius: 999px;
-  color: #fff;
+  color: var(--sky-muted);
   font-size: 15.5px;
   font-weight: 700;
   cursor: pointer;
   transition: color 0.25s var(--ease);
 }
+.tour-tab:hover {
+  color: var(--sky-ink);
+}
 .tour-tab:has(:checked) {
-  color: #1b2f9e;
+  color: #fff;
+}
+.tour-tab:has(:focus-visible) {
+  outline: 2px solid var(--sky-blue);
+  outline-offset: 2px;
 }
 .tour-tab input {
   position: absolute;
@@ -153,16 +235,15 @@ a.h-read:hover .arr,
   opacity: 0;
   cursor: pointer;
 }
-.tour-caps span {
-  opacity: 0.75;
-}
 .tour-caps {
   display: grid;
-  color: var(--lead-ink);
+  align-items: center;
 }
 .tour-caps > p {
   grid-area: 1 / 1;
-  font-size: 16px;
+  font-size: 15px;
+  line-height: 1.45;
+  text-wrap: balance;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.3s var(--ease);
@@ -174,48 +255,24 @@ a.h-read:hover .arr,
   opacity: 1;
   visibility: visible;
 }
-.tour-deck {
-  position: relative;
-  aspect-ratio: 1440 / 600;
+.h-lead-go {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--sky-ink);
+  text-decoration: none;
 }
-.tour-deck > img,
-.tour-deck > video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  border-radius: 18px 18px 0 0;
-  background: #fff;
-  box-shadow: 0 -12px 40px -12px rgb(8 16 70 / 45%);
-  opacity: 0;
-  transform: translateY(36px);
-  transition:
-    transform 0.55s var(--ease),
-    opacity 0.3s var(--ease);
+.h-lead-go .arr {
+  transition: transform 0.25s var(--ease);
 }
-.tour:has(.tour-tab:nth-of-type(1) :checked) .tour-deck > :nth-child(1),
-.tour:has(.tour-tab:nth-of-type(2) :checked) .tour-deck > :nth-child(2),
-.tour:has(.tour-tab:nth-of-type(3) :checked) .tour-deck > :nth-child(3),
-.tour:has(.tour-tab:nth-of-type(4) :checked) .tour-deck > :nth-child(4) {
-  z-index: 1;
-  opacity: 1;
-  transform: none;
+.h-lead-go:hover .arr {
+  transform: translateX(5px);
 }
-/* Two plain sheets behind the front screen. */
-.tour-deck::before,
-.tour-deck::after {
-  content: '';
-  position: absolute;
-  inset: -13px 2.4% auto;
-  height: 60px;
-  border-radius: 16px 16px 0 0;
-  background: rgb(255 255 255 / 34%);
-}
-.tour-deck::after {
-  inset: -25px 5% auto;
-  background: rgb(255 255 255 / 16%);
+.h-lead-go:focus-visible {
+  outline-color: var(--sky-blue);
 }
 
 /* The two other projects. */
@@ -513,7 +570,6 @@ a.h-read:hover .arr,
 }
 
 @media (max-width: 900px) {
-  .h-lead-head,
   .h-two,
   .h-demos,
   .h-quotes .wrap,
@@ -525,6 +581,19 @@ a.h-read:hover .arr,
 @media (min-width: 641px) {
   .h-also > summary {
     display: none;
+  }
+}
+@media (max-width: 900px) {
+  .tour-bar {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+  }
+  .tour-tabs {
+    order: -1;
+    justify-self: center;
+  }
+  .h-lead-go {
+    justify-self: center;
   }
 }
 @media (max-width: 640px) {
@@ -564,38 +633,27 @@ a.h-read:hover .arr,
     font-size: 18px;
   }
   .h-lead {
+    padding: 32px 14px 18px;
     border-radius: 24px;
   }
-  .tour-bar {
-    flex-direction: column;
-    align-items: stretch;
-    margin: 20px 0 44px;
-  }
-  .tour-tabs {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .tour-tab {
-    font-size: 15px;
-  }
-  .tour-caps > p {
-    font-size: 15px;
+  .tour-win {
+    padding: 5px;
+    border-radius: 18px;
   }
   .tour-deck {
-    aspect-ratio: 1 / 0.92;
-    margin-right: -20px;
-  }
-  .tour-deck::before,
-  .tour-deck::after {
-    right: 0;
-    border-radius: 14px 0 0;
+    aspect-ratio: 1 / 0.86;
+    border-radius: 13px;
   }
   .tour-deck > img,
   .tour-deck > video {
     object-position: left top;
-    border-radius: 14px 0 0;
   }
   .tour-deck > :nth-child(3) {
     object-position: 50% 0;
+  }
+  .tour-tabs {
+    justify-self: stretch;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .h-card-fig {
     min-height: 0;

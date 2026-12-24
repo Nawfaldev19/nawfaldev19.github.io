@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { editors, reportPerformance, tixters } from '../content/cases'
 import { FrameStrip, QueryShapes, SeatMap } from '../components/WorkCard'
-import { ProductTour } from '../components/ProductTour'
+import { ProductTour, TourWaves } from '../components/ProductTour'
 import { ContactCta, HeroCta } from '../components/Contact'
 import { tixtersQuotes } from '../content/quotes'
 import { LINKS, NAME } from '../site'
@@ -259,24 +259,24 @@ export function Home() {
             Selected <em>work</em>
           </h2>
           <article className="h-lead" aria-labelledby="work-tixters">
+            <TourWaves />
             <header className="h-lead-head">
               <h3 id="work-tixters" style={{ viewTransitionName: `vt-title-${tixters.slug}` }}>
-                One place to create events, sell tickets and run the door
+                Tixters runs the <em>show.</em>
               </h3>
-              <div>
-                <p>
-                  Tixters is live with real organisers. I shaped the product, designed its rebuild and built most of the
-                  apps their staff use.
-                </p>
-                <a className="h-lead-go" href={tixters.path}>
-                  Read the case study<span className="vh">: Tixters</span>
-                  <span className="arr" aria-hidden="true">
-                    →
-                  </span>
-                </a>
-              </div>
+              <p>
+                A live ticketing platform. I shaped it with the owner, designed the rebuild and built most of the apps
+                its staff use.
+              </p>
             </header>
-            <ProductTour />
+            <ProductTour>
+              <a className="h-lead-go" href={tixters.path}>
+                Read the case study<span className="vh">: Tixters</span>
+                <span className="arr" aria-hidden="true">
+                  →
+                </span>
+              </a>
+            </ProductTour>
           </article>
           <div className="h-two">
             <Card
