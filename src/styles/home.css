@@ -1,0 +1,551 @@
+/* Home page. Its own file and its own names (h-, tour-, race-), so nothing older reaches in. */
+.home h2 em {
+  font: italic 400 1.12em/0.9 var(--serif);
+  letter-spacing: -0.01em;
+  color: var(--orange);
+}
+.home .hero {
+  padding-bottom: clamp(40px, 4vw, 56px);
+}
+.h-sec {
+  padding: clamp(48px, 5vw, 72px) 0;
+}
+.h-first {
+  padding-top: clamp(16px, 2vw, 24px);
+}
+.h-sec h2,
+.h-ai h2 {
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+.home .h-read {
+  display: inline-flex;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--orange);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.home a.h-read {
+  min-height: 44px;
+  align-items: center;
+}
+.h-read .arr {
+  transition: transform 0.25s var(--ease);
+}
+a.h-read:hover .arr,
+.h-card:hover .arr {
+  transform: translateX(4px);
+}
+
+.home .hero .h-proof {
+  margin-top: 26px;
+}
+
+/* Lead project: a tour of the real product. */
+.h-lead {
+  padding: clamp(20px, 2.8vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--surface);
+}
+.h-lead-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 16px 40px;
+  margin-bottom: clamp(20px, 2.4vw, 32px);
+}
+.h-lead h3 {
+  font-size: clamp(24px, 2.7vw, 36px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  max-width: 20ch;
+}
+.h-lead-head p {
+  margin-top: 12px;
+  max-width: 58ch;
+  color: var(--muted);
+}
+.tour {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
+  gap: clamp(20px, 2.4vw, 32px);
+  align-items: stretch;
+}
+.tour-tabs {
+  display: grid;
+  gap: 6px;
+  align-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.tour-tab {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.25s var(--ease);
+}
+.tour-tab input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.tour-label {
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+.tour-text {
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.tour-tab:hover {
+  background: color-mix(in srgb, var(--raised) 55%, transparent);
+}
+.tour-tab:has(:checked) {
+  background: var(--raised);
+}
+.tour-tab:has(:checked) .tour-label {
+  color: var(--orange);
+}
+.tour-tab:has(:focus-visible) {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+.tour-stage {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9.4;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--raised);
+}
+.tour-stage > img,
+.tour-stage > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+.tour:has(.tour-tab:nth-of-type(1) :checked) .tour-stage > :nth-child(1),
+.tour:has(.tour-tab:nth-of-type(2) :checked) .tour-stage > :nth-child(2),
+.tour:has(.tour-tab:nth-of-type(3) :checked) .tour-stage > :nth-child(3),
+.tour:has(.tour-tab:nth-of-type(4) :checked) .tour-stage > :nth-child(4) {
+  opacity: 1;
+}
+.tour-note {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgb(28 25 23 / 82%);
+  color: #fff;
+  font-size: 12.5px;
+  line-height: 1.2;
+}
+
+/* The two other projects. */
+.h-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  margin-top: clamp(16px, 2vw, 24px);
+}
+.h-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 1.8vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  transition:
+    border-color 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+.h-card:hover {
+  border-color: var(--dot);
+  box-shadow: 0 16px 36px -20px rgb(28 25 23 / 25%);
+}
+.h-card-fig {
+  display: grid;
+  min-height: 220px;
+}
+.h-card-fig .frame {
+  height: 100%;
+  border: 0;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--raised) 45%, var(--surface));
+  box-shadow: none;
+}
+.h-card-fig .frame-body,
+.h-card-fig .dpanel {
+  height: 100%;
+}
+.h-card-fig .dpanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.h-card-fig .frame-bar {
+  display: none;
+}
+.h-card-fig .fs-ticks {
+  background: var(--surface);
+}
+.h-card h3 {
+  margin: 20px 0 8px;
+  font-size: clamp(21px, 2vw, 26px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+.h-card > p {
+  color: var(--muted);
+  max-width: 52ch;
+}
+.h-card .h-read {
+  margin-top: auto;
+  padding-top: 16px;
+}
+.h-cover {
+  text-decoration: none;
+}
+.h-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.h-card:has(.h-cover:focus-visible) {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+.h-cover:focus-visible {
+  outline: none;
+}
+
+/* Demos. */
+.h-demos {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(16px, 2vw, 24px);
+}
+.h-oss {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 2.4vw, 32px);
+  border-radius: 24px;
+  background: var(--text);
+  color: #faf8f4;
+}
+.h-oss h3 {
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+.h-oss > p {
+  margin-top: 10px;
+  color: #cfc8bd;
+}
+.race {
+  margin: auto 0;
+  padding: 24px 0 14px;
+}
+.race-l {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  color: #cfc8bd;
+}
+.race-l b {
+  color: #faf8f4;
+  font-variant-numeric: tabular-nums;
+}
+.race-bar {
+  display: block;
+  height: 12px;
+  margin: 6px 0 16px;
+  border-radius: 6px;
+  background: #78716c;
+}
+.race-new {
+  width: 7.32%;
+  background: #fb923c;
+}
+.home .h-src {
+  margin: 0 0 20px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.h-oss-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.home .h-oss .btn {
+  border-color: #78716c;
+  background: transparent;
+  color: #faf8f4;
+}
+.home .h-oss .btn.primary {
+  border-color: #faf8f4;
+  background: #faf8f4;
+  color: var(--text);
+}
+.h-oss :focus-visible {
+  outline-color: #fb923c;
+}
+.h-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin-top: 16px;
+  padding: 0;
+  list-style: none;
+}
+.h-more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+.h-more a:hover {
+  color: var(--orange);
+}
+
+/* Quotes: set as text, not boxed. */
+.h-quotes {
+  padding: 0 0 clamp(48px, 5vw, 72px);
+}
+.h-quotes .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 32px clamp(40px, 6vw, 88px);
+}
+.h-quotes p {
+  font-size: clamp(19px, 1.8vw, 23px);
+  font-weight: 600;
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.h-quotes blockquote {
+  margin: 0;
+}
+.h-quotes figcaption {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Experience, with the smaller work and the practical questions beside it. */
+.h-xp {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 48px clamp(40px, 6vw, 88px);
+}
+.h-jobs {
+  padding: 0;
+  list-style: none;
+}
+.h-jobs li {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.h-when {
+  padding-top: 2px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.h-jobs h3 {
+  font-size: 19px;
+  line-height: 1.3;
+}
+.h-jobs div > p {
+  margin-top: 4px;
+  font-size: 16px;
+  color: var(--muted);
+}
+.home .h-jobs .h-co {
+  color: var(--body-ink);
+}
+.h-about h3 {
+  font-size: 19px;
+  margin: 0 0 14px;
+}
+.h-about dl {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+.h-about dt {
+  font-weight: 700;
+  font-size: 16px;
+}
+.h-about dd,
+.h-about > p {
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.h-about .faqs {
+  margin-top: 14px;
+}
+
+.home .contact-band {
+  margin-top: 0;
+}
+.h-ai {
+  padding: clamp(36px, 4vw, 56px) 0;
+  background: var(--raised);
+}
+.h-ai .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 24px clamp(40px, 6vw, 88px);
+}
+.h-ai h2 {
+  margin: 0;
+}
+.h-ai ul {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+.h-ai li {
+  color: var(--body-ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The bars fill in the time they stand for: 2,196 ms and 161 ms. */
+  .mo .race-bar {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .mo .race.play .race-old {
+    transform: none;
+    transition: transform 2.196s linear;
+  }
+  .mo .race.play .race-new {
+    transform: none;
+    transition: transform 0.161s linear;
+  }
+}
+
+@media (max-width: 900px) {
+  .h-lead-head,
+  .tour,
+  .h-two,
+  .h-demos,
+  .h-quotes .wrap,
+  .h-xp,
+  .h-ai .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tour-stage {
+    order: -1;
+  }
+  .tour-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 641px) {
+  .h-also > summary {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .home .h-sec {
+    padding: 40px 0;
+  }
+  .home .h-first {
+    padding-top: 8px;
+  }
+  .home .h-sec h2 {
+    margin-bottom: 18px;
+  }
+  .h-xp {
+    gap: 24px;
+  }
+  .home .h-job-t,
+  .h-also > h3,
+  .h-card-fig .src {
+    display: none;
+  }
+  .h-also {
+    margin-bottom: 24px;
+  }
+  .h-also dl {
+    margin: 8px 0 0;
+  }
+  .race {
+    padding: 14px 0 0;
+  }
+  .h-quotes {
+    padding-bottom: 40px;
+  }
+  .h-quotes .wrap {
+    gap: 24px;
+  }
+  .h-quotes p {
+    font-size: 18px;
+  }
+  .h-lead {
+    padding: 16px;
+    border-radius: 22px;
+  }
+  .tour-stage {
+    aspect-ratio: 4 / 3.1;
+  }
+  .tour-stage > img,
+  .tour-stage > video {
+    object-position: left top;
+  }
+  .tour-tab {
+    min-height: 48px;
+    align-content: center;
+    padding: 10px 12px;
+  }
+  .tour-label {
+    font-size: 15px;
+  }
+  .tour-text {
+    display: none;
+  }
+  .h-card-fig {
+    min-height: 0;
+  }
+  .h-jobs li {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px 0;
+  }
+}
+@media print {
+  .tour-tabs {
+    display: none;
+  }
+}

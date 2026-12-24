@@ -1,5 +1,5 @@
 import { editors } from '../content/cases'
-import { CaseLayout, Chart, Engineers, Figure, Highlights, RoleList, Section } from '../components/Case'
+import { CaseLayout, Chart, Engineers, Section } from '../components/Case'
 
 export function Editors() {
   return (
@@ -46,126 +46,76 @@ export function Editors() {
         </Chart>
       }
     >
-      <Section title="In one line">
-        <p className="lede">
-          I took large-diagram editing in a production editor from under 10 to 40–56 fps, measured with React Scan, and
-          shipped its major library upgrade across three codebases in one release.
-        </p>
-      </Section>
-
-      <Section title="My role">
-        <RoleList
-          rows={[
-            [
-              'Title',
-              "Senior Full Stack Developer at DeltaLabs, May 2023 to present, full-time. I was the platform's lead earlier, and I still review frontend and backend pull requests.",
-            ],
-            ['Team', 'a core team of 6–10 engineers.'],
-            ['Oct 2025 to May 2026', 'I was reviewer and lead over the editor area.'],
-            [
-              'Mine',
-              "the fps changes: memoised node parts across all 17 node types, narrowed selectors and isolated alignment guides; the upgrade plan and the upgrade; 10+ of the editor's 17 custom React Flow node types, built and extended; connectors, alignment guides and drawing tools; 17 refactors that split up the editor; a version-restore fix; link-based access and a search-leak fix.",
-            ],
-            [
-              'Shared',
-              "the editor's per-node state, debounced drag and lazy loading, which I worked on; undo/redo, which I directed and reviewed (a developer I supervised built it); version history and PDF export, which I extended.",
-            ],
-            ['Not mine', "the editor's original design (it pre-dated me) and the platform's multi-tenant API."],
-          ]}
-        />
-      </Section>
-
       <Section title="The problem">
         <p>
-          The platform turns medical guidelines into visual decision support. Authors build pathways in the editor, and
-          clinicians read them in the web app, through share links and in a read-only viewer inside the hospital EHR
-          (Epic).
-        </p>
-        <p>
-          Two things were in the way. Editing large diagrams dropped below 10 fps. And the diagram library had a
-          breaking major release that the app, the shared component library and the EHR viewer all depended on.
+          Clinical teams draw care pathways in this editor, and clinicians read them in the web app and inside the
+          hospital record system (Epic). Editing a large diagram dropped below 10 frames per second. And the diagram
+          library had a breaking new version that three codebases depended on.
         </p>
       </Section>
 
       <Section title="What I did">
         <ul>
           <li>
-            <strong>The upgrade.</strong> I planned it, moved about 200 files to immutable state updates and new types,
-            and prepared all three codebases together. All three released on the same day (late 2024). I fixed the
-            viewer follow-ups after.
+            <strong>Speed.</strong> I profiled with React Scan and found that selecting or dragging one shape redrew the
+            whole diagram. I narrowed what each part listens to, memoised all 17 node types and moved the alignment
+            guides out of the main render.
           </li>
           <li>
-            <strong>Speed.</strong> I profiled with React Scan. I memoised all 17 node types, narrowed selectors and
-            isolated the alignment guides, and worked on the editor's per-node state, debounced drag and lazy loading.
+            <strong>The upgrade.</strong> I planned it, moved about 200 files, and released the app, the shared library
+            and the hospital viewer together.
           </li>
           <li>
-            <strong>Editor features.</strong> I built and extended 10+ of the editor's 17 custom React Flow node types.
-            I built editable connectors that became the editor's default connector, then right-angle and floating
-            connectors. I added freehand drawing, layers and rotation for line shapes, and rebuilt the alignment guides.
+            <strong>Features.</strong> Editable connectors that became the default, freehand drawing, rebuilt alignment
+            guides, and 10+ of the editor's node types built and extended.
           </li>
           <li>
-            <strong>Clean-up.</strong> I split the largest editor components into containers, hooks and small views in
-            17 refactors that kept behaviour the same (Feb–May 2026). A colleague is co-credited on three.
-          </li>
-          <li>
-            <strong>Fixes and access.</strong> I fixed restoring old versions (May 2026). I designed and built sharing
-            by link (a diagram opens for anyone with the link, private content stays hidden), shipped across four
-            codebases in five days, and closed a search leak that showed other organisations' content.
-          </li>
-          <li>
-            <strong>Accessibility.</strong> I did an accessibility and keyboard pass on the editor.
+            <strong>Sharing by link.</strong> Designed, built and shipped across four codebases in five days.
           </li>
         </ul>
       </Section>
 
       <Section title="The judgment call">
         <p>
-          I chose the upgrade style by how far a break would spread. The library's types run through all three
-          codebases, so a gradual move would have left them out of step. One coordinated release was the safer cut.
+          The library's types run through all three codebases, so a gradual move would have left them out of step. One
+          coordinated release was the safer cut.
         </p>
-        <p>For speed, I removed the causes of re-renders instead of tuning nodes one by one.</p>
       </Section>
 
-      <Section title="What changed">
-        <ul>
-          <li>
-            Large-diagram editing went from under 10 fps to 40–56 fps on the same diagrams, measured with React Scan on
-            the production editor.
-          </li>
-          <li>Three codebases moved to React Flow 12 in one release, with no long freeze.</li>
-          <li>500+ merged PRs I contributed to on this platform, 350+ of them my own, across four codebases.</li>
-          <li>
-            <strong>Platform scale (the platform's figures, not my results):</strong> 1M+ patient lives, 30–45 physician
-            organisations, about 760k lines of code, 450+ database tables, 1,000+ releases.
-          </li>
-        </ul>
+      <Section title="My role">
         <p>
-          <a href="/playground/">
-            Try the demos <span aria-hidden="true">→</span>
-          </a>
+          At DeltaLabs since May 2023, now Senior Full Stack Developer. I led the platform earlier, then was reviewer
+          and lead over the editor from October 2025 to May 2026. A developer I supervised built undo/redo; I directed
+          and reviewed it.
         </p>
       </Section>
 
       <Section title="What I'd do differently">
-        <p>I'd save the React Scan recordings before and after as a repeatable check.</p>
+        <p>I'd save the React Scan recordings from before and after as a repeatable check.</p>
       </Section>
 
-      <Highlights
-        items={[
-          [
-            'Narrow selectors, memoised nodes',
-            'Narrowed Zustand store selectors so a selection or a drag no longer re-renders the whole diagram, and memoised node parts across all 17 node types.',
-          ],
-          [
-            'Viewport-only alignment guides',
-            'Rebuilt on a sorted per-axis index that only scans nodes inside the viewport, in their own component, out of the main render path.',
-          ],
-          [
-            'One cut-over for three codebases',
-            "The app, the shared library and the EHR viewer share the library's types, so about 200 files moved to immutable updates and new types, and all three released together.",
-          ],
-        ]}
-      />
+      <Section title="Try the same patterns">
+        <p>
+          The client's editor is private. The same patterns run in my open-source canvas:{' '}
+          <a href="https://live-canvas-web.onrender.com">open the live canvas</a> or{' '}
+          <a href="https://github.com/Nawfaldev19/realtime-reactflow-canvas">read the code</a>.
+        </p>
+        <ul className="oss-stats" aria-label="The open-source demo's measured numbers">
+          <li>
+            <strong>2,196 → 161 ms</strong> to open a 2,000-node diagram
+          </li>
+          <li>
+            <strong>92.4 → 6.5 ms</strong> median drag handling
+          </li>
+          <li>
+            <strong>1 operation</strong> per drag instead of 89, by batching
+          </li>
+        </ul>
+        <p className="note">
+          Measured on the open-source canvas: median of 3 runs on one laptop, in headless Chromium.
+        </p>
+      </Section>
+
       <Engineers>
         <p>
           <strong>Codebases.</strong> A Rails + GraphQL API, the main React + TypeScript app with the React Flow editor,
@@ -222,7 +172,7 @@ export function Editors() {
           <strong>Editor decomposition.</strong> 17 behaviour-preserving refactors into containers, hooks and small
           views: page settings, search drawer, menus, left drawer, media modals, connector options, share menu, footer
           attachments, node sections and node text. The largest split a roughly 760-line viewer into filter, result and
-          table views, with data loading moved into a hook.
+          table views, with data loading moved into a hook. A colleague is co-credited on three of the 17.
         </p>
         <p>
           <strong>Link-based access.</strong> One access rule, checked by each GraphQL resolver that serves diagram
@@ -244,56 +194,18 @@ export function Editors() {
           <strong>Accessibility.</strong> My keyboard and ARIA pass on the editor, alongside contrast, focus and
           target-size fixes from a customer accessibility audit.
         </p>
+        <p>
+          <strong>Who did what.</strong> I was the platform's lead earlier, then reviewer and lead over the editor from
+          Oct 2025 to May 2026, in a core team of 6–10 engineers. The editor's original design pre-dated me, and the
+          multi-tenant API isn't mine. 500+ merged PRs I contributed to, 350+ of them my own, across four codebases.
+        </p>
+        <p>
+          <strong>Platform scale (the platform's figures, not my results).</strong> 1M+ patient lives, 30–45 physician
+          organisations, about 760k lines of code, 450+ database tables, 1,000+ releases.
+        </p>
       </Engineers>
 
-      <Section title="The same skill on canvas: the Tixters seat map">
-        <p>
-          On Tixters, a live ticketing platform built as a side project with a small team, I built the venue seat-map
-          editor on a Konva canvas. It went through three generations (grid, SVG, then canvas with level of detail that
-          draws seat detail only when you zoom in) and became the shared package behind the admin builder, organiser
-          seating and the buyer seat picker. I stress-tested it with a 5,760-seat venue, and the map model has 40 unit
-          tests. The full story is on <a href="/work/tixters/">the Tixters page</a>.
-        </p>
-        <Figure
-          name="04-venue-builder-konva"
-          alt="The Konva venue builder, showing a seated venue layout being edited."
-        >
-          The Tixters venue builder. Demo data.
-        </Figure>
-      </Section>
-
-      <Section title="Public code">
-        <p>
-          The same React Flow patterns in an open-source project you can read and run:{' '}
-          <a href="https://github.com/Nawfaldev19/realtime-reactflow-canvas">realtime-reactflow-canvas</a>, several
-          people editing one diagram at once (React Flow, TypeScript, Rails, Action Cable), with tests and a{' '}
-          <a href="https://live-canvas-web.onrender.com">live demo</a>.
-        </p>
-        <ul className="oss-stats" aria-label="The open-source demo's measured numbers">
-          <li>
-            <strong>2,195.6 → 160.6 ms</strong> to open a 2,000-node diagram
-          </li>
-          <li>
-            <strong>92.4 → 6.5 ms</strong> median drag handling
-          </li>
-          <li>
-            <strong>1 operation</strong> per drag instead of 89, by batching
-          </li>
-        </ul>
-        <p className="note">
-          These are the open-source demo's numbers, not the client editor's: median of 3 runs on one laptop, in headless
-          Chromium.
-        </p>
-      </Section>
-
-      <Section title="Confidentiality note">
-        <p className="note">
-          This work belongs to a client of DeltaLabs, so the client, product and data stay private, and there are no
-          screenshots of that platform. The venue builder image is from Tixters, with demo data. Platform figures
-          describe the platform, not my results. The open-source demos linked from this site are separate clean-room
-          projects that show the same patterns.
-        </p>
-      </Section>
+      <p className="note">Client work: the client, product and data stay private, so there are no screenshots.</p>
     </CaseLayout>
   )
 }

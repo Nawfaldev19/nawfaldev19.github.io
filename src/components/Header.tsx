@@ -14,9 +14,9 @@ import {
 
 const SHEET_ICONS: Record<string, ReactNode> = {
   Work: <IconWork />,
-  Experience: <IconLayers />,
+  Demos: <IconLayers />,
+  Experience: <IconUser />,
   'How I work': <IconSpark />,
-  About: <IconUser />,
   Playground: <IconPlay />,
   CV: <IconFile />,
 }
@@ -25,7 +25,7 @@ const isPage = (href: string) => !href.includes('#')
 
 /** `current` marks the matching page link (CV, Playground) with aria-current="page". */
 export function Header({ current }: { current?: string }) {
-  const sheet = [...NAV.slice(0, 2), NAV_MORE[0], NAV[2], NAV_MORE[1], NAV[3]]
+  const sheet = [...NAV.slice(0, 3), ...NAV_MORE, NAV[3]]
   return (
     <header className="site-head">
       <div className="nav-shell">

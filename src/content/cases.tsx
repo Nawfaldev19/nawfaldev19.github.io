@@ -32,7 +32,7 @@ export const tixters: CaseCard = {
   role: 'Shaped and specified the product, and built most of the staff-facing apps, as lead frontend and product engineer',
   number: (
     <>
-      <strong>86%</strong> of the organiser app's code is mine, counted line by line
+      <strong>Live</strong> with real organisers, on a seat map stress-tested at 5,760 seats
     </>
   ),
   tags: ['Product design', 'React + Vite', 'Konva canvas', 'Rails GraphQL'],
@@ -98,7 +98,7 @@ export const editors: CaseCard = {
     'Clinical teams build care pathways as diagrams in this editor. Large diagrams ran below 10 fps, and a breaking major version of the diagram library touched the app, a shared library and a viewer inside the hospital EHR at once.',
   did: [
     'Took large-diagram editing from under 10 to 40–56 fps, measured with React Scan.',
-    'Planned and shipped the React Flow 11→12 upgrade: about 200 files, released in all three codebases on the same day.',
+    'Planned and shipped the React Flow 11→12 upgrade: about 200 files, released in all three codebases together.',
     "Built and extended 10+ of the editor's 17 custom React Flow node types, plus connectors, alignment guides and drawing tools.",
   ],
   judgment:

@@ -13,8 +13,8 @@ export const OG_IMAGE = '/og.png'
 /** Main navigation, shared by the prerendered pages and the playground. */
 export const NAV = [
   ['/#work', 'Work'],
+  ['/#demos', 'Demos'],
   ['/#experience', 'Experience'],
-  ['/#about', 'About'],
   ['/cv/', 'CV'],
 ] as const
 

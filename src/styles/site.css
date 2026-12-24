@@ -1,3 +1,4 @@
+@import "./home.css";
 /* Self-hosted variable fonts, latin subset only (from the @fontsource-variable packages). */
 @font-face {
   font-family: "Manrope";
@@ -4644,6 +4645,12 @@ main > .band .sec-n,
 }
 .story-step h3 {
   margin-top: 0;
+  margin-bottom: 10px;
+}
+.prose > .case-sec:not(.story),
+.prose > .eng,
+.prose > .note {
+  max-width: 760px;
 }
 .step-media {
   margin-top: 18px;
@@ -4769,7 +4776,7 @@ main > .band .sec-n,
     grid-row: 1;
   }
   .story.js .story-step {
-    min-height: 78vh;
+    min-height: 54vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -4778,12 +4785,10 @@ main > .band .sec-n,
     transition: opacity 0.5s var(--ease);
   }
   .story.js .story-step:first-child {
-    min-height: 60vh;
-    justify-content: flex-start;
-    padding-top: 12vh;
+    min-height: 50vh;
   }
   .story.js .story-step:last-child {
-    min-height: 70vh;
+    min-height: 50vh;
   }
   /* Rail: sticky list of step names with a moving dot. */
   .story.js .story-rail {
@@ -4828,9 +4833,9 @@ main > .band .sec-n,
   .story.js .story-ribbon {
     display: block;
     position: absolute;
-    left: -36px;
+    left: -48px;
     top: 0;
-    width: 150px;
+    width: 36px;
     height: 100%;
     z-index: 0;
     pointer-events: none;
@@ -5239,4 +5244,8 @@ main > .band .sec-n,
   height: 100%;
   object-fit: cover;
   object-position: top;
+}
+
+.prose .case-sec .quotes {
+  grid-template-columns: minmax(0, 1fr);
 }
