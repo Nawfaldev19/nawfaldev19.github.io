@@ -1,10 +1,21 @@
 import { reportPerformance } from '../content/cases'
-import { CaseLayout, Chart, Engineers, Section } from '../components/Case'
+import { Call, CaseLayout, Chart, Engineers, Moves, Pair, Section } from '../components/Case'
 
 export function ReportPerformance() {
   return (
     <CaseLayout
       c={reportPerformance}
+      title={
+        <>
+          A finance report about <em>11× faster</em>
+        </>
+      }
+      stats={[
+        ['7', 'slow reports, all shipped'],
+        ['Under 2', 'weeks of work'],
+        ['2', 'regressions caught before commit'],
+        ['10', 'database indexes added'],
+      ]}
       hero={
         <Chart
           label="Database queries per report load, before and after. Finance report: 12,000+ before, about 9 after. Payment report: 5,000+ before, about 14 after. Sales report: 469 before, 2 after."
@@ -54,47 +65,44 @@ export function ReportPerformance() {
         </p>
       </Section>
 
-      <Section title="What I did">
-        <ul>
-          <li>
-            <strong>Measured first.</strong> I grouped the SQL log by the shape of each statement. Eight shapes repeated
-            once per row. Those were the slow parts.
-          </li>
-          <li>
-            <strong>Fixed each report for its own case.</strong> The finance report loads related records up front. The
-            payment report computes its fields in SQL. I added 10 indexes behind them.
-          </li>
-          <li>
-            <strong>Compared the output.</strong> I saved report data before and after each change and compared the two.
-            For five of the seven reports, that was against the original code.
-          </li>
-        </ul>
-        <p>All 7 reports shipped, in under two weeks of work.</p>
-      </Section>
+      <Moves
+        title="What I did"
+        items={[
+          [
+            'Measured first.',
+            'I grouped the SQL log by the shape of each statement. Eight shapes repeated once per row. Those were the slow parts.',
+          ],
+          [
+            'Fixed each report for its own case.',
+            'The finance report loads related records up front. The payment report computes its fields in SQL. I added 10 indexes across the reports.',
+          ],
+          [
+            'Compared the output.',
+            'I compared report data before and after. For five of the seven reports, that was against the original code.',
+          ],
+        ]}
+      />
 
-      <Section title="The judgment call">
+      <Call says="One hard rule: the output must not change by a single value.">
         <p>
-          One hard rule: the output must not change by a single value. Once, I committed a change after only reading the
-          code. The data matched when I checked it afterwards, but from then on the comparison came before every commit.
+          On the first two reports, comparing the data caught 2 regressions that reading the code had missed: a nested
+          object that disappeared, and dates in the wrong time zone. Both were fixed before commit.
         </p>
-        <p>
-          It caught 2 regressions that reading the code had missed: a nested object that disappeared, and dates in the
-          wrong time zone. Both were fixed before commit.
-        </p>
-      </Section>
+        <p>For the other five, I compared the data after the commit, and it matched.</p>
+      </Call>
 
-      <Section title="My role">
-        <p>
-          Senior Full Stack Developer at DeltaLabs, one of two developers. I planned each change, directed an AI agent
-          (Cursor) that wrote most of the code, reviewed every diff, tested it, and own the bugs.
-        </p>
-      </Section>
-
-      <Section title="What I'd do differently">
-        <p>
-          I'd turn the before and after captures into automated tests, so the next person gets the same check for free.
-        </p>
-      </Section>
+      <Pair
+        items={[
+          [
+            'My role',
+            'Senior Full Stack Developer at DeltaLabs, one of two developers. I planned each change, directed an AI agent (Cursor) that wrote most of the code, reviewed every diff, tested it, and own the bugs.',
+          ],
+          [
+            "What I'd do differently",
+            "I'd turn the before and after captures into automated tests, so the next person gets the same check for free.",
+          ],
+        ]}
+      />
 
       <Engineers>
         <ul>

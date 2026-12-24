@@ -139,13 +139,12 @@ function glowFollow() {
 function storyRibbon() {
   const stories = document.querySelectorAll<HTMLElement>('.story .story-grid')
   if (!stories.length) return
-  document.documentElement.classList.add('ribbon-live')
   stories.forEach((story) => {
-    const path = story.querySelector<SVGPathElement>('.ribbon')
-    if (!path) return
+    const reveal = story.querySelector<SVGRectElement>('.story-ribbon clipPath rect')
+    if (!reveal) return
     scroll(
       (p: number) => {
-        path.style.strokeDashoffset = String(1 - p)
+        reveal.setAttribute('height', String(1020 * p))
       },
       { target: story, offset: ['start 70%', 'end 70%'] },
     )

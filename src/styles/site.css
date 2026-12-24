@@ -1,4 +1,5 @@
 @import "./home.css";
+@import "./pages.css";
 /* Self-hosted variable fonts, latin subset only (from the @fontsource-variable packages). */
 @font-face {
   font-family: "Manrope";
@@ -4859,11 +4860,6 @@ main > .band .sec-n,
   .ribbon {
     stroke: var(--orange);
     opacity: 0.55;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
-  }
-  .ribbon-live .ribbon {
-    stroke-dashoffset: 1;
   }
   .story.js .story-steps {
     position: relative;

@@ -12,14 +12,12 @@ import { Cv } from './pages/Cv'
 import { NotFound } from './pages/NotFound'
 import { JOB_TITLE, LINKS, NAME, abs } from './site'
 
-export type RenderContext = { cvBody?: string }
-
 export type Route = {
   meta: PageMeta
   /** Output file relative to dist/. */
   file: string
   inSitemap: boolean
-  page: (ctx: RenderContext) => ReactElement
+  page: () => ReactElement
 }
 
 const personLd = {
@@ -65,22 +63,27 @@ export const routes: Route[] = [
     },
     file: 'cv/index.html',
     inSitemap: true,
-    page: (ctx) => <Cv body={ctx.cvBody} />,
+    page: () => <Cv />,
   },
   {
-    meta: { title: `Page not found · ${NAME}`, description: 'This page does not exist.', path: '/404.html', noindex: true },
+    meta: {
+      title: `Page not found · ${NAME}`,
+      description: 'This page does not exist.',
+      path: '/404.html',
+      noindex: true,
+    },
     file: '404.html',
     inSitemap: false,
     page: () => <NotFound />,
   },
 ]
 
-export function render(route: Route, assets: Assets, ctx: RenderContext = {}): string {
+export function render(route: Route, assets: Assets): string {
   return (
     '<!doctype html>' +
     renderToStaticMarkup(
       <Document meta={route.meta} assets={assets}>
-        {route.page(ctx)}
+        {route.page()}
       </Document>,
     )
   )

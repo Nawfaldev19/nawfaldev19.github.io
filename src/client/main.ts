@@ -147,7 +147,8 @@ function setupSeatMap() {
 /** Home: the waves behind the lead project and the closing section. They stay still for reduced motion. */
 function setupWaves() {
   const boxes = document.querySelectorAll<HTMLElement>('[data-waves]')
-  if (!boxes.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  if (!boxes.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches)
+    return
   const io = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
@@ -300,12 +301,6 @@ function setupStory() {
       { rootMargin: '-45% 0px -55% 0px' },
     )
     steps.forEach((s) => io.observe(s))
-    if (story.classList.contains('story')) {
-      // Hide the sticky case summary while the wide story is on screen.
-      new IntersectionObserver(([e]) => document.documentElement.classList.toggle('story-on', e.isIntersecting), {
-        rootMargin: '-30% 0px -30% 0px',
-      }).observe(story.querySelector('.story-grid') ?? story)
-    }
   })
 }
 

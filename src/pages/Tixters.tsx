@@ -1,5 +1,6 @@
 import { tixters } from '../content/cases'
-import { CaseLayout, Engineers, Figure, Section } from '../components/Case'
+import { CaseLayout, Engineers, Pair, Section } from '../components/Case'
+import { ProductTour } from '../components/ProductTour'
 import { Quotes } from '../components/Quotes'
 import { CaseStory, StoryShot } from '../components/CaseStory'
 import { tixtersQuotes } from '../content/quotes'
@@ -8,14 +9,28 @@ export function Tixters() {
   return (
     <CaseLayout
       c={tixters}
+      live
+      eyebrow="Tixters · side project with a small team"
+      title={
+        <>
+          From idea to a <em>live</em> ticketing platform
+        </>
+      }
+      stats={[
+        ['86%', 'of the organiser app, by git blame'],
+        ['104', "of the project's 206 merged pull requests"],
+        ['3', 'generations of the seat-map engine'],
+        ['5,760', 'seats in the stress-test venue'],
+      ]}
       hero={
-        <Figure
-          name="01-organiser-dashboard"
-          alt="The organiser dashboard, showing a list of demo events with filters."
-          eager
-        >
-          The organiser dashboard, my redesign. Demo data.
-        </Figure>
+        <ProductTour>
+          <a className="h-lead-go" href="https://tixters.com">
+            Visit tixters.com
+            <span className="arr" aria-hidden="true">
+              →
+            </span>
+          </a>
+        </ProductTour>
       }
     >
       <Section title="The problem">
@@ -64,7 +79,7 @@ export function Tixters() {
             media: (
               <StoryShot
                 name="02-event-wizard-layout"
-                h={794}
+                h={629}
                 pill="Event wizard · seating step"
                 alt="The event wizard's seating step, with the layout locked because tickets are already sold."
               />
@@ -115,22 +130,22 @@ export function Tixters() {
         ]}
       />
 
-      <Section title="My role">
-        <p>
-          Lead frontend and product engineer on a small team, since June 2025. I built most of the organiser, door and
-          admin apps and the seat-map engine. Most of the backend, including the money handling, is a teammate's work.
-        </p>
-      </Section>
-
       <Section title="What the team says">
         <Quotes quotes={tixtersQuotes} />
       </Section>
 
-      <Section title="What I'd do differently">
-        <p>
-          I'd make the 5,760-seat stress test a saved benchmark from the start, so every release is measured against it.
-        </p>
-      </Section>
+      <Pair
+        items={[
+          [
+            'My role',
+            "Lead frontend and product engineer on a small team, since June 2025. I built most of the organiser, door and admin apps and the seat-map engine. Most of the backend, including the money handling, is a teammate's work.",
+          ],
+          [
+            "What I'd do differently",
+            "I'd make the 5,760-seat stress test a saved benchmark from the start, so every release is measured against it.",
+          ],
+        ]}
+      />
 
       <Engineers>
         <ul>

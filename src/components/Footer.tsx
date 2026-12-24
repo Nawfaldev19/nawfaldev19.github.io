@@ -13,7 +13,7 @@ export function Footer({ buildDate }: { buildDate: string }) {
               {label}
             </a>
           ))}
-          <a href={LINKS.cvPdf}>Download CV</a>
+          <a href={LINKS.cvPdf} download="Nawfal-Imran-CV.pdf">Download CV</a>
           <a href={LINKS.linkedin} rel="me">
             LinkedIn
           </a>

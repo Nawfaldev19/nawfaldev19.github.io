@@ -16,7 +16,7 @@ export type StoryStep = {
  */
 export function CaseStory({ id, title, steps }: { id: string; title: string; steps: StoryStep[] }) {
   return (
-    <section className="case-sec story" id={id} aria-labelledby={`${id}-h`} data-step="0">
+    <section className="story" id={id} aria-labelledby={`${id}-h`} data-step="0">
       <h2 id={`${id}-h`}>{title}</h2>
       <div className="story-grid">
         <ol className="story-rail" aria-hidden="true">
@@ -28,14 +28,16 @@ export function CaseStory({ id, title, steps }: { id: string; title: string; ste
           ))}
         </ol>
         <svg className="story-ribbon" viewBox="0 0 120 1000" preserveAspectRatio="none" aria-hidden="true">
+          <clipPath id={`${id}-clip`}>
+            <rect x="-60" y="-10" width="240" height="1020" />
+          </clipPath>
           <path
             className="ribbon-bg"
-            pathLength={1}
             d="M60 0 C 20 80, 100 120, 70 190 S 10 260, 40 300 S 110 330, 80 380 C 60 420, 20 430, 30 470 S 100 520, 64 590 C 40 640, 110 660, 90 720 S 20 780, 50 830 S 100 900, 60 1000"
           />
           <path
             className="ribbon"
-            pathLength={1}
+            clipPath={`url(#${id}-clip)`}
             d="M60 0 C 20 80, 100 120, 70 190 S 10 260, 40 300 S 110 330, 80 380 C 60 420, 20 430, 30 470 S 100 520, 64 590 C 40 640, 110 660, 90 720 S 20 780, 50 830 S 100 900, 60 1000"
           />
         </svg>

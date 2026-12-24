@@ -1,49 +1,31 @@
 import { editors } from '../content/cases'
-import { CaseLayout, Chart, Engineers, Section } from '../components/Case'
+import { Call, CaseLayout, Engineers, Moves, Pair, Section } from '../components/Case'
+import { LivePicture } from '../components/BeforeAfter'
 
 export function Editors() {
   return (
     <CaseLayout
       c={editors}
+      title={
+        <>
+          Large diagrams, from under 10 to <em>40–56 fps</em>
+        </>
+      }
+      lead="A production diagram editor, measured with React Scan when editing large diagrams."
+      stats={[
+        ['About 200', 'files moved in the library upgrade'],
+        ['3', 'codebases released together'],
+        ['10+', 'node types built and extended'],
+        ['5 days', 'to ship sharing by link across four codebases'],
+      ]}
       hero={
-        <Chart
-          legend={false}
-          label="Frames per second when editing large diagrams, measured with React Scan. Before: under 10. After: 40 to 56."
-          height={124}
-          caption="Frames per second on large diagrams, measured with React Scan. Before: under 10 fps (bar drawn to 10). After: 40–56 fps (the lighter segment is the range)."
-        >
-          <line className="grid" x1="0" x2="0" y1="18" y2="96" />
-          <text className="tick" x="0" y="116" textAnchor="start">
-            0
-          </text>
-          <line className="grid" x1="26.7%" x2="26.7%" y1="18" y2="96" />
-          <text className="tick" x="26.7%" y="116" textAnchor="middle">
-            20
-          </text>
-          <line className="grid" x1="53.3%" x2="53.3%" y1="18" y2="96" />
-          <text className="tick" x="53.3%" y="116" textAnchor="middle">
-            40
-          </text>
-          <line className="grid" x1="80.0%" x2="80.0%" y1="18" y2="96" />
-          <text className="tick" x="80.0%" y="116" textAnchor="middle">
-            60 fps
-          </text>
-          <text className="lab" x="0" y="14">
-            Before
-          </text>
-          <rect className="bar-b" x="0" y="22" width="13.3%" height="18" rx="2" />
-          <text x="13.3%" dx="8" y="35">
-            under 10
-          </text>
-          <text className="lab" x="0" y="64">
-            After
-          </text>
-          <rect className="bar-a" x="0" y="72" width="53.3%" height="18" rx="2" />
-          <rect className="bar-r" x="53.3%" y="72" width="21.3%" height="18" />
-          <text x="74.7%" dx="8" y="85">
-            40–56
-          </text>
-        </Chart>
+        <LivePicture
+          kind="shapes"
+          name="Diagram editor"
+          label="Frames per second"
+          before={{ value: 'under 10', note: 'Simplified: moving one shape redrew the whole diagram.' }}
+          after={{ value: '40–56', note: 'Simplified: the whole diagram no longer redraws.' }}
+        />
       }
     >
       <Section title="The problem">
@@ -54,45 +36,44 @@ export function Editors() {
         </p>
       </Section>
 
-      <Section title="What I did">
-        <ul>
-          <li>
-            <strong>Speed.</strong> I profiled with React Scan and found that selecting or dragging one shape redrew the
-            whole diagram. I narrowed what each part listens to, memoised all 17 node types and moved the alignment
-            guides out of the main render.
-          </li>
-          <li>
-            <strong>The upgrade.</strong> I planned it, moved about 200 files, and released the app, the shared library
-            and the hospital viewer together.
-          </li>
-          <li>
-            <strong>Features.</strong> Editable connectors that became the default, freehand drawing, rebuilt alignment
-            guides, and 10+ of the editor's node types built and extended.
-          </li>
-          <li>
-            <strong>Sharing by link.</strong> Designed, built and shipped across four codebases in five days.
-          </li>
-        </ul>
-      </Section>
+      <Moves
+        title="What I did"
+        items={[
+          [
+            'Speed.',
+            'I profiled with React Scan and found that selecting or dragging one shape redrew the whole diagram. I narrowed what each part listens to, memoised the shared parts of all 17 node types and moved the alignment guides out of the main render.',
+          ],
+          [
+            'The upgrade.',
+            'I planned it, moved about 200 files, and released the app, the shared library and the hospital viewer together.',
+          ],
+          [
+            'Features.',
+            "Editable connectors that became the default, freehand drawing, rebuilt alignment guides, and 10+ of the editor's node types built and extended.",
+          ],
+          [
+            'Sharing by link.',
+            'Designed, built and shipped across four codebases in five days, with access checked in each GraphQL resolver that serves diagram content.',
+          ],
+        ]}
+      />
 
-      <Section title="The judgment call">
-        <p>
-          The library's types run through all three codebases, so a gradual move would have left them out of step. One
-          coordinated release was the safer cut.
-        </p>
-      </Section>
+      <Call says="One coordinated release was the safer cut.">
+        <p>The library's types run through all three codebases, so a gradual move would have left them out of step.</p>
+      </Call>
 
-      <Section title="My role">
-        <p>
-          At DeltaLabs since May 2023, now Senior Full Stack Developer. I led the platform earlier, then was reviewer
-          and lead over the editor from October 2025 to May 2026. A developer I supervised built undo/redo; I directed
-          and reviewed it.
-        </p>
-      </Section>
-
-      <Section title="What I'd do differently">
-        <p>I'd save the React Scan recordings from before and after as a repeatable check.</p>
-      </Section>
+      <Pair
+        items={[
+          [
+            'My role',
+            'At DeltaLabs since May 2023, now Senior Full Stack Developer. I led the platform earlier, then was reviewer and lead over the editor from October 2025 to May 2026. A developer I supervised built undo/redo; I directed and reviewed it.',
+          ],
+          [
+            "What I'd do differently",
+            "I'd save the React Scan recordings from before and after as a repeatable check.",
+          ],
+        ]}
+      />
 
       <Section title="Try the same patterns">
         <p>

@@ -26,7 +26,7 @@ export function HeroCta() {
           →
         </span>
       </a>
-      <a className="btn" href={LINKS.cvPdf}>
+      <a className="btn" href={LINKS.cvPdf} download="Nawfal-Imran-CV.pdf">
         <IconFile size={16} />
         Download CV
       </a>
@@ -42,7 +42,7 @@ export function ContactCta() {
         Email me
       </a>
       <EmailCopy />
-      <a className="link" href={LINKS.cvPdf}>
+      <a className="link" href={LINKS.cvPdf} download="Nawfal-Imran-CV.pdf">
         Download CV
       </a>
       {PROFILES.map(([href, label]) => (
