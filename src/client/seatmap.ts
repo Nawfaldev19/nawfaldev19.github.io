@@ -36,7 +36,8 @@ export function startSeatMap(root: HTMLElement) {
   const freeEl = root.querySelector<HTMLElement>('[data-sm-free]')
   const ctx = canvas?.getContext('2d')
   const base = document.createElement('canvas')
-  const bctx = base.getContext('2d')
+  // Kept in main memory: thousands of tiny circles draw far faster there than as graphics-card commands.
+  const bctx = base.getContext('2d', { willReadFrequently: true })
   if (!box || !canvas || !ctx || !bctx || !look || !live) return
 
   const seats = buildSeats(COUNT)
@@ -108,8 +109,13 @@ export function startSeatMap(root: HTMLElement) {
   const showFree = () => {
     if (freeEl) freeEl.textContent = `${free().toLocaleString('en-US')} free`
   }
+  const touch = matchMedia('(hover: none)').matches
   const idle = () =>
-    held.size ? `${held.size} held · click a held seat to let it go` : 'Hover to look closer · click a free seat to hold it'
+    held.size
+      ? `${held.size} held · ${touch ? 'tap' : 'click'} a held seat to let it go`
+      : touch
+        ? 'Tap a seat to look closer · tap it again to hold it'
+        : 'Hover to look closer · click a free seat to hold it'
 
   function drawSeats(c: CanvasRenderingContext2D, list: Seat[], lift = 1) {
     for (const [fill, want, alpha] of [
@@ -119,11 +125,17 @@ export function startSeatMap(root: HTMLElement) {
       c.fillStyle = fill
       c.globalAlpha = alpha
       c.beginPath()
+      // Filled in small batches: one path with thousands of circles is many times slower to fill.
+      let n = 0
       for (const s of list) {
         if (sold[s.i] !== want || held.has(s.i)) continue
         const r = s.r * lift
         c.moveTo(s.x + r, s.y)
         c.arc(s.x, s.y, r, 0, Math.PI * 2)
+        if (++n % 64 === 0) {
+          c.fill()
+          c.beginPath()
+        }
       }
       c.fill()
     }
@@ -151,7 +163,7 @@ export function startSeatMap(root: HTMLElement) {
     c.fillText('STAGE', STAGE.x + STAGE.w / 2, STAGE.y + STAGE.h / 2)
   }
 
-  /** The whole map at page scale, cached; redrawn when the size, the reveal, a sale or a hold changes it. */
+  /** The whole map at page scale, cached; redrawn when the size, a sale or a hold changes it. */
   function paintBase() {
     bctx!.setTransform(dpr, 0, 0, dpr, 0, 0)
     bctx!.clearRect(0, 0, w, h)
@@ -159,9 +171,7 @@ export function startSeatMap(root: HTMLElement) {
     bctx!.scale(k, k)
     bctx!.translate(-ox, -oy)
     drawStage(bctx!, k)
-    const limit = (130 + reveal * 380) ** 2
-    const list = reveal >= 1 ? seats : seats.filter((s) => (s.x - CX) ** 2 + (s.y - CY) ** 2 < limit)
-    drawSeats(bctx!, list)
+    drawSeats(bctx!, seats)
     bctx!.restore()
   }
 
@@ -169,7 +179,15 @@ export function startSeatMap(root: HTMLElement) {
     raf = 0
     ctx!.setTransform(1, 0, 0, 1, 0, 0)
     ctx!.clearRect(0, 0, canvas!.width, canvas!.height)
-    ctx!.drawImage(base, 0, 0)
+    if (reveal < 1) {
+      // The sweep uncovers the finished picture through a growing circle; nothing is redrawn.
+      ctx!.save()
+      ctx!.beginPath()
+      ctx!.arc((CX - ox) * k * dpr, (CY - oy) * k * dpr, (130 + reveal * 380) * k * dpr, 0, Math.PI * 2)
+      ctx!.clip()
+      ctx!.drawImage(base, 0, 0)
+      ctx!.restore()
+    } else ctx!.drawImage(base, 0, 0)
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0)
     if (pulse) {
       const s = seats[pulse.i]
@@ -247,7 +265,12 @@ export function startSeatMap(root: HTMLElement) {
     cur = i
     const s = i >= 0 ? seats[i] : null
     const p = at ?? (s ? { x: (s.x - ox) * k, y: (s.y - oy) * k } : null)
-    lens = p ? { x: Math.max(LENS * 0.4, Math.min(w - LENS * 0.4, p.x)), y: Math.max(LENS * 0.4, Math.min(h - LENS * 0.4, p.y)) } : null
+    lens = p
+      ? {
+          x: Math.max(LENS * 0.4, Math.min(w - LENS * 0.4, p.x)),
+          y: Math.max(LENS * 0.4, Math.min(h - LENS * 0.4, p.y)),
+        }
+      : null
     look!.textContent = i >= 0 ? `${label(i)} · ${state(i)}` : idle()
     paint()
   }
@@ -358,7 +381,6 @@ export function startSeatMap(root: HTMLElement) {
     last = now
     if (reveal < 1) {
       reveal = Math.min(1, reveal + dt / 900)
-      paintBase()
       paint()
     } else if (auto) {
       autoT += dt / 2600

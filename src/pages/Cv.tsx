@@ -15,11 +15,20 @@ import { EMAIL, JOB_TITLE, LINKS, NAME, PROFILES } from '../site'
 
 const FILE = 'Nawfal-Imran-CV.pdf'
 
-function Lines({ lines }: { lines: Line[] }) {
+function Lines({ lines, phoneFrom, phoneOnly }: { lines: Line[]; phoneFrom?: number; phoneOnly?: number }) {
   return (
     <ul>
-      {lines.map(([lead, text]) => (
-        <li key={lead}>
+      {lines.map(([lead, text], i) => (
+        <li
+          key={lead}
+          className={
+            phoneFrom !== undefined && i >= phoneFrom
+              ? 'd-only'
+              : phoneOnly !== undefined && i < phoneOnly
+                ? 'm-only'
+                : undefined
+          }
+        >
           <strong>{lead}</strong> {text}
         </li>
       ))}
@@ -27,23 +36,29 @@ function Lines({ lines }: { lines: Line[] }) {
   )
 }
 
-/** One platform: the strongest lines open, the rest one click away. */
+/** One platform: the strongest lines open, the rest one click away. Phones show fewer lines, so the lines
+ * between the two counts are in the page twice (d-only, m-only) and only one copy ever shows. */
 function Platform({ block, job }: { block: Block; job: string }) {
-  const rest = block.lines.slice(block.open)
+  const { lines, open, openPhone } = block
+  const rest = lines.length - open
+  const restPhone = lines.length - openPhone
   return (
     <section className="cvp-block" aria-label={block.name || job}>
       {block.name ? <h4>{block.name}</h4> : null}
       {block.meta ? <p className="cvp-meta">{block.meta}</p> : null}
-      <Lines lines={block.lines.slice(0, block.open)} />
-      {rest.length ? (
-        <details>
+      <Lines lines={lines.slice(0, open)} phoneFrom={openPhone} />
+      {restPhone ? (
+        <details className={rest ? undefined : 'm-only'}>
           <summary>
             <span className="cvp-plus" aria-hidden="true"></span>
-            <span className="cvp-more">{rest.length} more</span>
+            <span className="cvp-more">
+              <span className="d-only">{rest}</span>
+              <span className="m-only">{restPhone}</span> more
+            </span>
             <span className="cvp-less">Show less</span>
             <span className="vh"> on {block.name || job}</span>
           </summary>
-          <Lines lines={rest} />
+          <Lines lines={lines.slice(openPhone)} phoneOnly={open - openPhone} />
         </details>
       ) : null}
       {block.study ? (

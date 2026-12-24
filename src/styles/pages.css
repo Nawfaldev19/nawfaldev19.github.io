@@ -634,6 +634,14 @@
 details[open] > summary .cvp-plus::after {
   transform: none;
 }
+/* An open list closes from its end, not from the middle. */
+.cvp-block details[open] {
+  display: flex;
+  flex-direction: column;
+}
+.cvp-block details[open] > summary {
+  order: 1;
+}
 .cvp-less,
 details[open] > summary .cvp-more {
   display: none;

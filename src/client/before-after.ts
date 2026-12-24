@@ -205,7 +205,7 @@ function shapes(canvas: HTMLCanvasElement, ctx: Ctx, still: boolean): Picture {
 
 export function startBeforeAfter(panel: HTMLElement, still: boolean) {
   const canvas = panel.querySelector('canvas')
-  const ctx = canvas?.getContext('2d')
+  const ctx = canvas?.getContext('2d', { willReadFrequently: panel.dataset.ba === 'queries' })
   const [before, after] = panel.querySelectorAll<HTMLInputElement>('.ba-tabs input')
   if (!canvas || !ctx || !before || !after) return
   const picture = (panel.dataset.ba === 'queries' ? queries : shapes)(canvas, ctx, still)

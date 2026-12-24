@@ -47,7 +47,17 @@ export function CaseLayout({
               <span aria-hidden="true">←</span> All work
             </a>
           </p>
-          <p className="pg-eyebrow">{eyebrow ?? `${c.context} · ${c.status}`}</p>
+          <p className="pg-eyebrow">
+            {eyebrow ?? (
+              <>
+                {c.context}
+                <span className="cs-status">
+                  <span> · </span>
+                  {c.status}
+                </span>
+              </>
+            )}
+          </p>
           <h1 id="case-h" style={{ viewTransitionName: `vt-title-${c.slug}` }}>
             {title}
           </h1>

@@ -8,7 +8,8 @@ export type Block = {
   name: string
   meta: string
   lines: Line[]
-  /** Lines shown before the fold on the web page. */ open: number
+  /** Lines shown before the fold on the web page, and on phones. */ open: number
+  openPhone: number
 }
 export type Job = {
   role: string
@@ -43,6 +44,7 @@ export const cvJobs: Job[] = [
         study: '/work/editors/',
         meta: '2023 – present · in production · 1M+ patient lives, 30–45 physician organisations, viewer embedded in Epic (platform figures)',
         open: 3,
+        openPhone: 2,
         lines: [
           [
             'Diagram speed.',
@@ -79,6 +81,7 @@ export const cvJobs: Job[] = [
         study: '/work/report-performance/',
         meta: 'Mar – May 2026 · shipped · AI-assisted (Cursor)',
         open: 2,
+        openPhone: 1,
         lines: [
           [
             'Report speed.',
@@ -94,6 +97,7 @@ export const cvJobs: Job[] = [
         name: 'Practice-management platform for clinics',
         meta: 'Jun 2026 – present · in production · full-stack developer',
         open: 2,
+        openPhone: 1,
         lines: [
           [
             'Digital consent, end to end.',
@@ -118,6 +122,7 @@ export const cvJobs: Job[] = [
         name: 'AI delivery workflow',
         meta: '2026 · designed and run by me',
         open: 2,
+        openPhone: 1,
         lines: [
           [
             'Six roles, three human gates.',
@@ -143,6 +148,7 @@ export const cvJobs: Job[] = [
         meta: '',
         study: '/work/tixters/',
         open: 3,
+        openPhone: 2,
         lines: [
           [
             'Product calls.',

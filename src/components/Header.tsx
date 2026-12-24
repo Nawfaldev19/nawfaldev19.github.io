@@ -58,7 +58,7 @@ export function Header({ current }: { current?: string }) {
           </a>
           <a className="btn primary head-cta" href={`mailto:${EMAIL}`}>
             <IconMail size={16} />
-            Email me
+            <span>Email me</span>
           </a>
           {/* Below 900px the links collapse into a sheet; it works without JS. */}
           <details className="mnav">

@@ -1,0 +1,641 @@
+/* Phones: up to 640. Tablets: 641 to 1000. Short laptops: 1001 and up, 800 tall or less.
+   Nothing here applies to a full desktop window. */
+
+/* ---------- Tablets: two columns wherever desktop has them, instead of a stretched phone page ---------- */
+@media (min-width: 641px) and (max-width: 1000px) {
+  .home .hero-top {
+    grid-template-columns: minmax(0, 1fr) clamp(250px, 36vw, 340px);
+    align-items: center;
+    column-gap: clamp(24px, 4vw, 44px);
+    min-height: 0;
+  }
+  .home .hero {
+    padding-top: 36px;
+  }
+  .home .h1-main {
+    font-size: clamp(44px, 7.2vw, 70px);
+  }
+  .home .h1-sub {
+    margin-top: 18px;
+    font-size: clamp(19px, 2.5vw, 24px);
+  }
+  .home .hero .hero-side {
+    justify-self: end;
+    width: 100%;
+    margin: 0;
+  }
+  .home .hero .hero-side .portrait {
+    width: 100%;
+    height: clamp(270px, 38vw, 370px);
+  }
+  .home .hero .portrait-ring img {
+    width: clamp(170px, 24vw, 236px);
+    height: clamp(170px, 24vw, 236px);
+  }
+  /* Badges sit on the card's edges, clear of the face. */
+  .home .hero .portrait {
+    align-items: end;
+    padding-bottom: 26px;
+  }
+  .home .float {
+    padding: 9px 13px;
+    font-size: 14px;
+  }
+  .home .float-tr {
+    top: -16px;
+    right: -8px;
+  }
+  .home .float-bl {
+    bottom: 14px;
+    left: -12px;
+  }
+  .home .float-bl strong {
+    font-size: 24px;
+  }
+  .home .facts-side {
+    margin-top: 14px;
+    padding: 14px 16px;
+  }
+  .home .hero .h-proof {
+    margin-top: 20px;
+  }
+
+  .h-lead,
+  .pg .pg-panel {
+    border-radius: 28px;
+  }
+  .h-quotes .wrap,
+  .h-xp {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .h-xp .h-jobs li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .h-ai .wrap {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+
+  .pg .pg-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+  }
+  .pg-stats > div:nth-child(n) {
+    padding: 0 14px;
+    border-left: 1px solid var(--line);
+  }
+  .pg-stats > div:first-child {
+    padding-left: 0;
+    border: 0;
+  }
+  .pg-stats dd {
+    font-size: clamp(23px, 3.2vw, 31px);
+  }
+  .pg-stats dt {
+    font-size: 14px;
+  }
+  .pg .pg-sec {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+    gap: 16px 28px;
+  }
+  .cs-moves ol,
+  .cs-moves ol[data-n='4'],
+  .cs-pair,
+  .cs-next ul,
+  .pg .quotes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cs-moves ol[data-n='3'] li:last-child {
+    grid-column: 1 / -1;
+  }
+  .cs-call {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: start;
+  }
+  .contact-band .cta-links {
+    flex-basis: 100%;
+  }
+  /* The quotes need the full width. */
+  .pg #what-the-team-says {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cvp .cvp-hero {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 28px;
+    min-height: 420px;
+    padding: 0 36px;
+  }
+  .cvp-id {
+    padding: 40px 0;
+  }
+  .cvp-id h1 {
+    font-size: clamp(46px, 8vw, 78px);
+  }
+  .cvp-sheet {
+    width: 100%;
+    height: calc(100% - 40px);
+    margin-top: 40px;
+  }
+  .cvp-skills > div {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+}
+@media (min-width: 641px) and (max-width: 1000px) {
+  .site-head .sheet {
+    left: auto;
+    width: 320px;
+  }
+  .pg .cvp-links {
+    column-gap: 14px;
+    font-size: 15px;
+  }
+  .cvp-links a:first-child {
+    margin-right: 40%;
+  }
+}
+/* Tixters steps: text beside its picture until the scroll story takes over at 1100. */
+@media (min-width: 641px) and (max-width: 1099px) {
+  .pg .story-step {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    column-gap: 32px;
+  }
+  .pg .story-step > * {
+    grid-column: 1;
+  }
+  .pg .story-step .step-media {
+    grid-area: 1 / 2 / span 5 / 3;
+    margin: 0;
+  }
+  .pg .story-step + .story-step {
+    margin-top: 48px;
+  }
+  .pg .story-step > .step-k {
+    align-self: end;
+  }
+}
+@media (min-width: 901px) and (max-width: 1000px) {
+  .frame-seat {
+    display: flex;
+    flex-direction: column;
+  }
+  .frame-seat .frame-body,
+  .frame-seat .smap {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+  .frame-seat .smap-stage {
+    display: grid;
+    flex: 1;
+    align-content: center;
+  }
+}
+/* The two project panels sit side by side as soon as each can hold its picture. */
+@media (min-width: 720px) and (max-width: 1000px) {
+  .h-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .h-two .ba {
+    padding: 28px 14px 18px;
+    border-radius: 28px;
+  }
+  .h-two .ba h3 {
+    font-size: clamp(24px, 3.3vw, 32px);
+  }
+  .h-two .ba-read {
+    flex-wrap: wrap;
+    gap: 2px 12px;
+  }
+  .h-two .ba-notes {
+    min-height: 3em;
+  }
+  .h-two .ba-bar {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  .home .hero {
+    padding-top: 24px;
+  }
+  .home .h1-main {
+    font-size: clamp(42px, 13.2vw, 60px);
+  }
+  .home .h1-sub {
+    margin-top: 20px;
+    font-size: clamp(20px, 5.4vw, 23px);
+    line-height: 1.25;
+  }
+  .hero .cta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+  }
+  .hero .cta .btn {
+    justify-content: center;
+    min-height: 50px;
+    padding: 0 10px;
+    border-radius: 14px;
+    white-space: nowrap;
+  }
+  .home .hero .hero-side {
+    align-self: stretch;
+    width: 100%;
+    margin: 28px 0 0;
+  }
+  .home .facts-side {
+    margin-top: 10px;
+  }
+  .home .hero .h-proof {
+    margin-top: 20px;
+  }
+  .home .hero .h-proof li {
+    font-size: 15.5px;
+  }
+
+  .home .h-sec {
+    padding: 48px 0;
+  }
+  .home .h-sec h2,
+  .h-ai h2 {
+    font-size: 34px;
+  }
+  .h-lead h3 {
+    font-size: clamp(38px, 11vw, 48px);
+  }
+  .ba h3 {
+    font-size: clamp(27px, 7.8vw, 34px);
+  }
+
+  /* Product screens: cropped to one readable part, since a whole desktop screen can't be read here. */
+  .tour-deck {
+    aspect-ratio: 1 / 0.92;
+  }
+  .tour-deck > img {
+    inset: 0 auto auto 0;
+    width: 250%;
+    max-width: none;
+    height: auto;
+    transform-origin: 25% 25%;
+  }
+  .tour-deck > :nth-child(1) {
+    top: -56%;
+    left: -18%;
+  }
+  .tour-deck > :nth-child(2) {
+    width: 212%;
+  }
+  .tour-deck > :nth-child(3) {
+    width: 205%;
+    left: -52.5%;
+  }
+  .tour-deck > :nth-child(4) {
+    top: -44%;
+    left: -97%;
+  }
+  .story .step-media .story-shot .frame {
+    overflow: hidden;
+  }
+  .story .step-media .story-shot img {
+    width: 165%;
+    max-width: none;
+  }
+  .story .step-media .story-shot img[src*='venue'] {
+    width: 150%;
+    margin-left: -25%;
+  }
+  .story .step-media .story-shot img[src*='door'] {
+    margin-left: -9%;
+  }
+  .tour-tab,
+  .ba-tabs label {
+    min-height: 46px;
+  }
+  /* Two lines are always kept for the seat's name, so a tap never moves the page. */
+  .smap-look {
+    display: grid;
+    align-items: center;
+    min-height: 2.8em;
+  }
+  .smap-key {
+    flex-wrap: wrap;
+  }
+  .cs-status {
+    display: block;
+  }
+  .cs-status > span {
+    display: none;
+  }
+
+  .pg h1 {
+    letter-spacing: -0.04em;
+  }
+  .cs-hero h1 {
+    font-size: clamp(36px, 10.6vw, 48px);
+    line-height: 1.02;
+  }
+  .pg .story-step h3 {
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+  .story-step + .story-step {
+    margin-top: 52px;
+  }
+  .pg .story-step > p:not(.step-k),
+  .cs-pair p {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .lock-card {
+    padding: 20px 18px;
+  }
+  .pg .quotes {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .pg .swipe-hint {
+    display: none;
+  }
+  .cs-moves li {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+  .cs-moves h3 {
+    align-self: center;
+    margin: 0;
+  }
+  .cs-moves li p {
+    grid-column: 1 / -1;
+    margin-top: 10px;
+  }
+
+  .cvp .cvp-hero {
+    padding: 0 20px;
+  }
+  .cvp-cta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cvp-cta .btn {
+    justify-content: center;
+    min-height: 50px;
+    padding: 0 10px;
+    border-radius: 14px;
+  }
+  .cvp-links a {
+    min-height: 44px;
+  }
+  .cvp-sheet {
+    height: 220px;
+    margin-top: 16px;
+  }
+  /* Only the daily tools stay as chips; the rest reads as a line of text. */
+  .cvp-skills > div {
+    gap: 4px;
+  }
+  .cvp-skills > div:first-child {
+    gap: 10px;
+  }
+  .cvp-skills > div:not(:first-child) ul {
+    display: block;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .cvp-skills > div:not(:first-child) li {
+    display: inline;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .cvp-skills > div:not(:first-child) li:not(:last-child)::after {
+    content: ', ';
+  }
+
+  .contact-band .cta {
+    gap: 8px 22px;
+  }
+  .contact-band .cta .btn.primary {
+    justify-content: center;
+    width: 100%;
+    min-height: 52px;
+    border-radius: 14px;
+    font-size: 16px;
+  }
+  .site-foot .foot-links {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    gap: 0 24px;
+  }
+  .cta-links {
+    gap: 0 22px;
+  }
+  .contact-band .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+/* Small phones: the name stays, the header button becomes its icon. */
+@media (max-width: 380px) {
+  .nav-shell .brand-name {
+    display: inline;
+  }
+  .site-head .head-cta.btn {
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+  }
+  .site-head .head-cta span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .h-lead {
+    padding-top: 50px;
+  }
+}
+@media (max-width: 350px) {
+  .home .hero .cta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tour-tab {
+    font-size: 14.5px;
+  }
+}
+/* Lines of the CV that are folded on phones only (the page shows them twice, one copy at a time). */
+.cvp-block .m-only {
+  display: none;
+}
+@media (max-width: 640px) {
+  .cvp-block .d-only {
+    display: none;
+  }
+  .cvp-block li.m-only {
+    display: list-item;
+  }
+  .cvp-block details.m-only {
+    display: block;
+  }
+  .cvp-block span.m-only {
+    display: inline;
+  }
+}
+
+/* ---------- Phone on its side ---------- */
+@media (max-width: 1000px) and (max-height: 480px) {
+  .site-head,
+  .site-head.scrolled {
+    position: absolute;
+    inset-inline: 0;
+  }
+  main {
+    padding-top: 72px;
+  }
+}
+
+/* ---------- Short laptop screens (13 inch and similar): the first screen holds together ---------- */
+@media (min-width: 1001px) and (max-height: 800px) {
+  .home .hero {
+    padding-top: 28px;
+  }
+  .home .h1-main {
+    max-width: 6.4em;
+    font-size: clamp(60px, 12vh, 84px);
+  }
+  .home .hero-side {
+    width: min(360px, 52vh);
+  }
+  .home .hero-top {
+    grid-template-columns: minmax(0, 1fr) min(360px, 52vh);
+  }
+  .home .hero-side .portrait {
+    width: 100%;
+    height: min(360px, 46vh);
+  }
+  .home .float-tr {
+    top: -20px;
+    right: -14px;
+  }
+  .home .hero .portrait-ring img {
+    width: min(236px, 31vh);
+    height: min(236px, 31vh);
+  }
+  .home .facts-side {
+    margin-top: 12px;
+    padding: 12px 16px;
+    gap: 8px;
+  }
+  .tour-win,
+  .cs-fig .ba-bare,
+  .cs-fig .chart {
+    max-width: min(980px, 122vh);
+  }
+  .h-lead {
+    padding-top: 32px;
+  }
+  .h-lead h3 {
+    font-size: clamp(36px, 7vh, 54px);
+  }
+  .h-lead-head {
+    margin-bottom: 22px;
+  }
+  .cs-hero {
+    padding-top: 14px;
+  }
+  .cs-hero .cs-back {
+    margin-bottom: -30px;
+  }
+  .cs-hero h1 {
+    font-size: clamp(42px, 8.6vh, 66px);
+  }
+  .pg .cs-lead {
+    margin-top: 12px;
+  }
+  .cs-fig {
+    margin-top: 24px;
+  }
+}
+
+/* ---------- Phones and tablets: nothing smaller than 12px, quote marks clear of the text ---------- */
+@media (max-width: 1000px) {
+  .home .float-k,
+  .home .float-bl span,
+  .home .facts-side dt,
+  .home .mq-label {
+    font-size: 12px;
+  }
+  .home .smap-full,
+  .home .ba-ctx,
+  .pg .chip,
+  .pg .quote figcaption,
+  .pg .step-k,
+  .pg .step-n {
+    font-size: 13px;
+  }
+  .pg .quote p {
+    padding-right: 26px;
+  }
+  .pill-more {
+    display: none;
+  }
+  .smap-key [data-sm-free],
+  .oss-stats strong {
+    white-space: nowrap;
+  }
+  .oss-stats strong {
+    font-size: 17px;
+  }
+  .pg-card a {
+    overflow-wrap: anywhere;
+  }
+  .cvp .pg-eyebrow {
+    font-size: 12px;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* ---------- Touch ---------- */
+@media (hover: none) {
+  .cvp-sheet:hover {
+    transform: none;
+  }
+}
+@media (pointer: coarse) {
+  .site-foot a,
+  .contact-band .copy,
+  .h-more a,
+  .pg-card a,
+  .cvp-links a,
+  .home .smap-full,
+  .pg .story-step a,
+  .crumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .mq-pause {
+    width: 44px;
+    height: 44px;
+  }
+  .pg .story-step a {
+    gap: 0.35em;
+  }
+  /* Links inside a sentence get a taller touch area without moving the text. */
+  .pg-sec p a {
+    padding-block: 7px;
+  }
+}

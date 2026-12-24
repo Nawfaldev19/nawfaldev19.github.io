@@ -40,6 +40,16 @@ a.h-read:hover .arr {
   transform: translateX(4px);
 }
 
+/* Contact links stay together and move to a new line as one group. */
+.cta-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+/* Keeps the headline's two beats together in every browser. */
+.h1-beat {
+  white-space: nowrap;
+}
 /* Brush wave under the headline's last word, drawn left to right on load. */
 .home .h1-main .h1-hot {
   position: relative;

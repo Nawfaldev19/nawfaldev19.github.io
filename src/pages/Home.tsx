@@ -171,18 +171,21 @@ export function Home() {
             <div className="hero-main">
               <h1 id="hero-h">
                 <span className="h1-main">
-                  From idea to{' '}
-                  <em className="h1-hot">
-                    production.
-                    <svg className="h1-wave" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true">
-                      <linearGradient id="h1-wave-g">
-                        <stop stopColor="#fb923c" />
-                        <stop offset="1" stopColor="#c2410c" />
-                      </linearGradient>
-                      <path d="M2 22C58 4 122 3 184 16S316 31 398 7C322 41 242 38 178 26S62 13 2 22Z" />
-                      <path d="M150 37C206 33 262 45 336 31C268 48 208 42 150 37Z" />
-                    </svg>
-                  </em>
+                  From idea{' '}
+                  <span className="h1-beat">
+                    to{' '}
+                    <em className="h1-hot">
+                      production.
+                      <svg className="h1-wave" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true">
+                        <linearGradient id="h1-wave-g">
+                          <stop stopColor="#fb923c" />
+                          <stop offset="1" stopColor="#c2410c" />
+                        </linearGradient>
+                        <path d="M2 22C58 4 122 3 184 16S316 31 398 7C322 41 242 38 178 26S62 13 2 22Z" />
+                        <path d="M150 37C206 33 262 45 336 31C268 48 208 42 150 37Z" />
+                      </svg>
+                    </em>
+                  </span>
                 </span>{' '}
                 <span className="h1-sub">
                   Senior full-stack developer. I design, build and ship, then own what I ship.

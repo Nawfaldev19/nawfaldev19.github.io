@@ -42,14 +42,16 @@ export function ContactCta() {
         Email me
       </a>
       <EmailCopy />
-      <a className="link" href={LINKS.cvPdf} download="Nawfal-Imran-CV.pdf">
-        Download CV
-      </a>
-      {PROFILES.map(([href, label]) => (
-        <a key={href} className="link quiet" href={href} rel="me">
-          {label}
+      <span className="cta-links">
+        <a className="link" href={LINKS.cvPdf} download="Nawfal-Imran-CV.pdf">
+          Download CV
         </a>
-      ))}
+        {PROFILES.map(([href, label]) => (
+          <a key={href} className="link quiet" href={href} rel="me">
+            {label}
+          </a>
+        ))}
+      </span>
     </div>
   )
 }

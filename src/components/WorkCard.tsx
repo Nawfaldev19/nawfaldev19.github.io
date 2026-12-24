@@ -13,7 +13,7 @@ export function Chips({ tags }: { tags: string[] }) {
 }
 
 /** Dark window chrome: three dots and a centred label pill. Used for screenshots and data panels alike. */
-export function Frame({ label, className, children }: { label: string; className?: string; children: ReactNode }) {
+export function Frame({ label, className, children }: { label: ReactNode; className?: string; children: ReactNode }) {
   return (
     <div className={className ? `frame ${className}` : 'frame'}>
       <div className="frame-bar" aria-hidden="true">
@@ -53,7 +53,9 @@ export function WorkRow({ w }: { w: WorkRowData }) {
       <div className="row-txt">
         {w.big ? (
           <p className="row-big" style={{ viewTransitionName: `vt-num-${w.slug}` }}>
-            <span className="row-num" data-count="">{w.big}</span>
+            <span className="row-num" data-count="">
+              {w.big}
+            </span>
             <span className="row-note">{w.bigNote}</span>
           </p>
         ) : null}
@@ -82,7 +84,10 @@ export function WorkRow({ w }: { w: WorkRowData }) {
           </dl>
         </details>
         <a className="link read" href={w.path}>
-          Read the case study<span className="vh">: {w.title}</span> <span className="arr" aria-hidden="true">→</span>
+          Read the case study<span className="vh">: {w.title}</span>{' '}
+          <span className="arr" aria-hidden="true">
+            →
+          </span>
         </a>
       </div>
       <div className="row-fig" data-play="" style={{ viewTransitionName: `vt-fig-${w.slug}` }}>
@@ -164,7 +169,14 @@ export function Bars({ bars, ticks }: { bars: Bar[]; ticks?: [number, string][] 
 /** Live mini seat map (home, Tixters row). The canvas is drawn by src/client/seatmap.ts, loaded when it nears the viewport. */
 export function SeatMap() {
   return (
-    <Frame label="Seat map · 5,760 seats · live demo, demo data" className="frame-seat">
+    <Frame
+      label={
+        <>
+          Seat map · 5,760 seats<span className="pill-more"> · live demo, demo data</span>
+        </>
+      }
+      className="frame-seat"
+    >
       <figure className="smap" data-seatmap>
         <p className="vh">
           A seat map with 5,760 seats in three sections, drawn on one canvas, with demo sales. A lens shows the seats up
