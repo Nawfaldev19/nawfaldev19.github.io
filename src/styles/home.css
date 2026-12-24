@@ -40,6 +40,29 @@ a.h-read:hover .arr {
   transform: translateX(4px);
 }
 
+/* Brush wave under the headline's last word, drawn left to right on load. */
+.home .h1-main .h1-hot {
+  position: relative;
+  display: inline-block;
+}
+.h1-wave {
+  position: absolute;
+  left: 0.36em;
+  bottom: -0.17em;
+  width: calc(100% - 0.36em);
+  height: 0.25em;
+  overflow: visible;
+  fill: url('#h1-wave-g');
+  pointer-events: none;
+}
+@keyframes wave-in {
+  from {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+  to {
+    clip-path: inset(-20% -2% -20% 0);
+  }
+}
 .home .hero .h-proof {
   margin-top: 26px;
 }

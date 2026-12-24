@@ -5003,9 +5003,6 @@ main > .band .sec-n,
 .hero-top {
   position: relative;
 }
-.h1-main .h1-hot {
-  background: linear-gradient(90deg, #fb923c, var(--orange)) no-repeat 0.06em 94% / calc(100% - 0.12em) 0.07em;
-}
 .ring-draw {
   position: absolute;
   inset: -1px;
@@ -5028,8 +5025,8 @@ main > .band .sec-n,
   display: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .mo .h1-main .h1-hot {
-    animation: underline 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.75s both;
+  .mo .h1-wave {
+    animation: wave-in 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.75s both;
   }
   .mo .portrait-ring {
     animation: ring-in 0.4s ease 1.35s both;
@@ -5051,11 +5048,6 @@ main > .band .sec-n,
   }
   .float .dot {
     animation: breathe 2.4s ease-in-out 1.6s infinite;
-  }
-}
-@keyframes underline {
-  from {
-    background-size: 0 0.07em;
   }
 }
 @keyframes ring-in {
