@@ -333,6 +333,12 @@ export function Home() {
   return (
     <main id="main" tabIndex={-1}>
       <section className="hero" aria-labelledby="hero-h">
+        <div className="hero-glow" aria-hidden="true">
+          <div className="glow-pull">
+            <span className="glow g1"></span>
+            <span className="glow g2"></span>
+          </div>
+        </div>
         <div className="wrap">
           <div className="hero-top">
             <div className="hero-main">
@@ -364,6 +370,9 @@ export function Home() {
               <figure className="portrait">
                 <div className="portrait-ring">
                   <img src="/img/photo.jpg" width={264} height={264} alt={`Portrait of ${NAME}`} fetchPriority="high" />
+                  <svg className="ring-draw" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="50" r="49.4" pathLength={1} />
+                  </svg>
                 </div>
                 <p className="float float-tr">
                   <span className="float-k">{facts[2][0]}</span>
@@ -383,6 +392,9 @@ export function Home() {
                 ))}
               </dl>
             </div>
+            <a className="scroll-cue" href="#work">
+              Selected work <span aria-hidden="true">↓</span>
+            </a>
           </div>
           <Proof />
         </div>
@@ -519,8 +531,8 @@ export function Home() {
             <p className="about" id="about">
               4+ years shipping production software. At DeltaLabs I've worked on a healthcare data platform since 2023,
               a field-sales platform from March to May 2026, and a clinic practice-management platform since June 2026.
-              I've also led a ticketing product as a side project with a small team. I started out building games
-              in Unity, and I still build small games for fun.
+              I've also led a ticketing product as a side project with a small team. I started out building games in
+              Unity, and I still build small games for fun.
             </p>
             <div>
               <h3 className="faq-h">Working with me</h3>

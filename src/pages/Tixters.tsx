@@ -1,6 +1,7 @@
 import { tixters } from '../content/cases'
 import { CaseLayout, Engineers, Figure, Highlights, RoleList, Section } from '../components/Case'
 import { Quotes } from '../components/Quotes'
+import { CaseStory, StoryShot } from '../components/CaseStory'
 import { tixtersQuotes } from '../content/quotes'
 
 export function Tixters() {
@@ -8,7 +9,11 @@ export function Tixters() {
     <CaseLayout
       c={tixters}
       hero={
-        <Figure name="04-venue-builder-konva" alt="The Konva venue builder, showing a seated venue layout being edited." eager>
+        <Figure
+          name="04-venue-builder-konva"
+          alt="The Konva venue builder, showing a seated venue layout being edited."
+          eager
+        >
           The canvas venue builder (my seat-map engine). Demo data.
         </Figure>
       }
@@ -51,69 +56,151 @@ export function Tixters() {
         </p>
       </Section>
 
-      <Section title="What I did">
-        <h3>1. Idea: my product calls.</h3>
-        <ul>
-          <li>
-            <strong>A live-event lock list</strong> (below).
-          </li>
-          <li>
-            <strong>"The builder is layout and zones only":</strong> the seat map holds no prices, tiers or capacity.
-          </li>
-          <li>
-            <strong>All-in or itemised fees,</strong> with an option for the organiser to absorb the fee.
-          </li>
-          <li>
-            <strong>Hold vs book.</strong> A hold reserves seats for the organiser's own use and creates no ticket. A
-            booking reserves seats for a customer, creates a ticket and sends it to them directly.
-          </li>
-          <li>
-            <strong>Edit after publish.</strong>
-          </li>
-          <li>
-            <strong>No discounts</strong> in event creation, to keep the first version simple.
-          </li>
-          <li>
-            <strong>Vite + React</strong> over the Next.js template.
-          </li>
-        </ul>
-
-        <h3>2. Design: the June 2026 rebuild.</h3>
-        <p>
-          I designed and specified it: ticket tiers, the fee display, a product spec, a seating-layout spec and a QA
-          plan, written with AI. I built a playground prototype and showed it to the owner;
-          the wizard's step and publish rules came from it.
-        </p>
-
-        <h3>3. Build.</h3>
-        <p>
-          I built the rebuild's organiser side and the seat-map engine, through three generations: grid, SVG, then
-          Konva canvas. It became the shared package behind the admin builder, organiser seating and the buyer seat
-          picker. I stress-tested it with a 5,760-seat venue and wrote 40 unit tests for its map model.
-        </p>
-        <p>
-          <a href="/playground/#seat-map">
-            Try the seat-map demo <span aria-hidden="true">→</span>
-          </a>
-        </p>
-
-        <Figure name="01-organiser-dashboard" alt="The organiser dashboard, showing a list of demo events with filters.">
-          Figure 1. The organiser dashboard (my redesign). Demo data.
-        </Figure>
-
-        <h3>4. Ship.</h3>
-        <p>
-          I authored 104 of the project's 206 merged pull requests and created 31 of its 103 test files. Before a
-          release I reported 17 bugs; the backend developer closed 12 and I closed the last 4.
-        </p>
-      </Section>
+      <CaseStory
+        id="what-i-did"
+        title="What I did"
+        steps={[
+          {
+            label: 'Idea',
+            title: 'My product calls.',
+            body: (
+              <ul>
+                <li>
+                  <strong>A live-event lock list</strong> (below).
+                </li>
+                <li>
+                  <strong>"The builder is layout and zones only":</strong> the seat map holds no prices, tiers or
+                  capacity.
+                </li>
+                <li>
+                  <strong>All-in or itemised fees,</strong> with an option for the organiser to absorb the fee.
+                </li>
+                <li>
+                  <strong>Hold vs book.</strong> A hold reserves seats for the organiser's own use and creates no
+                  ticket. A booking reserves seats for a customer, creates a ticket and sends it to them directly.
+                </li>
+                <li>
+                  <strong>Edit after publish.</strong>
+                </li>
+                <li>
+                  <strong>No discounts</strong> in event creation, to keep the first version simple.
+                </li>
+                <li>
+                  <strong>Vite + React</strong> over the Next.js template.
+                </li>
+              </ul>
+            ),
+            media: (
+              <div className="lock-card">
+                <p className="lock-h">Live event</p>
+                <ul>
+                  <li className="is-locked">Venue</li>
+                  <li className="is-locked">Time</li>
+                  <li className="is-locked">Seating</li>
+                  <li>Everything else stays editable</li>
+                </ul>
+                <p className="lock-note">Each locked field says why.</p>
+              </div>
+            ),
+          },
+          {
+            label: 'Design',
+            title: 'The June 2026 rebuild.',
+            body: (
+              <p>
+                I designed and specified it: ticket tiers, the fee display, a product spec, a seating-layout spec and a
+                QA plan, written with AI. I built a playground prototype and showed it to the owner; the wizard's step
+                and publish rules came from it.
+              </p>
+            ),
+            media: (
+              <StoryShot
+                name="02-event-wizard-seating"
+                pill="Event wizard · seating step"
+                alt="The event wizard's seating step, with the seat map locked on a live event and a note explaining why."
+              />
+            ),
+          },
+          {
+            label: 'Build',
+            title: 'The seat-map engine.',
+            body: (
+              <>
+                <p>
+                  I built the rebuild's organiser side and the seat-map engine, through three generations: grid, SVG,
+                  then Konva canvas. It became the shared package behind the admin builder, organiser seating and the
+                  buyer seat picker. I stress-tested it with a 5,760-seat venue and wrote 40 unit tests for its map
+                  model.
+                </p>
+                <p>
+                  <a href="/playground/#seat-map">
+                    Try the seat-map demo <span aria-hidden="true">→</span>
+                  </a>
+                </p>
+              </>
+            ),
+            media: (
+              <StoryShot
+                name="04-venue-builder-konva"
+                h={663}
+                pill="Venue builder · canvas"
+                alt="The Konva venue builder, showing a seated venue layout being edited."
+              >
+                <p className="gens" aria-label="Three generations">
+                  <span>Grid</span>
+                  <span>SVG</span>
+                  <span>Konva canvas</span>
+                </p>
+              </StoryShot>
+            ),
+          },
+          {
+            label: 'Ship',
+            title: 'Shipped.',
+            body: (
+              <p>
+                I authored 104 of the project's 206 merged pull requests and created 31 of its 103 test files. Before a
+                release I reported 17 bugs; the backend developer closed 12 and I closed the last 4.
+              </p>
+            ),
+            media: (
+              <StoryShot
+                name="01-organiser-dashboard"
+                pill="Organiser dashboard · my redesign"
+                alt="The organiser dashboard, showing a list of demo events with filters."
+              >
+                <p className="shot-stat">
+                  <strong>104</strong> of 206 merged PRs
+                </p>
+              </StoryShot>
+            ),
+          },
+          {
+            label: 'Live',
+            title: 'Live with real organisers.',
+            body: (
+              <p>
+                Live at <a href="https://tixters.com">tixters.com</a>. Door check-in is my app: the scanner sits beside
+                the guest list.
+              </p>
+            ),
+            media: (
+              <StoryShot
+                name="03-door-check-in"
+                pill="Door check-in"
+                alt="The door check-in screen, with a QR scanner beside the guest list."
+              />
+            ),
+          },
+        ]}
+      />
 
       <Section title="The judgment call">
         <p>
-          Ticket holders plan around a venue, a time and a seat. The server first froze the whole event on publish.
-          That blocked fixing a typo or adding a tier. My call: only venue, time and seating lock; everything else stays
-          editable, and each locked field says why. I turned the existing full freeze into a field-level allowlist,
-          with a rules test.
+          Ticket holders plan around a venue, a time and a seat. The server first froze the whole event on publish. That
+          blocked fixing a typo or adding a tier. My call: only venue, time and seating lock; everything else stays
+          editable, and each locked field says why. I turned the existing full freeze into a field-level allowlist, with
+          a rules test.
         </p>
         <Figure
           name="02-event-wizard-seating"
@@ -153,8 +240,8 @@ export function Tixters() {
 
       <Section title="What I'd do differently">
         <p>
-          I'd make the 5,760-seat stress test a saved, repeatable benchmark from the start, so every release is
-          measured against it.
+          I'd make the 5,760-seat stress test a saved, repeatable benchmark from the start, so every release is measured
+          against it.
         </p>
       </Section>
 
@@ -224,9 +311,9 @@ export function Tixters() {
           </li>
           <li>
             <strong>AI agents:</strong> I wrote the agent guideline files for the organiser, admin and door apps
-            (commands, architecture, domain rules, a merge gate). 158 of my 167 commits from June to September 2026 carry
-            an AI co-author line, built from my written plans. I plan each change, review every diff, test it in the browser,
-            and own the bugs.
+            (commands, architecture, domain rules, a merge gate). 158 of my 167 commits from June to September 2026
+            carry an AI co-author line, built from my written plans. I plan each change, review every diff, test it in
+            the browser, and own the bugs.
           </li>
         </ul>
       </Engineers>

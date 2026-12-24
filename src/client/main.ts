@@ -245,6 +245,63 @@ function setupMarquee() {
 }
 
 /** Motion layer: loaded right away but never blocks anything; the page works without it. */
+/** Pinned scroll stories (case "What I did", home Work): the step crossing the middle of the screen
+ *  becomes current, which picks the stage picture and the rail mark. */
+function setupStory() {
+  document.querySelectorAll<HTMLElement>('.story').forEach((story) => {
+    story.classList.add('js')
+    const steps = [...story.querySelectorAll<HTMLElement>('.story-step')]
+    const marks = story.querySelectorAll<HTMLElement>('.story-rail li')
+    const set = (i: number) => {
+      story.dataset.step = String(i)
+      steps.forEach((s, j) => s.classList.toggle('is-on', j === i))
+      marks.forEach((m, j) => m.classList.toggle('is-on', j === i))
+    }
+    set(0)
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) set(steps.indexOf(e.target as HTMLElement))
+      },
+      { rootMargin: '-45% 0px -55% 0px' },
+    )
+    steps.forEach((s) => io.observe(s))
+    if (story.classList.contains('story')) {
+      // Hide the sticky case summary while the wide story is on screen.
+      new IntersectionObserver(([e]) => document.documentElement.classList.toggle('story-on', e.isIntersecting), {
+        rootMargin: '-30% 0px -30% 0px',
+      }).observe(story.querySelector('.story-grid') ?? story)
+    }
+  })
+}
+
+/** The "Selected work" cue at the foot of the first screen goes away once the reader scrolls. */
+function setupCue() {
+  const cue = document.querySelector<HTMLElement>('.scroll-cue')
+  if (!cue) return
+  const on = () => cue.classList.toggle('gone', scrollY > 60)
+  addEventListener('scroll', on, { passive: true })
+  on()
+}
+
+/** Home work visuals: each plays once, when enough of it is on screen to be watched. */
+function setupPlay() {
+  const figs = document.querySelectorAll<HTMLElement>('[data-play]')
+  if (!figs.length || !document.documentElement.classList.contains('mo')) return
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue
+        io.unobserve(e.target)
+        e.target.classList.add('play')
+        const nums = e.target.querySelectorAll<HTMLElement>('[data-playcount]')
+        if (nums.length) import('./count').then(({ countUp }) => nums.forEach(countUp)).catch(() => {})
+      }
+    },
+    { threshold: 0.6 },
+  )
+  figs.forEach((f) => io.observe(f))
+}
+
 function startMotion() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
   import('./motion-fx').then(({ startFx }) => startFx()).catch(() => {})
@@ -252,8 +309,11 @@ function startMotion() {
 
 setupHeader()
 setupReveal()
+setupPlay()
 setupMarquee()
 startMotion()
+setupStory()
+setupCue()
 setupSeatMap()
 showPath()
 openWide()

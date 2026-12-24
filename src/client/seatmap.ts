@@ -417,8 +417,12 @@ export function startSeatMap(root: HTMLElement) {
   showFree()
   canvas.hidden = false
   root.classList.add('smap-on')
-  new IntersectionObserver(([en]) => {
-    visible = en.isIntersecting
-    run()
-  }).observe(root)
+  // The seats sweep in only once enough of the map is on screen to be watched; after that any part counts.
+  new IntersectionObserver(
+    ([en]) => {
+      visible = en.isIntersecting && (reveal > 0 || en.intersectionRatio >= 0.4)
+      run()
+    },
+    { threshold: [0, 0.4] },
+  ).observe(root)
 }

@@ -53,7 +53,7 @@ export function WorkRow({ w }: { w: WorkRowData }) {
       <div className="row-txt">
         {w.big ? (
           <p className="row-big" style={{ viewTransitionName: `vt-num-${w.slug}` }}>
-            <span className="row-num">{w.big}</span>
+            <span className="row-num" data-count="">{w.big}</span>
             <span className="row-note">{w.bigNote}</span>
           </p>
         ) : null}
@@ -85,7 +85,9 @@ export function WorkRow({ w }: { w: WorkRowData }) {
           Read the case study<span className="vh">: {w.title}</span> <span className="arr" aria-hidden="true">→</span>
         </a>
       </div>
-      <div className="row-fig">{w.figure}</div>
+      <div className="row-fig" data-play="" style={{ viewTransitionName: `vt-fig-${w.slug}` }}>
+        {w.figure}
+      </div>
     </article>
   )
 }
@@ -161,9 +163,14 @@ export function Bars({ bars, ticks }: { bars: Bar[]; ticks?: [number, string][] 
 
 /** Frames in one second, drawn as ticks: before (under 10) and after (40, up to 56). The ticks run in left to right. */
 export function FrameStrip() {
+  // Both strips play over the same real second, so the gap between frames is the actual one.
   const strip = (solid: number, faint: number) =>
     Array.from({ length: solid + faint }, (_, i) => (
-      <i key={i} className={i < solid ? undefined : 'faint'} style={{ transitionDelay: `${0.1 + i * 0.012}s` }}></i>
+      <i
+        key={i}
+        className={i < solid ? undefined : 'faint'}
+        style={{ transitionDelay: `${((i + 1) / (solid + faint)).toFixed(3)}s` }}
+      ></i>
     ))
   return (
     <Frame label="Diagram editor · frames per second" className="frame-data">
@@ -202,10 +209,10 @@ export function QueryShapes() {
         <div className="qs" aria-hidden="true">
           <div className="qs-col">
             <p className="qs-h">
-              Before <b>12,000+</b>
+              Before <b data-playcount="">12,000+</b>
             </p>
             {rows.map((r) => (
-              <span className="qs-line" key={r} style={{ transitionDelay: `${0.05 + r * 0.06}s` }}>
+              <span className="qs-line" key={r} style={{ transitionDelay: `${(r * 0.08).toFixed(2)}s` }}>
                 <span className="qs-k">q{r + 1}</span>
                 <span className="qs-rep"></span>
               </span>
@@ -213,10 +220,10 @@ export function QueryShapes() {
           </div>
           <div className="qs-col">
             <p className="qs-h">
-              After <b className="lime">~9</b>
+              After <b className="lime qs-after">~9</b>
             </p>
             {rows.map((r) => (
-              <span className="qs-line" key={r} style={{ transitionDelay: `${0.6 + r * 0.06}s` }}>
+              <span className="qs-line" key={r} style={{ transitionDelay: `${(1.15 + r * 0.05).toFixed(2)}s` }}>
                 <span className="qs-k">q{r + 1}</span>
                 <span className="qs-one"></span>
               </span>

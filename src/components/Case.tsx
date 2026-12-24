@@ -3,6 +3,7 @@ import type { CaseCard } from '../content/cases'
 import { flagships } from '../content/cases'
 import { EMAIL } from '../site'
 import { Chips } from './WorkCard'
+import { CaseStory } from './CaseStory'
 
 /** Section anchor id from its heading, e.g. "What I'd do differently" -> "what-id-do-differently". */
 const slug = (t: string) =>
@@ -15,7 +16,9 @@ const slug = (t: string) =>
 /** Headings of the page's top-level <Section>s, for the "On this page" list. */
 function sectionTitles(children: ReactNode): string[] {
   return Children.toArray(children).flatMap((ch) =>
-    isValidElement<{ title?: string }>(ch) && ch.type === Section && ch.props.title ? [ch.props.title] : [],
+    isValidElement<{ title?: string }>(ch) && (ch.type === Section || ch.type === CaseStory) && ch.props.title
+      ? [ch.props.title]
+      : [],
   )
 }
 
@@ -41,7 +44,7 @@ export function CaseLayout({ c, hero, children }: { c: CaseCard; hero?: ReactNod
           <p className="item-num case-num" style={{ viewTransitionName: `vt-num-${c.slug}` }}>
             {c.number}
           </p>
-          {hero ? <div className="case-hero">{hero}</div> : null}
+          {hero ? <div className="case-hero" style={{ viewTransitionName: `vt-fig-${c.slug}` }}>{hero}</div> : null}
         </header>
         <aside className="case-side" aria-label="Case summary">
           <div className="side-block">
@@ -74,7 +77,10 @@ export function CaseLayout({ c, hero, children }: { c: CaseCard; hero?: ReactNod
               <a href={o.path}>
                 <span className="next-num">{o.number}</span>
                 <span className="next-t">
-                  {o.title} <span className="arr" aria-hidden="true">→</span>
+                  {o.title}{' '}
+                  <span className="arr" aria-hidden="true">
+                    →
+                  </span>
                 </span>
               </a>
             </li>

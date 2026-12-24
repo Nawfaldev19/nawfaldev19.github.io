@@ -103,6 +103,53 @@ function navIndicator() {
   })
 }
 
+/** Hero glow leans gently toward the cursor (desktop, fine pointers only); pauses off screen. */
+function glowFollow() {
+  const hero = document.querySelector<HTMLElement>('.hero')
+  const pull = hero?.querySelector<HTMLElement>('.glow-pull')
+  if (!hero || !pull) return
+  inView(hero, () => {
+    hero.classList.remove('glow-off')
+    return () => hero.classList.add('glow-off')
+  })
+  document.addEventListener('visibilitychange', () => hero.classList.toggle('glow-off', document.hidden))
+  if (!matchMedia('(pointer: fine) and (min-width: 1001px)').matches) return
+  const MAX = 60
+  let raf = 0
+  hero.addEventListener('pointermove', (e) => {
+    if (raf) return
+    raf = requestAnimationFrame(() => {
+      raf = 0
+      const r = hero.getBoundingClientRect()
+      const nx = (e.clientX - r.left) / r.width - 0.5
+      const ny = (e.clientY - r.top) / r.height - 0.5
+      pull.style.setProperty('--gx', `${(nx * MAX * 2).toFixed(1)}px`)
+      pull.style.setProperty('--gy', `${(ny * MAX).toFixed(1)}px`)
+    })
+  })
+  hero.addEventListener('pointerleave', () => {
+    pull.style.setProperty('--gx', '0px')
+    pull.style.setProperty('--gy', '0px')
+  })
+}
+
+/** Story ribbons: each line draws itself as its story scrolls past. */
+function storyRibbon() {
+  const stories = document.querySelectorAll<HTMLElement>('.story .story-grid')
+  if (!stories.length) return
+  document.documentElement.classList.add('ribbon-live')
+  stories.forEach((story) => {
+    const path = story.querySelector<SVGPathElement>('.ribbon')
+    if (!path) return
+    scroll(
+      (p: number) => {
+        path.style.strokeDashoffset = String(1 - p)
+      },
+      { target: story, offset: ['start 70%', 'end 70%'] },
+    )
+  })
+}
+
 export function startFx() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
   document.documentElement.classList.add('fx')
@@ -110,4 +157,6 @@ export function startFx() {
   drawHeads()
   parallax()
   navIndicator()
+  glowFollow()
+  storyRibbon()
 }
