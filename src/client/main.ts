@@ -159,6 +159,24 @@ function setupWaves() {
   io.observe(box)
 }
 
+/** Home: the two Before / After panels. For reduced motion they show each state as a still picture. */
+function setupBeforeAfter() {
+  const panels = document.querySelectorAll<HTMLElement>('[data-ba]')
+  if (!panels.length || !('IntersectionObserver' in window) || !('ResizeObserver' in window)) return
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return
+      io.disconnect()
+      import('./before-after')
+        .then(({ startBeforeAfter }) => panels.forEach((p) => startBeforeAfter(p, still)))
+        .catch(() => {})
+    },
+    { rootMargin: '500px 0px' },
+  )
+  panels.forEach((p) => io.observe(p))
+}
+
 /** Header: shadow once scrolled; hides on the way down, returns on the way up or on focus. */
 function setupHeader() {
   const head = document.querySelector<HTMLElement>('.site-head')
@@ -331,6 +349,7 @@ setupStory()
 setupCue()
 setupSeatMap()
 setupWaves()
+setupBeforeAfter()
 showPath()
 openWide()
 setupCopy()

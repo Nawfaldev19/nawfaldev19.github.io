@@ -12,6 +12,8 @@ export function startWaves(box: HTMLElement) {
   let pushUntil = 0
   let last = 0
   let raf = 0
+  let visible = false
+  let paused = false
 
   const frame = (now: number) => {
     const dt = last ? Math.min(now - last, 100) : 0
@@ -26,12 +28,28 @@ export function startWaves(box: HTMLElement) {
     raf = requestAnimationFrame(frame)
   }
 
-  // Only runs while the panel is on screen.
-  new IntersectionObserver(([e]) => {
+  const run = () => {
     cancelAnimationFrame(raf)
     last = 0
-    if (e.isIntersecting) raf = requestAnimationFrame(frame)
+    if (visible && !paused) raf = requestAnimationFrame(frame)
+  }
+
+  // Only runs while the panel is on screen.
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting
+    run()
   }).observe(box)
+
+  const btn = box.parentElement?.querySelector<HTMLButtonElement>('.wave-pause')
+  if (btn) {
+    btn.hidden = false
+    btn.addEventListener('click', () => {
+      paused = !paused
+      btn.classList.toggle('is-paused', paused)
+      btn.setAttribute('aria-label', paused ? 'Play background' : 'Pause background')
+      run()
+    })
+  }
 
   box.parentElement?.addEventListener('change', () => {
     pushUntil = performance.now() + PUSH_MS

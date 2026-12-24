@@ -3527,7 +3527,7 @@ main > .band .sec-n,
   transition: transform 0.3s var(--ease);
 }
 .site-head.hide {
-  transform: translateY(calc(-100% - 8px));
+  transform: translateY(calc(-100% - 48px));
 }
 .nav-shell {
   display: flex;

@@ -62,6 +62,8 @@ function navIndicator() {
   const links = [...nav.querySelectorAll<HTMLAnchorElement>('a[data-nav]')]
   let active: HTMLAnchorElement | null = links.find((a) => a.getAttribute('aria-current') === 'page') ?? null
   const move = (a: HTMLAnchorElement | null) => {
+    // Phones don't show these links, and an undrawn element can't be animated.
+    if (!nav.getClientRects().length) return
     if (!a) {
       animate(ind, { opacity: 0 }, { duration: 0.2 })
       return

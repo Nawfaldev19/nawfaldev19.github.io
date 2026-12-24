@@ -16,7 +16,7 @@ const SCREENS: Screen[] = [
   {
     id: 'create',
     label: 'Create',
-    text: 'Ticket tiers and seating are set up in one wizard.',
+    text: 'Seating is set in the event wizard, and locks once tickets are sold.',
     alt: "The event wizard's seating step, with the layout locked because tickets are already sold.",
     src: '/img/tixters/02-event-wizard-layout.jpg',
     h: 629,
@@ -24,8 +24,8 @@ const SCREENS: Screen[] = [
   {
     id: 'venue',
     label: 'Venue',
-    text: 'My canvas seat-map engine, stress-tested at 5,760 seats.',
-    alt: 'The venue builder, showing a seated venue layout being edited.',
+    text: 'My canvas seat-map engine on a small venue. Stress-tested at 5,760 seats.',
+    alt: 'The venue builder, showing a preview of a seated venue in three zones.',
     src: '/img/tixters/04-venue-builder-wide.jpg',
     h: 663,
   },
@@ -50,13 +50,18 @@ const WAVES = [
 
 export function TourWaves() {
   return (
-    <div className="waves" data-waves="" aria-hidden="true">
-      {WAVES.map((d) => (
-        <svg key={d} viewBox="0 0 2880 420" preserveAspectRatio="none">
-          <path d={d} />
-        </svg>
-      ))}
-    </div>
+    <>
+      <div className="waves" data-waves="" aria-hidden="true">
+        {WAVES.map((d) => (
+          <svg key={d} viewBox="0 0 2880 420" preserveAspectRatio="none">
+            <path d={d} />
+          </svg>
+        ))}
+      </div>
+      <button className="wave-pause" type="button" aria-label="Pause background" hidden>
+        <span aria-hidden="true"></span>
+      </button>
+    </>
   )
 }
 

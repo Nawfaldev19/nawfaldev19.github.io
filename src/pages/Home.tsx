@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { editors, reportPerformance, tixters } from '../content/cases'
-import { FrameStrip, QueryShapes, SeatMap } from '../components/WorkCard'
+import { BeforeAfter } from '../components/BeforeAfter'
+import { SeatMap } from '../components/WorkCard'
 import { ProductTour, TourWaves } from '../components/ProductTour'
 import { ContactCta, HeroCta } from '../components/Contact'
 import { tixtersQuotes } from '../content/quotes'
@@ -86,37 +87,6 @@ const quotes = [
   tixtersQuotes[0],
   { ...tixtersQuotes[1], text: tixtersQuotes[1].text.slice(0, tixtersQuotes[1].text.indexOf('. ') + 1) },
 ]
-
-function Card({
-  slug,
-  path,
-  title,
-  text,
-  figure,
-}: {
-  slug: string
-  path: string
-  title: string
-  text: string
-  figure: ReactNode
-}) {
-  return (
-    <article className="h-card" data-rv>
-      <div className="h-card-fig" data-play="" style={{ viewTransitionName: `vt-fig-${slug}` }}>
-        {figure}
-      </div>
-      <h3 style={{ viewTransitionName: `vt-title-${slug}` }}>
-        <a className="h-cover" href={path}>
-          {title}
-        </a>
-      </h3>
-      <p>{text}</p>
-      <span className="h-read" aria-hidden="true">
-        Read the case study <span className="arr">→</span>
-      </span>
-    </article>
-  )
-}
 
 /** Opening a 2,000-node diagram in the open-source canvas, drawn to scale and played in real time. */
 function OpenRace() {
@@ -216,7 +186,7 @@ export function Home() {
                   <strong>Live</strong> ticketing platform, used by real organisers
                 </li>
                 <li>
-                  <strong>11×</strong> faster finance report, output unchanged
+                  <strong>About 11×</strong> faster finance report, output unchanged
                 </li>
                 <li>
                   <strong>40–56 fps</strong> on large diagrams, up from under 10
@@ -279,19 +249,40 @@ export function Home() {
             </ProductTour>
           </article>
           <div className="h-two">
-            <Card
+            <BeforeAfter
+              kind="queries"
               slug={reportPerformance.slug}
               path={reportPerformance.path}
-              title="A finance report about 11× faster"
-              text="Each load used to fire over 12,000 database queries. Now it's about 9, and the report's output is unchanged."
-              figure={<QueryShapes />}
+              name="Finance report"
+              context="DeltaLabs · Field-sales platform"
+              title={
+                <>
+                  A finance report about <em>11× faster</em>
+                </>
+              }
+              text="I found eight kinds of query repeating for every row. Each load went from over 12,000 queries to about 9, with the output unchanged."
+              label="Database queries per load"
+              before={{
+                value: '12,000+',
+                note: 'Each dot is one query. The same eight kinds, repeated for every row.',
+              }}
+              after={{ value: 'about 9', note: 'Each dot is one query, counted from the code. All loaded up front.' }}
             />
-            <Card
+            <BeforeAfter
+              kind="shapes"
               slug={editors.slug}
               path={editors.path}
-              title="Large diagrams, from under 10 to 40–56 fps"
+              name="Diagram editor"
+              context="DeltaLabs · Healthcare platform"
+              title={
+                <>
+                  Large diagrams, from under 10 to <em>40–56 fps</em>
+                </>
+              }
               text="I removed what made the whole diagram redraw, and moved three codebases to the library's new major version in one coordinated release."
-              figure={<FrameStrip />}
+              label="Frames per second"
+              before={{ value: 'under 10', note: 'Simplified: moving one shape redrew the whole diagram.' }}
+              after={{ value: '40–56', note: 'Simplified: the whole diagram no longer redraws.' }}
             />
           </div>
         </div>
