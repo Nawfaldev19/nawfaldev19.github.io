@@ -128,7 +128,11 @@ function setupSeatMap() {
   if (!el) return
   const go = () =>
     import('./seatmap')
-      .then(({ startSeatMap }) => startSeatMap(el))
+      .then(({ startSeatMap }) => {
+        // Built between frames, so it doesn't interrupt a scroll.
+        if ('requestIdleCallback' in window) requestIdleCallback(() => startSeatMap(el), { timeout: 600 })
+        else startSeatMap(el)
+      })
       .catch(() => {
         // The map is an extra; the row reads fine without it.
       })
@@ -172,7 +176,12 @@ function setupBeforeAfter() {
       if (!entries.some((e) => e.isIntersecting)) return
       io.disconnect()
       import('./before-after')
-        .then(({ startBeforeAfter }) => panels.forEach((p) => startBeforeAfter(p, still)))
+        .then(({ startBeforeAfter }) =>
+          panels.forEach((p) => {
+            if ('requestIdleCallback' in window) requestIdleCallback(() => startBeforeAfter(p, still), { timeout: 600 })
+            else startBeforeAfter(p, still)
+          }),
+        )
         .catch(() => {})
     },
     { rootMargin: '500px 0px' },
@@ -187,9 +196,13 @@ function setupHeader() {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
   const menu = head.querySelector<HTMLDetailsElement>('details.mnav')
   let lastY = scrollY
+  let scrolled = false
+  let queued = false
+  // At most once per frame, and the class only changes when it has to, so scrolling stays cheap.
   const onScroll = () => {
+    queued = false
     const y = scrollY
-    head.classList.toggle('scrolled', y > 8)
+    if (y > 8 !== scrolled) head.classList.toggle('scrolled', (scrolled = y > 8))
     if (!reduce) {
       const down = y - lastY > 8
       const up = lastY - y > 4
@@ -199,7 +212,15 @@ function setupHeader() {
     if (Math.abs(y - lastY) > 4) lastY = y
   }
   onScroll()
-  addEventListener('scroll', onScroll, { passive: true })
+  addEventListener(
+    'scroll',
+    () => {
+      if (queued) return
+      queued = true
+      requestAnimationFrame(onScroll)
+    },
+    { passive: true },
+  )
   head.addEventListener('focusin', () => head.classList.remove('hide'))
 
   // Phone menu: close on Escape, on a link tap and on a tap outside; focus goes back to the button.

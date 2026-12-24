@@ -469,6 +469,13 @@
   }
 }
 @media (max-width: 350px) {
+  .frame-seat .frame-dots {
+    display: none;
+  }
+  .frame-seat .frame-pill {
+    max-width: none;
+    overflow: visible;
+  }
   .home .hero .cta {
     grid-template-columns: minmax(0, 1fr);
   }

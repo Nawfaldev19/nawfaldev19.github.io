@@ -4153,6 +4153,18 @@ main > .band .sec-n,
 }
 
 /* Pass 6 fixes. */
+.mo [data-rv].st:not(.in) > * {
+  opacity: 0;
+}
+.mo [data-rv].st.in > * {
+  animation: st-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 50ms) backwards;
+}
+@keyframes st-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
 .mo [data-rv].st.below {
   opacity: 1;
   transform: none;

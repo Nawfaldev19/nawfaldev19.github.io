@@ -1,6 +1,8 @@
 // Count-up for numbers marked [data-count]: every number in the text runs from zero to its final value.
 // The final text is already in the HTML, so without JS or with reduced motion nothing changes.
 
+import { commas } from './commas'
+
 const NUM = /\d[\d,]*(?:\.\d+)?/g
 
 export function countUp(el: HTMLElement) {
@@ -15,7 +17,7 @@ export function countUp(el: HTMLElement) {
     let out = parts[0]
     nums.forEach((n, i) => {
       const v = Math.round(n.v * t)
-      out += (n.comma ? v.toLocaleString('en-US') : String(v)) + parts[i + 1]
+      out += (n.comma ? commas(v) : String(v)) + parts[i + 1]
     })
     el.textContent = out
   }

@@ -1,38 +1,18 @@
 // Motion layer, loaded after first paint. Everything here is an extra: the page is complete and
 // readable without it. Uses Motion's small WAAPI-based animate (animateMini) to keep the chunk light.
-import { animateMini as animate, inView, scroll, spring, stagger } from 'motion'
+import { animateMini as animate, inView, scroll, spring } from 'motion'
 
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 const MAX_STAGGER = 6
 
-/** Children of blocks still below the fold rise in one after another when the block is revealed.
- * The block itself stays put (class `st`); the start is tied to main.ts adding `.in`, so both agree. */
+/** Children of blocks still below the fold rise in one after another when main.ts adds `.in`.
+ * This only numbers them; the movement is plain CSS (`.st` in base.css), so it costs nothing while scrolling. */
 function staggerBlocks() {
   for (const block of document.querySelectorAll<HTMLElement>('[data-rv].below:not(.in)')) {
-    const kids = [...block.children].filter((e): e is HTMLElement => e instanceof HTMLElement)
-    if (kids.length < 2) continue
-    for (const k of kids) k.style.opacity = '0'
-    block.classList.add('st')
-    const run = () => {
-      const first = kids.slice(0, MAX_STAGGER)
-      const rest = kids.slice(MAX_STAGGER)
-      const kf = { opacity: [0, 1], transform: ['translateY(12px)', 'none'] }
-      const opts = { duration: 0.45, ease: EASE }
-      const a = animate(first, kf, { ...opts, delay: stagger(0.05) })
-      const b = rest.length ? animate(rest, kf, { ...opts, delay: MAX_STAGGER * 0.05 }) : null
-      const done = () =>
-        kids.forEach((k) => {
-          k.style.opacity = ''
-          k.style.transform = ''
-        })
-      Promise.all([a.finished, b?.finished]).then(done, done)
-    }
-    const mo = new MutationObserver(() => {
-      if (!block.classList.contains('in')) return
-      mo.disconnect()
-      run()
+    if (block.children.length < 2) continue
+    ;[...block.children].forEach((k, i) => {
+      if (k instanceof HTMLElement) k.style.setProperty('--i', String(Math.min(i, MAX_STAGGER)))
     })
-    mo.observe(block, { attributes: true, attributeFilter: ['class'] })
+    block.classList.add('st')
   }
 }
 

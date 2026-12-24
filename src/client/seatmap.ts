@@ -3,6 +3,7 @@
 // it, click, a second tap or Enter to hold it. Loaded only when the map nears the viewport (main.ts).
 // All data here is demo data, including the simulated sales.
 import { CX, CY, SECTIONS, STAGE, buildSeats, nearestSeat } from '../../playground/src/fig3/seats'
+import { commas } from './commas'
 import type { Seat } from '../../playground/src/fig3/seats'
 
 const COUNT = 5760
@@ -34,7 +35,7 @@ export function startSeatMap(root: HTMLElement) {
   const look = root.querySelector<HTMLElement>('[data-sm-look]') // visual only: hover and drift
   const live = root.querySelector<HTMLElement>('[data-sm-live]') // screen readers: keyboard and holds
   const freeEl = root.querySelector<HTMLElement>('[data-sm-free]')
-  const ctx = canvas?.getContext('2d')
+  const ctx = canvas?.getContext('2d', { willReadFrequently: true })
   const base = document.createElement('canvas')
   // Kept in main memory: thousands of tiny circles draw far faster there than as graphics-card commands.
   const bctx = base.getContext('2d', { willReadFrequently: true })
@@ -67,6 +68,16 @@ export function startSeatMap(root: HTMLElement) {
     if (r) r[1]++
     else rowStart.set(key, [s.i, 1])
   }
+  // Seats sorted into squares, so the lens only looks at the ones beneath it.
+  const BIN = 40
+  const bins = new Map<number, Seat[]>()
+  for (const s of seats) {
+    const key = Math.floor(s.x / BIN) * 1000 + Math.floor(s.y / BIN)
+    const bin = bins.get(key)
+    if (bin) bin.push(s)
+    else bins.set(key, [s])
+  }
+  const near: Seat[] = []
   const col = {
     seat: token('--seat-free', '#978f86'),
     sold: token('--seat-sold', '#e7e2d9'),
@@ -107,7 +118,7 @@ export function startSeatMap(root: HTMLElement) {
     return n
   }
   const showFree = () => {
-    if (freeEl) freeEl.textContent = `${free().toLocaleString('en-US')} free`
+    if (freeEl) freeEl.textContent = `${commas(free())} free`
   }
   const touch = matchMedia('(hover: none)').matches
   const idle = () =>
@@ -207,8 +218,11 @@ export function startSeatMap(root: HTMLElement) {
     const wy = y / k + oy
     const z = k * ZOOM
     const reach = LENS / z + 4
-    const near: Seat[] = []
-    for (const s of seats) if (Math.abs(s.x - wx) < reach && Math.abs(s.y - wy) < reach) near.push(s)
+    near.length = 0
+    for (let bx = Math.floor((wx - reach) / BIN); bx <= Math.floor((wx + reach) / BIN); bx++)
+      for (let by = Math.floor((wy - reach) / BIN); by <= Math.floor((wy + reach) / BIN); by++)
+        for (const s of bins.get(bx * 1000 + by) ?? [])
+          if (Math.abs(s.x - wx) < reach && Math.abs(s.y - wy) < reach) near.push(s)
     ctx!.save()
     ctx!.beginPath()
     ctx!.arc(x, y, LENS, 0, Math.PI * 2)
