@@ -260,21 +260,21 @@ export function Home() {
           </h2>
           <article className="h-lead" aria-labelledby="work-tixters">
             <header className="h-lead-head">
+              <h3 id="work-tixters" style={{ viewTransitionName: `vt-title-${tixters.slug}` }}>
+                One place to create events, sell tickets and run the door
+              </h3>
               <div>
-                <h3 id="work-tixters" style={{ viewTransitionName: `vt-title-${tixters.slug}` }}>
-                  One place to create events, sell tickets and run the door
-                </h3>
                 <p>
                   Tixters is live with real organisers. I shaped the product, designed its rebuild and built most of the
                   apps their staff use.
                 </p>
+                <a className="h-lead-go" href={tixters.path}>
+                  Read the case study<span className="vh">: Tixters</span>
+                  <span className="arr" aria-hidden="true">
+                    →
+                  </span>
+                </a>
               </div>
-              <a className="h-read" href={tixters.path}>
-                Read the case study<span className="vh">: Tixters</span>{' '}
-                <span className="arr" aria-hidden="true">
-                  →
-                </span>
-              </a>
             </header>
             <ProductTour />
           </article>
