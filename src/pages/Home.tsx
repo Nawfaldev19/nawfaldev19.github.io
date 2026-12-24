@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { editors, reportPerformance, tixters } from '../content/cases'
 import { BeforeAfter } from '../components/BeforeAfter'
 import { SeatMap } from '../components/WorkCard'
-import { ProductTour, TourWaves } from '../components/ProductTour'
+import { ProductTour, TourWaves, Waves } from '../components/ProductTour'
 import { ContactCta, HeroCta } from '../components/Contact'
 import { tixtersQuotes } from '../content/quotes'
 import { LINKS, NAME } from '../site'
@@ -400,6 +400,7 @@ export function Home() {
       </section>
 
       <section id="contact" className="contact-band" aria-labelledby="contact-h">
+        <Waves once />
         <div className="wrap">
           <div className="contact">
             <h2 id="contact-h">

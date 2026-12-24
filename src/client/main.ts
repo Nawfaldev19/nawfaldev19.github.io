@@ -144,19 +144,21 @@ function setupSeatMap() {
   io.observe(el)
 }
 
-/** Home: Tixters' waves behind the lead project. They stay still for reduced motion. */
+/** Home: the waves behind the lead project and the closing section. They stay still for reduced motion. */
 function setupWaves() {
-  const box = document.querySelector<HTMLElement>('[data-waves]')
-  if (!box || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const boxes = document.querySelectorAll<HTMLElement>('[data-waves]')
+  if (!boxes.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const io = new IntersectionObserver(
-    ([e]) => {
-      if (!e.isIntersecting) return
-      io.disconnect()
-      import('./waves').then(({ startWaves }) => startWaves(box)).catch(() => {})
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue
+        io.unobserve(e.target)
+        import('./waves').then(({ startWaves }) => startWaves(e.target as HTMLElement)).catch(() => {})
+      }
     },
     { rootMargin: '400px 0px' },
   )
-  io.observe(box)
+  boxes.forEach((box) => io.observe(box))
 }
 
 /** Home: the two Before / After panels. For reduced motion they show each state as a still picture. */

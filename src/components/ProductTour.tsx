@@ -39,7 +39,7 @@ const SCREENS: Screen[] = [
   },
 ]
 
-/** The five wave bands behind the panel: Tixters' own background. src/client/waves.ts moves them. */
+/** Five wave bands, the shape of Tixters' own background. src/client/waves.ts moves them. */
 const WAVES = [
   'M0 200 C 240 120 480 290 720 210 C 960 130 1200 292 1440 208 C 1680 126 1920 294 2160 212 C 2400 132 2640 290 2880 204 L2880 420 L0 420Z',
   'M0 240 C 300 170 520 322 800 250 C 1080 180 1240 322 1520 252 C 1800 184 1980 324 2260 248 C 2540 174 2700 312 2880 242 L2880 420 L0 420Z',
@@ -48,16 +48,22 @@ const WAVES = [
   'M0 348 C 420 318 700 372 1080 342 C 1460 312 1700 372 2080 344 C 2460 316 2660 366 2880 342 L2880 420 L0 420Z',
 ]
 
+export function Waves({ once = false }: { once?: boolean }) {
+  return (
+    <div className="waves" data-waves={once ? 'once' : ''} aria-hidden="true">
+      {WAVES.map((d) => (
+        <svg key={d} viewBox="0 0 2880 420" preserveAspectRatio="none">
+          <path d={d} />
+        </svg>
+      ))}
+    </div>
+  )
+}
+
 export function TourWaves() {
   return (
     <>
-      <div className="waves" data-waves="" aria-hidden="true">
-        {WAVES.map((d) => (
-          <svg key={d} viewBox="0 0 2880 420" preserveAspectRatio="none">
-            <path d={d} />
-          </svg>
-        ))}
-      </div>
+      <Waves />
       <button className="wave-pause" type="button" aria-label="Pause background" hidden>
         <span aria-hidden="true"></span>
       </button>
