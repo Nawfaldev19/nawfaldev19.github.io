@@ -39,4 +39,5 @@
 .f3-top { justify-content: space-between; flex-wrap: nowrap; }
 @media (pointer: coarse) {
   .f3-seg button, .f3-btn { min-height: var(--size-tap); min-width: var(--size-tap); }
+  .f3-range { height: var(--size-tap); }
 }

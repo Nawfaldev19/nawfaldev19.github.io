@@ -50,6 +50,14 @@ function Name({ children }: { children: string }) {
   )
 }
 
+/** Says when a token has another value on some screens. */
+function Elsewhere({ name }: { name: string }) {
+  const other = theme.screens.flatMap((s) =>
+    s.tokens.filter((t) => t.name === name).map((t) => `${s.name}: ${short(t.value)}`),
+  )
+  return other.length ? <span className="th-value">{other.join(' · ')}</span> : null
+}
+
 function Table({ tokens, show }: { tokens: Token[]; show: (t: Token) => ReactNode }) {
   return (
     <div className="th-rows">
@@ -59,6 +67,7 @@ function Table({ tokens, show }: { tokens: Token[]; show: (t: Token) => ReactNod
           <div className="th-what">
             <Name>{t.name}</Name>
             <span className="th-value">{short(t.value)}</span>
+            <Elsewhere name={t.name} />
             {t.use ? <span className="th-use">{t.use}</span> : null}
           </div>
         </div>
@@ -76,6 +85,7 @@ function Tiles({ tokens, show, small }: { tokens: Token[]; show?: (t: Token) => 
           {show?.(t)}
           <Name>{t.name}</Name>
           <span className="th-value">{short(t.value)}</span>
+          <Elsewhere name={t.name} />
           {t.use ? <span className="th-use">{t.use}</span> : null}
         </li>
       ))}
@@ -1336,7 +1346,8 @@ export function Theme() {
               change.
             </li>
             <li>
-              <strong>Focus:</strong> a 2px orange ring, 2px away from the thing it marks. Never removed.
+              <strong>Focus:</strong> a 2px orange ring around the thing it marks. In the node editor demo, a chosen
+              wire turns orange instead.
             </li>
             <li>
               <strong>Keyboard:</strong> everything can be done with Tab, in reading order. A picture that repeats the
@@ -1401,7 +1412,7 @@ export function Theme() {
             </li>
             <li>
               <strong>Add a component:</strong> one file in <code>src/theme/components/</code>, phone and tablet rules
-              beside it, then show it on this page.
+              beside it. List it in <code>src/styles/site.css</code>, then show it on this page.
             </li>
             <li>
               <strong>Run</strong> <code>npm run lint</code>. It fails on loose colours, sizes, shadows and screen

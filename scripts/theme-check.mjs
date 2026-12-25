@@ -58,6 +58,29 @@ const used = everything
 for (const n of names)
   if (!new RegExp(`(var\\(|['"\`])${n}(?![\\w-])`).test(used)) report(TOKENS, 1, `${n} is never used`)
 
+// The theme page shows every component file, and its index lists every sample.
+const PAGE = 'src/pages/Theme.tsx'
+const page = read(PAGE)
+const index = page.slice(page.indexOf('const PIECES'), page.indexOf('const pieceId'))
+const samples = [...page.matchAll(/<Piece\s+name="([^"]+)"/g)].map((m) => m[1])
+for (const n of samples) if (!index.includes(`'${n}'`)) report(PAGE, 1, `"${n}" isn't in the component index (PIECES)`)
+for (const [, n] of index.matchAll(/'([^']+)'(?=[,\]])/g))
+  if (!samples.includes(n) && !index.includes(`'${n}', [`) && !new RegExp(`'${n}',\\s*\\[`).test(index))
+    report(PAGE, 1, `"${n}" is in the component index but has no sample`)
+const shown = new Set([PAGE, 'src/components/Document.tsx', 'src/components/Footer.tsx'])
+for (const f of shown)
+  for (const [, from] of read(f).matchAll(/from '(\.[^'?]+)'/g))
+    for (const ext of ['.tsx', '.ts']) {
+      const next = relative(root, join(root, f, '..', from + ext))
+      if (!from.endsWith('.css') && code.includes(next)) shown.add(next)
+    }
+const onPage = [...shown].map(read).join('\n')
+for (const f of list('src/theme/components', /\.css$/)) {
+  const classes = new Set([...read(f).matchAll(/\.([a-z][\w-]+)(?=[\s,.:{>)[])/g)].map((m) => m[1]))
+  if (![...classes].some((c) => new RegExp(`(?<![\\w-])${c}(?![\\w-])`).test(onPage)) && !f.endsWith('motion.css'))
+    report(f, 1, 'nothing from this file is shown on /theme/')
+}
+
 for (const f of ['src/components/Document.tsx', 'playground/index.html'])
   if (!read(f).toLowerCase().includes(`content="${theme.values['--color-page']}"`))
     report(f, 1, 'theme-color must match --color-page')
