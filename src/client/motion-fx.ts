@@ -16,13 +16,6 @@ function staggerBlocks() {
   }
 }
 
-/** Section title accents draw in as their heading arrives. */
-function drawHeads() {
-  for (const head of document.querySelectorAll<HTMLElement>('.sec-head')) {
-    inView(head, () => head.classList.add('drawn'), { margin: '0px 0px -10% 0px' })
-  }
-}
-
 /** The portrait drifts up a little as the hero scrolls away (desktop only). */
 function parallax() {
   const hero = document.querySelector<HTMLElement>('.hero')
@@ -135,7 +128,6 @@ export function startFx() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
   document.documentElement.classList.add('fx')
   staggerBlocks()
-  drawHeads()
   parallax()
   navIndicator()
   glowFollow()

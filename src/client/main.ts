@@ -1,8 +1,5 @@
-// Client module on every page: the copy-email buttons, plus the Ink Field background loaded
-// lazily after first paint (it never blocks rendering). The field only starts when the page has
-// a [data-ink] layer, which Document.tsx renders when INK_FIELD is on. Everything else is static HTML.
-
-import { setupLightbox } from './lightbox'
+// Client module on every page. Each piece below looks for its own markup and does nothing without it;
+// the pages are complete, readable HTML before any of this runs.
 
 function setupCopy() {
   if (!navigator.clipboard) return
@@ -35,29 +32,6 @@ function setupCopy() {
       )
     })
   }
-}
-
-function startInk() {
-  const host = document.querySelector<HTMLElement>('[data-ink]')
-  const canvas = host?.querySelector<HTMLCanvasElement>('canvas.ink')
-  if (!host || !canvas) return
-  // Respect the browser's data-saver setting: the page is complete without the field.
-  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-  if (conn?.saveData) return
-  import('./ink-field')
-    .then(({ startInkField }) => {
-      startInkField(canvas, host)
-      host.classList.add('ink-on')
-    })
-    .catch(() => {
-      // The field is decorative; if the chunk fails to load the page stays as it is.
-    })
-}
-
-function whenIdle(fn: () => void) {
-  const go = () => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200))
-  if (document.readyState === 'complete') go()
-  else addEventListener('load', go, { once: true })
 }
 
 /** Disclosures marked .wide are only folded on phones: open them on wider screens. */
@@ -325,15 +299,6 @@ function setupStory() {
   })
 }
 
-/** The "Selected work" cue at the foot of the first screen goes away once the reader scrolls. */
-function setupCue() {
-  const cue = document.querySelector<HTMLElement>('.scroll-cue')
-  if (!cue) return
-  const on = () => cue.classList.toggle('gone', scrollY > 60)
-  addEventListener('scroll', on, { passive: true })
-  on()
-}
-
 /** Home work visuals: each plays once, when enough of it is on screen to be watched. */
 function setupPlay() {
   const figs = document.querySelectorAll<HTMLElement>('[data-play]')
@@ -364,12 +329,9 @@ setupPlay()
 setupMarquee()
 startMotion()
 setupStory()
-setupCue()
 setupSeatMap()
 setupWaves()
 setupBeforeAfter()
 showPath()
 openWide()
 setupCopy()
-setupLightbox()
-whenIdle(startInk)
