@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import * as si from 'simple-icons'
+import { tixtersQuotes } from '../content/quotes'
 import { NAME } from '../site'
 import { IconPause } from './Icons'
 
@@ -170,7 +171,7 @@ export function Faq() {
 }
 
 /** Opening a 2,000-node diagram in the open-source canvas, drawn to scale and played in real time. */
-export function OpenRace() {
+function OpenRace() {
   return (
     <div className="race" data-play="">
       <p className="vh">Time to open a 2,000-node diagram: 2,196 milliseconds before, 161 milliseconds after.</p>
@@ -234,5 +235,75 @@ export function Marquee() {
         <IconPause size={14} />
       </button>
     </section>
+  )
+}
+
+const aiWork: [string, string][] = [
+  ['AI drafts, I decide.', 'I plan the work and review changes against a spec and tests before they merge.'],
+  ['People at the gates.', 'Three approvals per ticket: scope, go and ready. The workflow has handled 50+ tickets.'],
+  ['Measured, not claimed.', "I quote a speed-up only where there's a before and an after."],
+]
+
+/** How AI is used in the work: three rules on a white band. */
+export function HowIWork() {
+  return (
+    <section className="h-ai" id="how" aria-labelledby="how-h">
+      <div className="wrap">
+        <h2 id="how-h">
+          How I <em>work</em> with AI
+        </h2>
+        <ul>
+          {aiWork.map(([t, d]) => (
+            <li key={t}>
+              <strong>{t}</strong> {d}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+/** The owner's quote in full; the developer's first sentence. Both run in full on the Tixters page. */
+const quotes = [
+  tixtersQuotes[0],
+  { ...tixtersQuotes[1], text: tixtersQuotes[1].text.slice(0, tixtersQuotes[1].text.indexOf('. ') + 1) },
+]
+
+/** Two quotes set as large text, not boxed. */
+export function HomeQuotes() {
+  return (
+    <section className="h-quotes" aria-label="What the Tixters team says">
+      <div className="wrap">
+        {quotes.map((q) => (
+          <figure key={q.who} data-rv>
+            <blockquote>
+              <p>{q.text}</p>
+            </blockquote>
+            <figcaption>{q.who}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+/** The open-source demo, on the dark card. */
+export function OpenSourceCard() {
+  return (
+    <article className="h-oss" data-rv>
+      <h3>A 2,000-node diagram that opens in 161 ms</h3>
+      <p>My open-source canvas, where several people edit one diagram at once.</p>
+      <OpenRace />
+      <p className="h-src">Played in real time. Median of 3 runs on one laptop, headless Chromium.</p>
+      <p className="h-oss-links">
+        <a className="btn primary" href="https://live-canvas-web.onrender.com">
+          Open the live demo
+        </a>
+        <a className="btn" href="https://github.com/Nawfaldev19/realtime-reactflow-canvas">
+          Read the code
+        </a>
+      </p>
+    </article>
   )
 }

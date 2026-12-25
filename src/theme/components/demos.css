@@ -53,12 +53,12 @@
   flex-wrap: wrap;
   gap: var(--space-10);
 }
-.home .h-oss .btn {
+.h-oss .btn {
   border-color: var(--color-line-dark-strong);
   background: transparent;
   color: var(--color-on-dark);
 }
-.home .h-oss .btn.primary {
+.h-oss .btn.primary {
   border-color: var(--color-on-dark);
   background: var(--color-page);
   color: var(--color-text);

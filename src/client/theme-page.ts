@@ -54,4 +54,25 @@ export function startThemePage(page: HTMLElement) {
   }
   mark()
   addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true })
+  showStates()
+}
+
+/** Samples marked data-state show a state without being touched: the site's own rules, copied with the state's name. */
+function showStates() {
+  const names: [RegExp, string][] = [
+    [/:hover/g, '[data-state="hover"]'],
+    [/:focus-visible/g, '[data-state="focus"]'],
+    [/:active/g, '[data-state="active"]'],
+  ]
+  // Each copy goes right after its original, so the order in which rules win stays the same.
+  const copy = (list: CSSStyleSheet | CSSMediaRule) => {
+    for (let i = list.cssRules.length - 1; i >= 0; i--) {
+      const rule = list.cssRules[i]
+      if (rule instanceof CSSMediaRule) copy(rule)
+      if (!(rule instanceof CSSStyleRule)) continue
+      const selector = names.reduce((text, [from, to]) => text.replace(from, to), rule.selectorText)
+      if (selector !== rule.selectorText) list.insertRule(`${selector}{${rule.style.cssText}}`, i + 1)
+    }
+  }
+  for (const sheet of document.styleSheets) copy(sheet)
 }

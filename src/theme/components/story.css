@@ -410,3 +410,11 @@
     gap: var(--space-6);
   }
 }
+/* On paper every step carries its own picture, so the rail, the line and the pinned stage go. */
+@media print {
+  .story-rail,
+  .story-ribbon,
+  .story-stage {
+    display: none !important;
+  }
+}

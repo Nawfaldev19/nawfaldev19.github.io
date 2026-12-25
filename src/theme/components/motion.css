@@ -10,7 +10,7 @@
     transform: none;
   }
   .mo [data-rv].below {
-    transform: translateY(10px);
+    transform: translateY(12px);
     transition:
       opacity var(--time-move) var(--ease-out),
       transform var(--time-move) var(--ease-out);

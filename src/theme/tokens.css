@@ -235,8 +235,8 @@
   --radius-xs: 4px; /* Bars, focus rings */
   --radius-sm: 6px; /* Small labels, Copy, tooltips */
   --radius-md: 10px; /* Buttons */
-  --radius-lg: 14px; /* Rows, phone buttons */
-  --radius-xl: 18px; /* Frames and boxes */
+  --radius-lg: 14px; /* Rows, quotes, charts, window frames */
+  --radius-xl: 18px; /* Picture wells, and screens inside a window */
   --radius-2xl: 22px; /* Menus, small cards */
   --radius-card: 24px; /* Cards, product windows */
   --radius-panel: 32px; /* Large panels */
@@ -251,20 +251,21 @@
   --shadow-window: 0 0 0 1px var(--color-edge), 0 36px 70px -36px rgb(17 24 39 / 32%); /* Product windows */
   --shadow-card: 0 18px 40px -24px rgb(28 25 23 / 30%); /* Boxes and frames */
   --shadow-float:
-    0 8px 24px rgb(28 25 23 / 8%), 0 1px 0 rgb(28 25 23 / 4%); /* Header, badges, the primary button while hovered */
+    0 8px 24px rgb(28 25 23 / 8%), 0 1px 0 rgb(28 25 23 / 4%); /* Header, badges */
   --shadow-menu: 0 20px 50px rgb(28 25 23 / 14%); /* Phone menu */
   --glass: blur(16px) saturate(150%); /* What shows through the header once it floats */
   --shadow-halo: 0 0 0 4px rgb(194 65 12 / 15%); /* Around the current step's dot */
   --shadow-live: 0 0 0 3px color-mix(in srgb, var(--color-ok) 20%, transparent); /* Live dot */
   --shadow-live-wide: 0 0 0 6px color-mix(in srgb, var(--color-ok) 6%, transparent); /* Live dot, mid-pulse */
+  --shadow-button: 0 8px 20px rgb(28 25 23 / 18%); /* Primary button while hovered */
   --shadow-photo: 0 18px 40px rgb(28 25 23 / 14%); /* The photo */
   --shadow-sheet:
     0 0 0 1px var(--color-edge), 0 -10px 60px -20px rgb(154 52 18 / 45%); /* The CV sheet, lit from below */
 
   /* @group Motion: Speed */
-  --time-fast: 0.15s; /* Colour changes */
-  --time-base: 0.25s; /* Hover movement */
-  --time-swap: 0.35s; /* Cross-fades */
+  --time-fast: 0.15s; /* Colour changes, small nudges, the menu opening */
+  --time-base: 0.25s; /* Hover movement, the header changing */
+  --time-swap: 0.35s; /* Cross-fades, the header's marker */
   --time-move: 0.45s; /* Switches, cards arriving */
   --time-enter: 0.6s; /* First-screen entrance */
   --time-draw: 0.9s; /* Drawn lines, the photo settling */
@@ -283,33 +284,25 @@
   /* @group Layers | Stacking order. */
   --layer-below: -1; /* Waves and glow */
   --layer-raised: 1; /* Above its neighbours, inside one component */
-  --layer-bar: 10; /* Bars that stick below the header */
+  --layer-bar: 10; /* Bars that stick below the header, like the one on this page */
   --layer-moving: 15; /* The header while pages cross-fade */
   --layer-header: 20; /* The sticky header */
   --layer-skip: 50; /* "Skip to content" */
 }
 
 /*
- * Where layouts may change. The four screens below also change values.
+ * Where layouts may change. The three screens below also change values.
  * @edge 350px wide | The narrowest phones (320px): paired buttons stack
  * @edge 380px wide | Small phones: the header and product window tighten
  * @edge 640px wide | Phones: one column
  * @edge 720px wide | Two project panels fit side by side; the playground's demos reach full size
- * @edge 900px wide | Small tablets: large two-column layouts stack
- * @edge 1000px wide | Tablets: the menu folds away
+ * @edge 900px wide | Small tablets: large two-column layouts stack and the menu folds away
+ * @edge 1000px wide | Tablets: columns tighten and tablet sizes apply
  * @edge 1100px wide | The scroll story has room to pin its picture
- * @edge 1600px wide | Wide screens
  * @edge 480px tall | Phones held sideways: the header stops following
  * @edge 800px tall | Short laptops: titles and windows follow the height
  * @edge 960px tall | Laptops: the home opening fills the first screen
  */
-
-/* @screen Wide | 1600px and up */
-@media (min-width: 1600px) {
-  :root {
-    --size-page: 1400px;
-  }
-}
 
 /* @screen Tablet | 641 to 1000px */
 @media (min-width: 641px) and (max-width: 1000px) {

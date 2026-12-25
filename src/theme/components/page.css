@@ -139,6 +139,12 @@
   .pg .pg-panel {
     margin-top: var(--space-14);
   }
+  .pg-stats > div {
+    padding-inline: var(--space-16);
+  }
+  .pg-stats > div:nth-child(odd) {
+    padding-left: 0;
+  }
   .pg-stats dt {
     font-size: var(--text-sm);
   }

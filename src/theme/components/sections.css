@@ -12,7 +12,7 @@
   letter-spacing: var(--tracking-heading);
   margin-bottom: var(--space-32);
 }
-.home .h-src {
+.h-oss .h-src {
   margin: 0 0 var(--space-20);
   font-size: var(--text-xs);
   line-height: var(--leading-text);

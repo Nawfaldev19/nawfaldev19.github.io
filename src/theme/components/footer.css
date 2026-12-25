@@ -26,7 +26,7 @@
   text-decoration: underline;
   text-decoration-color: var(--color-underline);
   text-underline-offset: 4px;
-  transition: text-decoration-color var(--time-fast);
+  transition: text-decoration-color var(--time-fast) var(--ease-out);
 }
 .foot-links a:hover {
   text-decoration-color: var(--color-accent);

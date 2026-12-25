@@ -7,7 +7,19 @@ import { Call, Chart, ContactBand, Engineers, Moves, NextWork, Pair } from '../c
 import { LockCard } from '../components/CaseStory'
 import { EmailCopy } from '../components/Contact'
 import { CvJob, CvSheet, CvSkills } from '../components/CvParts'
-import { AlsoBuilt, Facts, Faq, Jobs, Marquee, OpenRace, Portrait, Proof } from '../components/HomeParts'
+import {
+  AlsoBuilt,
+  Facts,
+  Faq,
+  HomeQuotes,
+  HowIWork,
+  Jobs,
+  Marquee,
+  OpenSourceCard,
+  Portrait,
+  Proof,
+} from '../components/HomeParts'
+import { MenuSheet } from '../components/Header'
 import * as Icons from '../components/Icons'
 import { ProductTour, TourWaves, Waves } from '../components/ProductTour'
 import { Quotes } from '../components/Quotes'
@@ -146,6 +158,31 @@ function Piece({
   )
 }
 
+const STATES = [
+  ['Rest', undefined],
+  ['Hover', 'hover'],
+  ['Focus', 'focus'],
+  ['Pressed', 'active'],
+] as const
+
+/** Each state side by side. src/client/theme-page.ts copies the site's own :hover, :focus-visible and :active rules. */
+function States({ rows }: { rows: [string, (state?: string) => ReactNode][] }) {
+  return (
+    <div className="th-states">
+      {rows.map(([name, draw]) => (
+        <ul key={name} aria-label={`${name}: states`}>
+          {STATES.map(([label, state]) => (
+            <li key={label}>
+              {draw(state)}
+              <span className="th-value">{label}</span>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  )
+}
+
 const CONTENTS: [string, string][] = [
   ['principles', 'Principles'],
   ['colour', 'Colour'],
@@ -164,7 +201,8 @@ const CONTENTS: [string, string][] = [
 
 /** Component groups, in page order, for the index at the top of the section. */
 const PIECES: [string, string[]][] = [
-  ['Actions and links', ['Buttons', 'Arrow link', 'Text links', 'Icon button', 'Email row', 'Skip link']],
+  ['Every page', ['Header', 'Phone menu', 'Footer', 'Skip link']],
+  ['Actions and links', ['Buttons', 'Arrow link', 'Text links', 'Icon button', 'Email row', 'Back link']],
   ['Small pieces', ['Tags', 'Status dot', 'Proof list', 'Facts', 'Card', 'Key numbers', 'Fold', 'Questions']],
   [
     'Pictures and data',
@@ -174,9 +212,10 @@ const PIECES: [string, string[]][] = [
       'Project panel',
       'Before and after',
       'Bar chart',
-      'Race',
+      'Open-source card',
       'Seat map',
       'Window frame',
+      'Scroll story',
       'Lock card',
       'Missing seat',
     ],
@@ -193,6 +232,8 @@ const PIECES: [string, string[]][] = [
       'Statement',
       'Side by side',
       'Quotes',
+      'Large quotes',
+      'How I work',
       'More work',
       'Closing band',
     ],
@@ -451,7 +492,7 @@ export function Theme() {
         <Part
           id="screens"
           title="Screens"
-          intro="Sizes change in the theme first, on four kinds of screen. A component adds its own rule only when its layout changes, and only at the widths below."
+          intro="Sizes change in the theme first, on three kinds of screen. A component adds its own rule only when its layout changes, and only at the widths below."
         >
           <div className="th-screens">
             <section>
@@ -515,13 +556,25 @@ export function Theme() {
           <h3 className="th-sub">Depth</h3>
           <p className="th-note">{group('Shape', 'Depth').note}</p>
           <ul className="th-tiles">
-            {group('Shape', 'Depth').tokens.map((t) => (
-              <li key={t.name}>
-                <span className="th-depth" style={{ boxShadow: ref(t.name) }}></span>
-                <Name>{t.name}</Name>
-                <span className="th-use">{t.use}</span>
-              </li>
-            ))}
+            {group('Shape', 'Depth').tokens.map((t) =>
+              t.name === '--glass' ? (
+                <li key={t.name}>
+                  <span className="th-depth th-behind">
+                    <span style={{ backdropFilter: ref(t.name) }}></span>
+                  </span>
+                  <Name>{t.name}</Name>
+                  <span className="th-value">{t.value}</span>
+                  <span className="th-use">{t.use}</span>
+                </li>
+              ) : (
+                <li key={t.name}>
+                  <span className="th-depth" style={{ boxShadow: ref(t.name) }}></span>
+                  <Name>{t.name}</Name>
+                  <span className="th-value">{short(t.value)}</span>
+                  <span className="th-use">{t.use}</span>
+                </li>
+              ),
+            )}
           </ul>
         </Part>
 
@@ -576,13 +629,16 @@ export function Theme() {
             <li>
               <strong>Hover</strong> moves arrows 5px and lifts buttons 2px. Cards change their outline, not their size.
             </li>
+            <li>
+              <strong>The header's marker</strong> is the only spring: it overshoots a little, then settles.
+            </li>
           </ul>
         </Part>
 
         <Part
           id="icons"
           title="Icons"
-          intro="Thin outlines on a 24px grid, drawn in the text colour. An icon never stands alone without a label for screen readers."
+          intro="Thin outlines on a 24px grid, in the text colour. Logos are filled, as their owners draw them. An icon never stands alone without a label for screen readers. Ticks, locks and arrows are drawn by the parts that use them."
         >
           <ul className="th-icons">
             {Object.entries(Icons).map(([name, Icon]) => (
@@ -609,27 +665,86 @@ export function Theme() {
               </div>
             ))}
           </nav>
-          <p className="th-kind">Actions and links</p>
+          <p className="th-kind">
+            Every page <a href="#components">All components</a>
+          </p>
+          <Piece
+            name="Header"
+            code="<Header current />"
+            file="Header.tsx"
+            use="A floating pill: name, four links, two profiles, one black button. It hides while reading down and returns on the way up. The marker behind the links follows the pointer, then the section in view."
+            avoid="a second row, or more than four links."
+            states="clear at the top; frosted with a shadow once the page moves; hidden while scrolling down; folded into a menu at 900px and below; an icon instead of the button at 380px and below"
+          >
+            <p className="th-note">It's at the top of this page. Scroll up a little to bring it back.</p>
+          </Piece>
+          <Piece
+            name="Phone menu"
+            code="<MenuSheet current />"
+            file="Header.tsx"
+            use="Every page, one tap each, with an icon and a full-height row. It opens under the header."
+            states="closed, open, current page; closes with Escape or a tap outside; works without JavaScript"
+          >
+            <div className="th-narrow th-sheet">
+              <MenuSheet current="/cv/" />
+            </div>
+          </Piece>
+          <Piece
+            name="Footer"
+            code="<Footer buildDate />"
+            file="Footer.tsx"
+            use="One quiet line: name, the date the site was last updated, and the links that didn't fit above."
+            avoid="anything a visitor must see."
+            states="a hairline above it on pages that don't end with the closing band"
+          >
+            <p className="th-note">It's at the bottom of this page.</p>
+          </Piece>
+          <Piece
+            name="Skip link"
+            code=".skip"
+            file="elements.css"
+            use="The first thing the Tab key reaches: jumps over the header. Press Tab at the top of any page to see it."
+            states="hidden until focused"
+          >
+            <a className="skip th-skip" href="#main">
+              Skip to content
+            </a>
+          </Piece>
+          <p className="th-kind">
+            Actions and links <a href="#components">All components</a>
+          </p>
           <Piece
             name="Buttons"
             code=".btn, .btn.primary"
             file="buttons.css"
             use="One black button per view for the main action. Outlined buttons for everything beside it."
             avoid="moving between pages inside text. Use a link."
-            states="hover, focus ring, on dark"
+            states="rest, hover, focus, pressed; on dark both turn light, as in the open-source card"
           >
-            <div className="th-line">
-              <a className="btn primary btn-go" href="#c-buttons">
-                Email me
-                <span className="go" aria-hidden="true">
-                  →
-                </span>
-              </a>
-              <a className="btn" href="#c-buttons">
-                <Icons.IconFile size={16} />
-                Download CV
-              </a>
-            </div>
+            <States
+              rows={[
+                [
+                  'Main',
+                  (state) => (
+                    <a className="btn primary btn-go" href="#c-buttons" data-state={state}>
+                      Email me
+                      <span className="go" aria-hidden="true">
+                        →
+                      </span>
+                    </a>
+                  ),
+                ],
+                [
+                  'Beside it',
+                  (state) => (
+                    <a className="btn" href="#c-buttons" data-state={state}>
+                      <Icons.IconFile size={16} />
+                      Download CV
+                    </a>
+                  ),
+                ],
+              ]}
+            />
           </Piece>
           <Piece
             name="Arrow link"
@@ -638,12 +753,21 @@ export function Theme() {
             use="The way into a case study. The arrow moves 5px on hover."
             states="hover, focus ring"
           >
-            <a className="h-lead-go" href="#c-arrow-link">
-              Read the case study
-              <span className="arr" aria-hidden="true">
-                →
-              </span>
-            </a>
+            <States
+              rows={[
+                [
+                  'Arrow link',
+                  (state) => (
+                    <a className="h-lead-go" href="#c-arrow-link" data-state={state}>
+                      Read the case study
+                      <span className="arr" aria-hidden="true">
+                        →
+                      </span>
+                    </a>
+                  ),
+                ],
+              ]}
+            />
           </Piece>
           <Piece
             name="Text links"
@@ -653,14 +777,26 @@ export function Theme() {
             avoid="links inside a sentence. Those need no class."
             states="hover turns the underline orange"
           >
-            <div className="th-line">
-              <a className="link" href="#c-text-links">
-                LinkedIn
-              </a>
-              <a className="link quiet" href="#c-text-links">
-                GitHub
-              </a>
-            </div>
+            <States
+              rows={[
+                [
+                  'Link',
+                  (state) => (
+                    <a className="link" href="#c-text-links" data-state={state}>
+                      LinkedIn
+                    </a>
+                  ),
+                ],
+                [
+                  'Quiet',
+                  (state) => (
+                    <a className="link quiet" href="#c-text-links" data-state={state}>
+                      GitHub
+                    </a>
+                  ),
+                ],
+              ]}
+            />
           </Piece>
           <Piece
             name="Icon button"
@@ -684,17 +820,21 @@ export function Theme() {
             <EmailCopy />
           </Piece>
           <Piece
-            name="Skip link"
-            code=".skip"
-            file="elements.css"
-            use="The first thing the Tab key reaches: jumps over the header. Press Tab at the top of any page to see it."
-            states="hidden until focused"
+            name="Back link"
+            code=".cs-back"
+            file="case.css"
+            use="The way back to all work, at the top of a case study. The one arrow that points left."
+            states="hover"
           >
-            <a className="skip th-skip" href="#main">
-              Skip to content
-            </a>
+            <p className="cs-back">
+              <a href="/#work">
+                <span aria-hidden="true">←</span> All work
+              </a>
+            </p>
           </Piece>
-          <p className="th-kind">Small pieces</p>
+          <p className="th-kind">
+            Small pieces <a href="#components">All components</a>
+          </p>
           <Piece
             name="Tags"
             code="<Chips tags />"
@@ -788,7 +928,9 @@ export function Theme() {
           >
             <Faq />
           </Piece>
-          <p className="th-kind">Pictures and data</p>
+          <p className="th-kind">
+            Pictures and data <a href="#components">All components</a>
+          </p>
           <Piece
             name="Portrait"
             code="<Portrait />"
@@ -870,35 +1012,35 @@ export function Theme() {
             use="Before and after, drawn to scale from zero. Grey is before, orange is after."
             avoid="more than three groups, or an axis that doesn't start at zero."
           >
-            <Chart
-              label="Database queries per load. Before: 12,000+. After: about 9."
-              height={62}
-              caption="Drawn to scale. The orange bar would be thinner than a pixel, so it is drawn 3 pixels wide."
-            >
-              <text className="lab" x="0" y="14">
-                Finance report
-              </text>
-              <rect className="bar-b" x="0" y="22" width="78%" height="14" rx="2" />
-              <text x="78%" dx="8" y="33">
-                12,000+
-              </text>
-              <rect className="bar-a" x="0" y="40" width="3" height="14" rx="1" />
-              <text x="3" dx="8" y="51">
-                about 9
-              </text>
-            </Chart>
+            <div className="cs-fig">
+              <Chart
+                label="Database queries per load. Before: 12,000+. After: about 9."
+                height={62}
+                caption="Drawn to scale. The orange bar would be thinner than a pixel, so it is drawn 3 pixels wide."
+              >
+                <text className="lab" x="0" y="14">
+                  Finance report
+                </text>
+                <rect className="bar-b" x="0" y="22" width="78%" height="14" rx="2" />
+                <text x="78%" dx="8" y="33">
+                  12,000+
+                </text>
+                <rect className="bar-a" x="0" y="40" width="3" height="14" rx="1" />
+                <text x="3" dx="8" y="51">
+                  about 9
+                </text>
+              </Chart>
+            </div>
           </Piece>
           <Piece
-            name="Race"
-            code="<OpenRace />"
+            name="Open-source card"
+            code="<OpenSourceCard />"
             file="HomeParts.tsx"
-            use="Two durations played in real time, so the difference is felt. For the dark card."
+            use="The one dark card on home. Two durations are played in real time, so the difference is felt."
             avoid="times over three seconds."
-            states="plays once when seen"
+            states="the race plays once when seen; both buttons turn light on dark"
           >
-            <div className="h-oss">
-              <OpenRace />
-            </div>
+            <OpenSourceCard />
           </Piece>
           <Piece
             name="Seat map"
@@ -927,6 +1069,20 @@ export function Theme() {
             </Frame>
           </Piece>
           <Piece
+            name="Scroll story"
+            code="<CaseStory steps />"
+            file="CaseStory.tsx"
+            use="A project told in steps. The picture stays put while the words scroll past, and a line draws itself down the side."
+            avoid="home, or more than one story on a page."
+            states="pinned from 1100px wide; below that, for reduced motion and without JavaScript, each step shows its own picture"
+          >
+            <p>
+              <a className="btn" href="/work/tixters/#what-i-did">
+                See it on the Tixters page
+              </a>
+            </p>
+          </Piece>
+          <Piece
             name="Lock card"
             code="<LockCard />"
             file="CaseStory.tsx"
@@ -943,7 +1099,9 @@ export function Theme() {
           >
             <MissingSeat />
           </Piece>
-          <p className="th-kind">Page sections</p>
+          <p className="th-kind">
+            Page sections <a href="#components">All components</a>
+          </p>
           <Piece
             name="Skills strip"
             code="<Marquee />"
@@ -1048,6 +1206,24 @@ export function Theme() {
             <Quotes quotes={tixtersQuotes} />
           </Piece>
           <Piece
+            name="Large quotes"
+            code="<HomeQuotes />"
+            file="HomeParts.tsx"
+            use="The same words on home: large, on the page, no boxes."
+            wide
+          >
+            <HomeQuotes />
+          </Piece>
+          <Piece
+            name="How I work"
+            code="<HowIWork />"
+            file="HomeParts.tsx"
+            use="A white band with a heading on the left and three short rules on the right."
+            wide
+          >
+            <HowIWork />
+          </Piece>
+          <Piece
             name="More work"
             code="<NextWork cases />"
             file="Case.tsx"
@@ -1063,16 +1239,13 @@ export function Theme() {
             name="Closing band"
             code="<ContactBand />"
             file="Case.tsx"
-            use="Ends every main page with one question and the contact links."
+            use="Ends every main page, edge to edge, with one question and the contact links."
             wide
           >
             <ContactBand level={4} id="th-contact">
               Hiring a senior full-stack developer?
             </ContactBand>
           </Piece>
-          <p className="th-note">
-            The header, phone menu and footer are parts too. They're already on this page, above and below.
-          </p>
         </Part>
 
         <Part

@@ -12,6 +12,23 @@ const TAKES_COLOUR = /colou?r|background|border|outline|fill|stroke|shadow|filte
 const RAW_TOKEN = /var\(\s*--(?:white|black|(?:paper|ink|ember|leaf|cool)-\d+)\b/
 const LENGTH = /(?<![\w.-])[-+]?(?:\d*\.)?\d+(?:px|rem|em|ch|ex|lh|vw|vh|svh|dvh|vmin|vmax|pt|cm|mm|in)\b/g
 
+const FAMILIES = /^--(color|text|title|font|weight|leading|tracking|space|size|radius|shadow|time|ease|layer)-/
+/** Which kinds of token each property may use. */
+const ALLOWED = [
+  [/^font-size$/, 'text title'],
+  [/^font-family$/, 'font'],
+  [/^font-weight$/, 'weight'],
+  [/^font$/, 'weight text title leading font'],
+  [/^line-height$/, 'leading'],
+  [/^letter-spacing$/, 'tracking'],
+  [/radius$/, 'radius'],
+  [/shadow$/, 'shadow color'],
+  [/^z-index$/, 'layer'],
+  [/^(transition|animation)/, 'time ease'],
+  [/^(grid-gap|gap|row-gap|column-gap|(scroll-)?(padding|margin)(-\w+)*)$/, 'space size'],
+  [/^((border|outline|background)-)?color$|^(fill|stroke)$/, 'color'],
+]
+
 /** Remove every var(...), following nested brackets. */
 function withoutVars(value) {
   let out = ''
@@ -37,6 +54,11 @@ export function checkValue(property, value, drawing = false) {
   const lengths = (rest.match(LENGTH) ?? []).filter((l) => parseFloat(l) !== 0)
 
   if (TAKES_COLOUR.test(prop) && !/mask/.test(prop) && COLOUR.test(plain.replace(/--[\w-]+/g, ''))) return 'raw colour'
+  const kinds = ALLOWED.find(([p]) => p.test(prop))?.[1].split(' ')
+  for (const [, name] of value.matchAll(/var\(\s*(--[\w-]+)/g)) {
+    const kind = FAMILIES.exec(name)?.[1]
+    if (kinds && kind && !kinds.includes(kind)) return `${name} is the wrong kind of token`
+  }
   if (RAW_TOKEN.test(value)) return 'raw colour token (use a --color-* role)'
   if (prop === 'font-family' && !/^(inherit)?$/.test(rest)) return 'raw font family'
   if (prop === 'font' && !drawing && !/^(italic|inherit|\/|,|\s)*$/.test(rest)) return 'raw value in a font'
@@ -57,8 +79,10 @@ export function checkValue(property, value, drawing = false) {
       )
     )
       return 'raw easing'
+    if (prop === 'transition' && value !== 'none' && !/^inherit$/.test(value))
+      for (const part of value.split(/,(?![^(]*\))/)) if (!/--ease-|\blinear\b/.test(part)) return 'missing easing'
   }
-  if (/^(gap|row-gap|column-gap|(scroll-)?(padding|margin)(-\w+)*)$/.test(prop)) {
+  if (/^(grid-gap|gap|row-gap|column-gap|text-indent|(scroll-)?(padding|margin)(-\w+)*)$/.test(prop)) {
     if (!/^scroll/.test(prop) && lengths.some((l) => !/^[-+]?1px$/.test(l))) return 'raw space'
   }
   if (prop.startsWith('--') && /^[-+]?(?:\d*\.)?\d+(px|rem|em|ms|s)$/.test(rest))
@@ -106,6 +130,28 @@ export function checkCode(code, drawing = false) {
       const wrong = checkValue(prop, value.replace(/\$\{[^}]*\}/g, ''), drawing)
       if (wrong && !skip(m.index)) problems.push([line(m.index + 8 + p.index), `${wrong} in "${prop}: ${value}"`])
     }
+  }
+  // Styles set from a script, or kept in an object before use.
+  for (const m of code.matchAll(/\.style\.(\w+)\s*=\s*(['"`])([^'"`]*)\2/g)) {
+    const wrong = checkValue(m[1], m[3].replace(/\$\{[^}]*\}/g, ''), drawing)
+    if (wrong && !skip(m.index)) problems.push([line(m.index), `${wrong} in "${m[1]}: ${m[3]}"`])
+  }
+  for (const m of code.matchAll(
+    /(?<![\w'"-])(color|background|backgroundColor|borderRadius|boxShadow|fontSize|padding|margin|gap)\s*:\s*(?:(['"`])([^'"`]*)\2|(\d+(?:\.\d+)?)(?=\s*[,}\n]))/g,
+  )) {
+    const value = m[3] ?? `${m[4]}px`
+    const wrong = checkValue(m[1], value.replace(/\$\{[^}]*\}/g, ''), drawing)
+    const text = `${wrong} in "${m[1]}: ${value}"`
+    const at = line(m.index)
+    if (wrong && !skip(m.index) && !problems.some(([l, t]) => l === at && t === text)) problems.push([at, text])
+  }
+  if (!drawing) {
+    for (const m of code.matchAll(
+      /\beasing:\s*['"](ease[\w-]*|cubic-bezier[^'"]*)|\b(?:visualDuration|duration):\s*[\d.]+/g,
+    ))
+      if (!skip(m.index)) problems.push([line(m.index), `raw motion: ${m[0]}`])
+    for (const m of code.matchAll(/\bfontSize=(?:"|\{)[\d.]+/g))
+      if (!skip(m.index)) problems.push([line(m.index), `raw text size: ${m[0]}`])
   }
   for (const m of code.matchAll(/(?<![\w-])(fill|stroke|stopColor|color|background)=(?:\{?)(["'`])([^"'`]+)\2/g))
     if (COLOUR.test(m[3].replace(/--[\w-]+/g, '')) && !skip(m.index))

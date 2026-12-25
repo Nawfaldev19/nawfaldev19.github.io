@@ -36,7 +36,14 @@ for (const p of checkTokens(read(TOKENS))) report(TOKENS, 1, p)
 
 // Every var() must exist, and every token must be used.
 const everything = [...css, ...drawings, ...code, TOKENS, 'scripts/cv.mjs'].map((f) => [f, read(f)])
-const local = new Set(everything.flatMap(([, s]) => [...s.matchAll(/(--[\w-]+)['"]?\s*[:,]/g)].map((m) => m[1])))
+// Names a component sets for itself: `--x: …` in CSS, a quoted '--x' in a script.
+const local = new Set(
+  everything.flatMap(([f, s]) =>
+    [...s.matchAll(f.endsWith('.css') ? /(?<![\w(-])(--[\w-]+)\s*:/g : /['"](--[\w-]+)['"]\s*[\]:,]/g)].map(
+      (m) => m[1],
+    ),
+  ),
+)
 for (const [file, s] of everything)
   for (const m of s.matchAll(/var\((--[\w-]+)/g))
     if (!names.has(m[1]) && !local.has(m[1]))

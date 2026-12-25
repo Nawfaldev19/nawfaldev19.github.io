@@ -128,7 +128,7 @@
   background:
     linear-gradient(var(--color-text-muted), var(--color-text-muted)) center / 12px 1.5px no-repeat,
     linear-gradient(var(--color-text-muted), var(--color-text-muted)) center / 1.5px 12px no-repeat;
-  transition: transform var(--time-fast);
+  transition: transform var(--time-fast) var(--ease-out);
 }
 .faq[open] > summary::after {
   transform: rotate(45deg);
@@ -144,7 +144,7 @@
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
   transform: rotate(45deg) translateY(-2px);
-  transition: transform var(--time-fast);
+  transition: transform var(--time-fast) var(--ease-out);
 }
 details[open] > summary .chev {
   transform: rotate(225deg) translate(-1px, -1px);

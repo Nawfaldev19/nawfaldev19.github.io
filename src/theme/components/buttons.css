@@ -45,10 +45,10 @@
   cursor: pointer;
   white-space: nowrap;
   transition:
-    background var(--time-fast),
-    border-color var(--time-fast),
-    box-shadow var(--time-fast),
-    transform var(--time-fast);
+    background var(--time-fast) var(--ease-out),
+    border-color var(--time-fast) var(--ease-out),
+    box-shadow var(--time-fast) var(--ease-out),
+    transform var(--time-fast) var(--ease-out);
 }
 .btn:hover {
   border-color: var(--color-text);
@@ -57,10 +57,10 @@
 .btn.primary {
   background: var(--color-dark);
   border-color: var(--color-text);
-  color: var(--color-page);
+  color: var(--color-on-dark);
 }
 .btn.primary:hover {
-  box-shadow: var(--shadow-float);
+  box-shadow: var(--shadow-button);
   background: var(--color-dark-hover);
   border-color: var(--color-dark-hover);
 }
@@ -74,8 +74,8 @@
   text-decoration-color: var(--color-underline);
   text-underline-offset: 4px;
   transition:
-    text-decoration-color var(--time-fast),
-    color var(--time-fast);
+    text-decoration-color var(--time-fast) var(--ease-out),
+    color var(--time-fast) var(--ease-out);
 }
 .link:hover {
   text-decoration-color: var(--color-accent);
@@ -124,8 +124,8 @@
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition:
-    border-color var(--time-fast),
-    color var(--time-fast);
+    border-color var(--time-fast) var(--ease-out),
+    color var(--time-fast) var(--ease-out);
 }
 .copy:hover {
   border-color: var(--color-accent);
@@ -175,7 +175,7 @@
   padding: var(--space-4) var(--space-8);
   border-radius: var(--radius-sm);
   background: var(--color-dark);
-  color: var(--color-page);
+  color: var(--color-on-dark);
   font-size: var(--text-2xs);
   white-space: nowrap;
   pointer-events: none;

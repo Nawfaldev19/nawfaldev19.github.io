@@ -48,6 +48,12 @@ const BAD = [
   'transition: color var(--time-fast) cubic-bezier(0.1, 0.2, 0.3, 1);',
   '--my-gap: 13px;',
   'font-size: 19px; /* one-off: */',
+  'font-size: var(--space-8);',
+  'border-radius: var(--space-8);',
+  'letter-spacing: var(--text-md);',
+  'grid-gap: 13px;',
+  'text-indent: 13px;',
+  'transition: color var(--time-fast);',
 ]
 const GOOD = [
   'color: var(--color-text); background: transparent; border: 1px solid currentColor;',
@@ -78,6 +84,10 @@ test('inline styles and drawings follow the same rules', () => {
     `style={{ border: '1px solid #123456' }}`,
     `fill="#abcdef"`,
     `fill="tomato"`,
+    `fontSize="9"`,
+    `/>; const s = { color: '#123', padding: 13 }; <b`,
+    `/>; el.style.padding = '13px'; <b`,
+    `/>; el.animate(k, { duration: 370, easing: 'ease-in' }); <b`,
   ])
     assert.ok(checkCode(`<p ${s}>`).length > 0, s)
   assert.deepEqual(checkCode(`<p style={{ color: 'var(--color-text)', width: 13, zIndex: 0 }} fill="none">`), [])

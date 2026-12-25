@@ -13,21 +13,22 @@
   position: sticky;
   z-index: var(--layer-bar);
   top: 84px;
-  margin-top: var(--space-24);
+  width: fit-content;
+  max-width: 100%;
+  margin: var(--space-24) auto 0;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-control);
 }
 .th-contents ul {
   position: relative;
   display: flex;
-  gap: var(--space-4);
-  width: max-content;
-  max-width: 100%;
-  margin: 0 auto;
+  gap: var(--space-2);
+  margin: 0;
   padding: var(--space-4);
   overflow-x: auto;
   scrollbar-width: none;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-control);
   list-style: none;
 }
 .th-contents a {
@@ -449,7 +450,7 @@
 /* Index of components, grouped. */
 .th-index {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--space-grid);
   margin-bottom: var(--space-16);
 }
@@ -482,6 +483,47 @@
   font-size: var(--title-section);
   line-height: var(--leading-title);
   color: var(--color-accent);
+}
+.th-kind a {
+  margin-left: var(--space-12);
+  font: var(--weight-medium) var(--text-md) var(--font-sans);
+  letter-spacing: normal;
+  color: var(--color-text-muted);
+}
+.th-states {
+  display: grid;
+  gap: var(--space-24);
+}
+.th-states ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-20) var(--space-28);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.th-states li {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-8);
+}
+.th .th-sheet .sheet {
+  position: static;
+  width: auto;
+}
+.th-behind {
+  overflow: hidden;
+  background: repeating-linear-gradient(
+    100deg,
+    var(--color-accent) 0 18px,
+    var(--color-surface) 18px 36px,
+    var(--color-dark) 36px 44px
+  );
+}
+.th-behind > span {
+  display: block;
+  height: 100%;
+  margin-left: 40%;
 }
 .th-narrow {
   max-width: 420px;
@@ -582,11 +624,16 @@
 .th .th-live .contact-band {
   margin-top: 0;
 }
-.th .th-live .contact-band {
-  border-radius: var(--radius-panel);
+.th .th-live .h-quotes {
+  padding: 0;
 }
-.th .th-live .contact-band .wrap {
-  padding-inline: var(--space-card);
+.th .th-live .h-quotes .wrap {
+  padding-inline: 0;
+}
+/* Edge to edge, as on the real pages. */
+.th .th-live .contact-band {
+  width: 100vw;
+  margin-left: calc(50% - 50vw); /* one-off: reach both edges of the window */
 }
 .th .h-lead {
   padding-top: var(--space-72);
@@ -596,11 +643,7 @@
 }
 
 @media (max-width: 1000px) {
-  .th-contents {
-    margin-inline: calc(-1 * var(--space-gutter));
-    padding-inline: var(--space-gutter);
-  }
-  /* More to the right: the bar fades out instead of ending in half a word. */
+  /* More to the right: the links fade out instead of ending in half a word. */
   .th-contents ul {
     mask-image: linear-gradient(90deg, transparent, black 24px calc(100% - 48px), transparent);
   }

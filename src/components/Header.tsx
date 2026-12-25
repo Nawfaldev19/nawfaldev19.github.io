@@ -23,9 +23,37 @@ const SHEET_ICONS: Record<string, ReactNode> = {
 
 const isPage = (href: string) => !href.includes('#')
 
+/** What opens under the header on phones and small tablets. */
+export function MenuSheet({ current }: { current?: string }) {
+  const sheet = [...NAV.slice(0, 3), ...NAV_MORE, NAV[3]]
+  return (
+    <div className="sheet">
+      <nav aria-label="Main">
+        {sheet.map(([href, label]) => (
+          <a key={href} href={href} aria-current={isPage(href) && href === current ? 'page' : undefined}>
+            {SHEET_ICONS[label]}
+            {label}
+          </a>
+        ))}
+      </nav>
+      <div className="sheet-foot">
+        <a className="icon-btn" href={LINKS.linkedin} rel="me" aria-label="LinkedIn profile">
+          <IconLinkedIn size={18} />
+        </a>
+        <a className="icon-btn" href={LINKS.github} rel="me" aria-label="GitHub profile">
+          <IconGitHub size={19} />
+        </a>
+        <a className="btn primary" href={`mailto:${EMAIL}`}>
+          <IconMail size={16} />
+          Email me
+        </a>
+      </div>
+    </div>
+  )
+}
+
 /** `current` marks the matching page link (CV, Playground) with aria-current="page". */
 export function Header({ current }: { current?: string }) {
-  const sheet = [...NAV.slice(0, 3), ...NAV_MORE, NAV[3]]
   return (
     <header className="site-head">
       <div className="nav-shell">
@@ -66,28 +94,7 @@ export function Header({ current }: { current?: string }) {
               <span className="vh">Menu</span>
               <span className="bars" aria-hidden="true"></span>
             </summary>
-            <div className="sheet">
-              <nav aria-label="Main">
-                {sheet.map(([href, label]) => (
-                  <a key={href} href={href} aria-current={isPage(href) && href === current ? 'page' : undefined}>
-                    {SHEET_ICONS[label]}
-                    {label}
-                  </a>
-                ))}
-              </nav>
-              <div className="sheet-foot">
-                <a className="icon-btn" href={LINKS.linkedin} rel="me" aria-label="LinkedIn profile">
-                  <IconLinkedIn size={18} />
-                </a>
-                <a className="icon-btn" href={LINKS.github} rel="me" aria-label="GitHub profile">
-                  <IconGitHub size={19} />
-                </a>
-                <a className="btn primary" href={`mailto:${EMAIL}`}>
-                  <IconMail size={16} />
-                  Email me
-                </a>
-              </div>
-            </div>
+            <MenuSheet current={current} />
           </details>
         </div>
       </div>

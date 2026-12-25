@@ -69,7 +69,8 @@
   border-right: 0;
 }
 @media print {
-  .pg .waves {
+  .pg .waves,
+  .wave-pause {
     display: none;
   }
 }

@@ -11,7 +11,7 @@
 }
 .mark rect {
   fill: var(--color-text);
-  transition: fill var(--time-fast);
+  transition: fill var(--time-fast) var(--ease-out);
 }
 .mark .gone {
   fill: none;
@@ -25,57 +25,6 @@
 .brand:hover .mark .gone {
   fill: var(--color-accent);
   stroke-dasharray: none;
-}
-.links {
-  display: flex;
-  align-items: center;
-  gap: var(--space-20);
-  margin-left: auto;
-  font-size: var(--text-md);
-  color: var(--color-text-muted);
-  white-space: nowrap;
-}
-.links a {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 32px;
-  min-width: 28px;
-  text-decoration: none;
-  transition: color var(--time-fast);
-}
-/* Underline that slides in from the left on hover; stays on for the current page. */
-.links a::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 2px;
-  height: 1.5px;
-  border-radius: var(--radius-xs);
-  background: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--time-base) var(--ease-out);
-}
-.links a:hover,
-.links a[aria-current] {
-  color: var(--color-text);
-}
-.links a:hover::after,
-.links a[aria-current]::after {
-  transform: scaleX(1);
-}
-.head-cta.btn {
-  min-height: 38px;
-  padding: 0 var(--space-14);
-}
-/* Compact menu below 900px (a <details> disclosure, no JS). */
-.mnav {
-  display: none;
-  position: relative;
-  margin-left: auto;
 }
 .menu-btn {
   list-style: none;
@@ -127,56 +76,6 @@
 .mnav[open] .bars::after {
   transform: translateY(-6px) rotate(-45deg);
 }
-.mnav nav {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 10px);
-  min-width: 210px;
-  display: grid;
-  padding: var(--space-6);
-  background: var(--color-surface);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-menu);
-}
-.mnav nav a {
-  display: flex;
-  align-items: center;
-  min-height: var(--size-tap);
-  padding: 0 var(--space-12);
-  border-radius: var(--radius-sm);
-  text-decoration: none;
-  font-size: var(--text-base);
-}
-.mnav nav a:hover {
-  background: var(--color-raised);
-}
-.mnav nav a[aria-current] {
-  color: var(--color-text);
-  box-shadow: inset 2px 0 0 var(--color-accent);
-}
-@media (max-width: 900px) {
-  /* The profile links leave the bar first; they stay in the hero and the menu. */
-  .links {
-    display: none;
-  }
-  .mnav {
-    display: block;
-  }
-}
-@media (max-width: 640px) {
-  .head-cta.btn {
-    min-height: var(--size-tap);
-  }
-}
-@media (max-width: 380px) {
-  .brand {
-    font-size: var(--text-md);
-  }
-  .head-cta.btn {
-    padding: 0 var(--space-12);
-  }
-}
 .site-head,
 .site-head.scrolled {
   position: sticky;
@@ -227,12 +126,14 @@
   align-items: center;
   gap: var(--space-2);
   margin: 0 auto;
+  white-space: nowrap;
 }
 .nav-shell .links a {
   position: relative;
   z-index: var(--layer-raised);
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-6);
   height: 44px;
   padding: 0 var(--space-14);
@@ -242,9 +143,6 @@
   text-decoration: none;
   border-radius: var(--radius-pill);
   transition: color var(--time-fast) var(--ease-out);
-}
-.nav-shell .links a::after {
-  display: none;
 }
 .nav-shell .links a:hover,
 .nav-shell .links a[aria-current] {
@@ -280,6 +178,7 @@
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
+/* Compact menu, 900px and below (a <details> disclosure, no JS). */
 .nav-shell .mnav {
   display: none;
   position: static;
@@ -363,9 +262,6 @@
     margin-left: auto;
   }
 }
-.sheet nav a[aria-current] {
-  box-shadow: none;
-}
 @media print {
   .site-head {
     display: none;
@@ -381,6 +277,9 @@
   }
 }
 @media (max-width: 380px) {
+  .brand {
+    font-size: var(--text-md);
+  }
   /* Small phones: the name stays, the header button becomes its icon. */
   .nav-shell .brand-name {
     display: inline;

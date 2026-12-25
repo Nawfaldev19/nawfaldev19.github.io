@@ -1,13 +1,10 @@
 /* Skills strip. */
 
-.home .marquee {
-  background: var(--color-surface);
-}
 .marquee {
   position: relative;
   margin-top: var(--space-8);
   padding: var(--space-20) 0 var(--space-24);
-  background: var(--color-raised);
+  background: var(--color-surface);
   border-top: 1px solid var(--color-line);
   border-bottom: 1px solid var(--color-line);
   overflow: hidden;

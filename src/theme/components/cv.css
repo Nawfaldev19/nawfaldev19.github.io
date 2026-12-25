@@ -41,6 +41,7 @@
   color: var(--color-text);
 }
 .cvp-sheet {
+  display: block;
   align-self: end;
   justify-self: center;
   width: min(100%, 400px);

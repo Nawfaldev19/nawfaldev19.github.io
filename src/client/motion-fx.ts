@@ -3,9 +3,11 @@
 import { animateMini as animate, inView, scroll, spring } from 'motion'
 
 const MAX_STAGGER = 6
+/** A --time-* value from the theme, in seconds. */
+const time = (name: string) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name))
 
 /** Children of blocks still below the fold rise in one after another when main.ts adds `.in`.
- * This only numbers them; the movement is plain CSS (`.st` in base.css), so it costs nothing while scrolling. */
+ * This only numbers them; the movement is plain CSS (`.st` in motion.css), so it costs nothing while scrolling. */
 function staggerBlocks() {
   for (const block of document.querySelectorAll<HTMLElement>('[data-rv].below:not(.in)')) {
     if (block.children.length < 2) continue
@@ -38,13 +40,13 @@ function navIndicator() {
     // Phones don't show these links, and an undrawn element can't be animated.
     if (!nav.getClientRects().length) return
     if (!a) {
-      animate(ind, { opacity: 0 }, { duration: 0.2 })
+      animate(ind, { opacity: 0 }, { duration: time('--time-base') })
       return
     }
     animate(
       ind,
       { transform: `translateX(${a.offsetLeft}px)`, width: `${a.offsetWidth}px`, opacity: 1 },
-      { type: spring, visualDuration: 0.35, bounce: 0.15 },
+      { type: spring, visualDuration: time('--time-swap'), bounce: 0.15 },
     )
   }
   for (const a of links) a.addEventListener('pointerenter', () => move(a))

@@ -2,28 +2,26 @@ import { editors, reportPerformance, tixters } from '../content/cases'
 import { BeforeAfter } from '../components/BeforeAfter'
 import { SeatMap } from '../components/WorkCard'
 import { ProductTour, TourWaves, Waves } from '../components/ProductTour'
-import { AlsoBuilt, Facts, Faq, Jobs, Marquee, OpenRace, Portrait, Proof } from '../components/HomeParts'
+import {
+  AlsoBuilt,
+  Facts,
+  Faq,
+  HomeQuotes,
+  HowIWork,
+  Jobs,
+  Marquee,
+  OpenSourceCard,
+  Portrait,
+  Proof,
+} from '../components/HomeParts'
 import { ContactCta, HeroCta } from '../components/Contact'
-import { tixtersQuotes } from '../content/quotes'
 import { LINKS } from '../site'
-
-const aiWork: [string, string][] = [
-  ['AI drafts, I decide.', 'I plan the work and review changes against a spec and tests before they merge.'],
-  ['People at the gates.', 'Three approvals per ticket: scope, go and ready. The workflow has handled 50+ tickets.'],
-  ['Measured, not claimed.', "I quote a speed-up only where there's a before and an after."],
-]
 
 const moreDemos: [string, string][] = [
   ['Playground', '/playground/'],
   ['Floorplan studio', 'https://nawfaldev19.github.io/svg-floorplan-studio/'],
   ['Inclusive UI', 'https://nawfaldev19.github.io/react-inclusive-ui/'],
   ['All on GitHub', LINKS.github],
-]
-
-/** The owner's quote in full; the developer's first sentence. Both run in full on the Tixters page. */
-const quotes = [
-  tixtersQuotes[0],
-  { ...tixtersQuotes[1], text: tixtersQuotes[1].text.slice(0, tixtersQuotes[1].text.indexOf('. ') + 1) },
 ]
 
 export function Home() {
@@ -147,20 +145,7 @@ export function Home() {
           </h2>
           <div className="h-demos">
             <SeatMap />
-            <article className="h-oss" data-rv>
-              <h3>A 2,000-node diagram that opens in 161 ms</h3>
-              <p>My open-source canvas, where several people edit one diagram at once.</p>
-              <OpenRace />
-              <p className="h-src">Played in real time. Median of 3 runs on one laptop, headless Chromium.</p>
-              <p className="h-oss-links">
-                <a className="btn primary" href="https://live-canvas-web.onrender.com">
-                  Open the live demo
-                </a>
-                <a className="btn" href="https://github.com/Nawfaldev19/realtime-reactflow-canvas">
-                  Read the code
-                </a>
-              </p>
-            </article>
+            <OpenSourceCard />
           </div>
           <ul className="h-more" aria-label="More demos">
             {moreDemos.map(([t, h]) => (
@@ -172,18 +157,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="h-quotes" aria-label="What the Tixters team says">
-        <div className="wrap">
-          {quotes.map((q) => (
-            <figure key={q.who} data-rv>
-              <blockquote>
-                <p>{q.text}</p>
-              </blockquote>
-              <figcaption>{q.who}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
+      <HomeQuotes />
 
       <Marquee />
 
@@ -204,20 +178,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="h-ai" id="how" aria-labelledby="how-h">
-        <div className="wrap">
-          <h2 id="how-h">
-            How I <em>work</em> with AI
-          </h2>
-          <ul>
-            {aiWork.map(([t, d]) => (
-              <li key={t}>
-                <strong>{t}</strong> {d}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <HowIWork />
 
       <section id="contact" className="contact-band" aria-labelledby="contact-h">
         <Waves once />
