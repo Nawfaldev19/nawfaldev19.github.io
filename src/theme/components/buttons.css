@@ -1,0 +1,231 @@
+/* Buttons, text links and the email row. */
+
+/* Contact links stay together and move to a new line as one group. */
+.cta-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+.h-lead-go {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+.h-lead-go .arr {
+  transition: transform 0.25s var(--ease);
+}
+.h-lead-go:hover .arr {
+  transform: translateX(5px);
+}
+.h-lead-go:focus-visible {
+  outline-color: var(--orange);
+}
+@media (max-width: 900px) {
+.h-lead-go {
+  justify-self: center;
+}
+}
+/* Buttons and links */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--r);
+  font: 600 15px var(--body);
+  text-decoration: none;
+  border: 1px solid var(--text);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.btn:hover {
+  border-color: var(--text);
+  background: var(--raised);
+}
+.btn.primary {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+.btn.primary:hover {
+  box-shadow: 0 6px 18px -8px rgb(28 25 23 / 45%);
+  background: #000;
+  border-color: #000;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--deco);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s, color 0.15s;
+}
+.link:hover {
+  text-decoration-color: var(--orange);
+}
+.link.quiet {
+  color: var(--muted);
+  font-weight: 400;
+}
+.link.quiet:hover {
+  color: var(--text);
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  align-items: center;
+}
+.mail {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  max-width: 100%;
+  font: 14px var(--mono);
+  color: var(--muted);
+}
+.mail .addr {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.mail .addr:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+}
+.copy {
+  min-height: 32px;
+  padding: 0 10px;
+  font: 500 12px var(--mono);
+  color: var(--text);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.copy:hover {
+  border-color: var(--orange);
+}
+@media (max-width: 640px) {
+.copy {
+  min-height: 44px;
+  padding: 0 14px;
+}
+}
+@media (prefers-reduced-motion: no-preference) {
+.hero .cta {
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: 0.08s;
+}
+}
+/* Bars grow in once their block scrolls into view; html.mo is set before paint, .in by main.ts.
+   Transitions, not animations, so a resize never replays them. */
+/* Home sections: a mono number in the left gutter (sticky on wide screens), content on the right. */
+/* Seat glyphs: a row of five seats with this section's seat taken, echoing the brand mark and the 404. */
+/* Selected work rows: the number leads; text 5 columns, visual 7, always on the same side. */
+/* The whole row opens the case study, except the fold, which stays clickable above the overlay. */
+.arr {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+.hero .cta {
+  margin-top: var(--s-5);
+}
+@media (prefers-reduced-motion: no-preference) {
+.arr {
+  transition: transform 0.16s var(--ease);
+}
+}
+.icon-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: var(--muted);
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.icon-btn:hover {
+  color: var(--text);
+  background: var(--raised);
+}
+.icon-btn[data-tip]:hover::after,
+.icon-btn[data-tip]:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.btn .ic {
+  flex: none;
+}
+.btn-go .go {
+  display: inline-block;
+  transition: transform 0.18s var(--ease);
+}
+.btn-go:hover .go {
+  transform: translateX(3px);
+}
+@media (prefers-reduced-motion: no-preference) {
+.btn {
+  transition: transform 0.2s var(--ease), background-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn.primary:hover {
+  box-shadow: 0 8px 20px rgb(28 25 23 / 18%);
+}
+}
+@media (max-width: 640px) {
+.hero .cta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+.hero .cta .btn {
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 10px;
+  border-radius: 14px;
+  white-space: nowrap;
+}
+.cta-links {
+  gap: 0 22px;
+}
+}
+@media (max-width: 350px) {
+.home .hero .cta {
+  grid-template-columns: minmax(0, 1fr);
+}
+}

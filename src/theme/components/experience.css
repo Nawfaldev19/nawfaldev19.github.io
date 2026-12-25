@@ -1,0 +1,159 @@
+/* Home: experience, also built, questions. */
+
+/* Experience, with the smaller work and the practical questions beside it. */
+.h-xp {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 48px clamp(40px, 6vw, 88px);
+}
+.h-jobs {
+  padding: 0;
+  list-style: none;
+}
+.h-jobs li {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.h-when {
+  padding-top: 2px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.h-jobs h3 {
+  font-size: 19px;
+  line-height: 1.3;
+}
+.h-jobs div > p {
+  margin-top: 4px;
+  font-size: 16px;
+  color: var(--muted);
+}
+.home .h-jobs .h-co {
+  color: var(--body-ink);
+}
+.h-about h3 {
+  font-size: 19px;
+  margin: 0 0 14px;
+}
+.h-about dl {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+.h-about dt {
+  font-weight: 700;
+  font-size: 16px;
+}
+.h-about dd,
+.h-about > p {
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.h-about .faqs {
+  margin-top: 14px;
+}
+@media (max-width: 900px) {
+.h-xp {
+  grid-template-columns: minmax(0, 1fr);
+}
+}
+@media (min-width: 641px) {
+.h-also > summary {
+  display: none;
+}
+}
+@media (max-width: 640px) {
+.h-xp {
+  gap: 24px;
+}
+.home .h-jobs li:nth-child(n + 3) .h-job-t,
+.h-also > h3 {
+  display: none;
+}
+.h-also {
+  margin-bottom: 24px;
+}
+.h-also dl {
+  margin: 8px 0 0;
+}
+.h-jobs li {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 12px 0;
+}
+}
+/* Experience */
+/* Folds: closed disclosures on phones; opened by main.ts on wider screens, where the summary is hidden. */
+.m-fold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  font-weight: 500;
+}
+.m-fold[open] > summary {
+  margin-bottom: 20px;
+}
+@media (min-width: 641px) {
+details.wide > summary {
+  display: none;
+}
+}
+.faq {
+  border-bottom: 1px solid var(--line);
+}
+.faq:first-child {
+  border-top: 1px solid var(--line);
+}
+.faq > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 52px;
+  font-weight: 500;
+}
+.faq > summary::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  flex: none;
+  background: linear-gradient(var(--muted), var(--muted)) center / 12px 1.5px no-repeat,
+      linear-gradient(var(--muted), var(--muted)) center / 1.5px 12px no-repeat;
+  transition: transform 0.2s;
+}
+.faq[open] > summary::after {
+  transform: rotate(45deg);
+}
+.faq p {
+  padding: 0 0 16px;
+  color: var(--muted);
+}
+.chev {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.2s;
+}
+details[open] > summary .chev {
+  transform: rotate(225deg) translate(-1px, -1px);
+}
+@media (min-width: 641px) and (max-width: 1000px) {
+.h-xp {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.h-xp .h-jobs li {
+  grid-template-columns: minmax(0, 1fr);
+}
+}

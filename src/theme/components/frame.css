@@ -1,0 +1,67 @@
+/* Window frame and tags. */
+
+/* Facts: one compact row of three. */
+/* Window frame: the shared chrome for screenshots, data panels and the readout. */
+.frame {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(28 25 23 / 4%), 0 24px 48px -32px rgb(28 25 23 / 18%);
+  overflow: hidden;
+}
+.frame-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+.frame-dots {
+  position: absolute;
+  left: 14px;
+  display: flex;
+  gap: 6px;
+}
+.frame-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.frame-pill {
+  max-width: calc(100% - 90px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 500 12px/22px var(--mono);
+  color: var(--muted);
+  padding: 0 12px;
+  border-radius: 6px;
+  background: var(--raised);
+}
+/* Shared: tags */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+}
+.chip {
+  font: 12.5px/1.5 var(--mono);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 3px 9px;
+}
+@media (max-width: 1000px) {
+.pg .chip {
+  font-size: 13px;
+}
+.pill-more {
+  display: none;
+}
+}

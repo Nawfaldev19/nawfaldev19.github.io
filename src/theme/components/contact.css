@@ -1,0 +1,158 @@
+/* Closing contact band. */
+
+/* Closing section: the same waves in solid orange along the bottom edge, clear of the text. */
+.contact-band:has(.waves) {
+  --rise: clamp(96px, 10vw, 150px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-bottom: calc(var(--rise) * 0.62);
+}
+.contact-band:has(.waves) .contact {
+  padding-bottom: clamp(36px, 4vw, 56px);
+}
+.contact-band .waves {
+  inset: auto 0 0;
+  height: var(--rise);
+}
+.contact-band .waves svg:nth-child(1) {
+  fill: #c2410c;
+}
+.contact-band .waves svg:nth-child(2) {
+  fill: #ea580c;
+}
+.contact-band .waves svg:nth-child(3) {
+  fill: #f97316;
+}
+.contact-band .waves svg:nth-child(4) {
+  fill: #fb923c;
+}
+.contact-band .waves svg:nth-child(5) {
+  fill: #fdba74;
+}
+.home .contact-band {
+  margin-top: 0;
+}
+.contact-band.cs-contact {
+  margin-top: var(--pad);
+}
+@media print {
+.cs-contact {
+  display: none;
+}
+}
+/* Contact */
+.contact {
+  margin-top: clamp(80px, 11vw, 144px);
+  padding: clamp(56px, 8vw, 104px) 0;
+  border-top: 1px solid var(--line);
+  background: radial-gradient(60% 120% at 0% 100%, color-mix(in srgb, var(--orange) 7%, transparent), transparent);
+}
+.contact h2 {
+  font-size: clamp(36px, 5.4vw, 72px);
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  max-width: 16ch;
+}
+.contact .cta {
+  margin-top: 32px;
+}
+@media (max-width: 640px) {
+/* Phones: the readout comes before the facts. */
+.contact {
+  margin-top: 64px;
+  padding: 48px 0 40px;
+}
+}
+.contact .hot {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: -0.01em;
+  color: var(--orange);
+}
+/* Hero card: photo, name and the facts list. */
+/* Bands: Experience on a light band; contact on ink. */
+.contact-band {
+  margin-top: var(--sec-pad);
+  background: var(--text);
+  color: #e7e5e4;
+}
+.contact-band .contact {
+  margin: 0;
+  padding-top: clamp(64px, 8vw, 112px);
+  padding-bottom: clamp(64px, 8vw, 112px);
+  border: 0;
+  background: none;
+}
+.contact-band h2 {
+  color: #faf8f4;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-size: clamp(40px, 5vw, 72px);
+  max-width: none;
+}
+.contact-band .hot {
+  color: #fb923c;
+}
+.contact-band .btn.primary {
+  background: #faf8f4;
+  color: var(--text);
+}
+.contact-band .btn.primary:hover {
+  background: #ffffff;
+}
+.contact-band .link,
+.contact-band .link.quiet,
+.contact-band .addr {
+  color: #e7e5e4;
+}
+.contact-band .link {
+  text-decoration-color: #78716c;
+}
+.contact-band .link:hover {
+  color: #ffffff;
+}
+.contact-band button {
+  color: #e7e5e4;
+  background: #292524;
+  border-color: #44403c;
+}
+.contact-band :focus-visible {
+  outline-color: #fb923c;
+}
+@media (max-width: 640px) {
+.contact h2 {
+  font-size: 36px;
+}
+}
+@media (min-width: 641px) and (max-width: 1000px) {
+.contact-band .cta-links {
+  flex-basis: 100%;
+}
+}
+@media (max-width: 640px) {
+.contact-band .cta {
+  gap: 8px 22px;
+}
+.contact-band .cta .btn.primary {
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  border-radius: 14px;
+  font-size: 16px;
+}
+.contact-band .link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+}
+@media (pointer: coarse) {
+.contact-band .copy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+}

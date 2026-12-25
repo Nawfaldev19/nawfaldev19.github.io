@@ -1,0 +1,74 @@
+/* Orange waves and their pause button. */
+
+.waves {
+  position: absolute;
+  inset: 34% 0 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.waves svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 100%;
+  will-change: transform;
+}
+.waves svg:nth-child(1) {
+  fill: rgb(255 138 76 / 16%);
+}
+.waves svg:nth-child(2) {
+  height: 88%;
+  fill: rgb(255 106 40 / 12%);
+}
+.waves svg:nth-child(3) {
+  height: 74%;
+  fill: rgb(255 176 130 / 34%);
+}
+.waves svg:nth-child(4) {
+  height: 58%;
+  fill: rgb(255 120 60 / 18%);
+}
+.waves svg:nth-child(5) {
+  height: 42%;
+  fill: rgb(255 255 255 / 72%);
+}
+.wave-pause {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.wave-pause[hidden] {
+  display: none;
+}
+.wave-pause:hover {
+  background: rgb(255 255 255 / 75%);
+}
+.wave-pause:focus-visible {
+  outline: 2px solid var(--orange);
+}
+.wave-pause span {
+  width: 10px;
+  height: 12px;
+  border-inline: 3px solid currentcolor;
+}
+.wave-pause.is-paused span {
+  width: 0;
+  border-block: 6px solid transparent;
+  border-inline: 10px solid currentcolor;
+  border-right: 0;
+}
+@media print {
+.pg .waves {
+  display: none;
+}
+}

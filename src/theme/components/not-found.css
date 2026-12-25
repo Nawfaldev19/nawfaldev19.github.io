@@ -1,0 +1,100 @@
+/* 404 page. */
+
+/* CV page */
+/* Desktop: a sticky side panel uses the space to the right of the CV column. */
+/* Lightbox (src/client/lightbox.ts) */
+/* 404: centred in the viewport, with a seat map missing one seat. */
+.nf-main {
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - 65px - 113px);
+}
+.nf-links {
+  list-style: none;
+  padding: 0;
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: min(100%, 980px);
+  text-align: left;
+}
+.nf-links a {
+  display: grid;
+  align-content: space-between;
+  min-height: 150px;
+  gap: 10px;
+  height: 100%;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+.nf-links a:hover {
+  border-color: var(--dot);
+}
+.nf-links .next-t {
+  font-size: 16.5px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+.nf-links a:hover .arr {
+  transform: translateX(4px);
+}
+}
+@media (max-width: 820px) {
+.nf-links {
+  grid-template-columns: minmax(0, 1fr);
+}
+.nf-links a {
+  min-height: 0;
+}
+.nf .cta .btn:not(.primary) {
+  display: none;
+}
+}
+.nf {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding-block: 20px 32px;
+  text-align: center;
+}
+.nf h1 {
+  font-size: clamp(40px, 6vw, 64px);
+}
+.nf .role {
+  font-size: 18px;
+}
+.nf .cta {
+  justify-content: center;
+  margin-top: 10px;
+}
+.nf-seats {
+  margin-bottom: 8px;
+}
+.nf-seats .stage {
+  fill: var(--line);
+}
+.nf-seats .seat {
+  fill: var(--surface);
+  stroke: var(--seat-free);
+  stroke-width: 1;
+}
+.nf-seats .seat-gone {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+@media (prefers-reduced-motion: no-preference) {
+.nf-seats .seat-gone {
+  animation: seat-blink 2.4s ease-in-out infinite;
+}
+}
+@keyframes seat-blink {
+  50% {
+    opacity: 0.55;
+  }
+}

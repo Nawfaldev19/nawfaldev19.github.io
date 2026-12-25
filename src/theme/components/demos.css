@@ -1,0 +1,252 @@
+/* Home: seat map and open-source demo. */
+
+/* Demos. */
+.h-demos {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(16px, 2vw, 24px);
+}
+.h-oss {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 2.4vw, 32px);
+  border-radius: 24px;
+  background: var(--text);
+  color: #faf8f4;
+}
+.h-oss h3 {
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+.h-oss > p {
+  margin-top: 10px;
+  color: #cfc8bd;
+}
+.race {
+  margin: auto 0;
+  padding: 24px 0 14px;
+}
+.race-l {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  color: #cfc8bd;
+}
+.race-l b {
+  color: #faf8f4;
+  font-variant-numeric: tabular-nums;
+}
+.race-bar {
+  display: block;
+  height: 12px;
+  margin: 6px 0 16px;
+  border-radius: 6px;
+  background: #78716c;
+}
+.race-new {
+  width: 7.32%;
+  background: #fb923c;
+}
+.h-oss-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.home .h-oss .btn {
+  border-color: #78716c;
+  background: transparent;
+  color: #faf8f4;
+}
+.home .h-oss .btn.primary {
+  border-color: #faf8f4;
+  background: #faf8f4;
+  color: var(--text);
+}
+.h-oss :focus-visible {
+  outline-color: #fb923c;
+}
+.h-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin-top: 16px;
+  padding: 0;
+  list-style: none;
+}
+.h-more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+.h-more a:hover {
+  color: var(--orange);
+}
+@media (prefers-reduced-motion: no-preference) {
+/* The bars fill in the time they stand for: 2,196 ms and 161 ms. */
+.mo .race-bar {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.mo .race.play .race-old {
+  transform: none;
+  transition: transform 2.196s linear;
+}
+.mo .race.play .race-new {
+  transform: none;
+  transition: transform 0.161s linear;
+}
+}
+@media (max-width: 900px) {
+.h-demos {
+  grid-template-columns: minmax(0, 1fr);
+}
+}
+@media (max-width: 640px) {
+.race {
+  padding: 14px 0 0;
+}
+}
+/* Home: live mini seat map (src/client/seatmap.ts). Sits above the row's whole-row link. */
+.smap {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+.smap-stage {
+  aspect-ratio: 1000 / 540;
+  padding: 0;
+}
+.smap-on .smap-stage {
+  aspect-ratio: auto;
+}
+.smap canvas {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+  touch-action: pan-y;
+  border-radius: 0;
+}
+.smap canvas:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: -2px;
+}
+.smap-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--line);
+  font: 12.5px/1.4 var(--mono);
+  color: var(--muted);
+}
+.smap-look {
+  flex: 1 1 100%;
+  min-width: 0;
+  color: var(--text);
+}
+.smap-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: auto;
+}
+.smap-key i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-left: 4px;
+}
+.smap-key i:first-child {
+  margin-left: 0;
+}
+.k-free {
+  background: var(--seat-free);
+}
+.k-sold {
+  background: var(--seat-sold);
+  box-shadow: inset 0 0 0 1px var(--dot);
+}
+.k-held {
+  background: var(--lime);
+}
+.smap-key [data-sm-free] {
+  margin-left: 8px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.smap-full {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 28px;
+  color: var(--orange);
+  text-decoration: none;
+}
+.smap-full:hover {
+  text-decoration: underline;
+}
+.frame-seat .frame-body {
+  padding: 14px 14px 0;
+}
+.frame-seat {
+  width: 100%;
+  background: var(--surface);
+}
+@media (min-width: 901px) and (max-width: 1000px) {
+.frame-seat {
+  display: flex;
+  flex-direction: column;
+}
+.frame-seat .frame-body,
+.frame-seat .smap {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.frame-seat .smap-stage {
+  display: grid;
+  flex: 1;
+  align-content: center;
+}
+}
+@media (max-width: 640px) {
+/* Two lines are always kept for the seat's name, so a tap never moves the page. */
+.smap-look {
+  display: grid;
+  align-items: center;
+  min-height: 2.8em;
+}
+.smap-key {
+  flex-wrap: wrap;
+}
+}
+@media (max-width: 350px) {
+.frame-seat .frame-dots {
+  display: none;
+}
+.frame-seat .frame-pill {
+  max-width: none;
+  overflow: visible;
+}
+}
+@media (max-width: 1000px) {
+.home .smap-full {
+  font-size: 13px;
+}
+.smap-key [data-sm-free] {
+  white-space: nowrap;
+}
+}
+@media (pointer: coarse) {
+.h-more a,
+.home .smap-full {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+}

@@ -1,0 +1,43 @@
+/* Home: how I work with AI. */
+
+.h-ai h2 {
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  margin-bottom: clamp(24px, 3vw, 36px);
+  margin: 0;
+}
+.h-ai {
+  padding: clamp(36px, 4vw, 56px) 0;
+  border-top: 1px solid var(--line);
+  background: #fff;
+}
+.h-ai .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 24px clamp(40px, 6vw, 88px);
+}
+.h-ai ul {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+.h-ai li {
+  color: var(--body-ink);
+}
+@media (max-width: 900px) {
+.h-ai .wrap {
+  grid-template-columns: minmax(0, 1fr);
+}
+}
+@media (min-width: 641px) and (max-width: 1000px) {
+.h-ai .wrap {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+}
+}
+@media (max-width: 640px) {
+.h-ai h2 {
+  font-size: 34px;
+}
+}

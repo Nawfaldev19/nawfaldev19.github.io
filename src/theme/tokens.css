@@ -1,0 +1,72 @@
+:root {
+  --panel-shadow: 0 36px 70px -36px rgb(17 24 39 / 32%);
+  --edge: rgb(17 24 39 / 9%);
+}
+:root {
+  color-scheme: light;
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --raised: #f2eee7;
+  --line: #e7e2d9;
+  --dot: #d6cfc4;
+  --text: #1c1917;
+  --body-ink: #3a3531;
+  --muted: #57534e;
+  --orange: #c2410c;
+  --lime: #c2410c;
+  --on-accent: #ffffff;
+  --ok: #16a34a;
+  --before: #cfc8bd;
+  --before-ink: #3a3531;
+  --seat-free: #978f86;
+  --seat-sold: #e7e2d9;
+  --hl-bg: #fcebdd;
+  --hl-ink: #9a3412;
+  /* Colour roles: orange = actions (buttons, links, focus, current page), lime = data only
+     (numbers, metric callouts, chart bars); never UI chrome. Grey = decoration (bullets, rules). */;
+  --orange-hi: #9a3412;
+  --deco: #a8a29e;
+  /* Background field (src/client/ink-field.ts, switched by INK_FIELD in Document.tsx).
+     Colours must be 6-digit hex.
+     intensity: stroke opacity (0-1) · speed: time scale · density: particles (1 = default)
+     ring: ring radius · dash: dash length · pull: ring push · idle: brightness away from the ring */;
+  --field-intensity: 0.28;
+  --field-speed: 0.6;
+  --field-density: 1;
+  --field-ring: 0.175;
+  --field-dash: 1.25;
+  --field-pull: 0.11;
+  --field-idle: 0.45;
+  --field-color-1: #c2410c;
+  --field-color-2: #a8a29e;
+  --field-color-3: #d6cfc4;
+  --display: "Manrope", "Avenir Next", "Segoe UI", Roboto, Arial, sans-serif;
+  --body: "Manrope", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --r: 10px;
+}
+:root {
+  --maxw: 1440px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 72px;
+  --sec-pad: clamp(64px, 7vw, 104px);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --measure: 64ch;
+}
+@media (min-width: 1600px) {
+:root {
+  --maxw: 1400px;
+}
+}
+@media (max-width: 640px) {
+:root {
+  --sec-pad: 56px;
+}
+}

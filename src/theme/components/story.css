@@ -1,0 +1,419 @@
+/* Tixters scroll story. */
+
+.pg .story > h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: clamp(28px, 2.9vw, 42px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  margin-bottom: 24px;
+}
+.pg .lock-h {
+  color: #15803d;
+}
+/* Tixters scroll story across the full width. */
+.pg .story {
+  width: 100%;
+  padding-top: var(--pad);
+}
+.story .step-n {
+  color: var(--muted);
+}
+.pg .story-step > p:not(.step-k) {
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--body-ink);
+}
+@media (min-width: 1100px) {
+.pg .story.js {
+  width: 100%;
+}
+.pg .story.js .story-grid {
+  grid-template-columns: 96px minmax(0, 4fr) minmax(0, 7fr);
+  column-gap: clamp(32px, 3.6vw, 60px);
+}
+.pg .story.js .story-step h3 {
+  font-size: clamp(30px, 3vw, 44px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.pg .story.js .story-stage {
+  top: calc(50vh - 250px);
+  height: 520px;
+}
+.pg .story.js .story-step:not(.is-on) {
+  opacity: 0.5;
+}
+.pg .story-rail li:not(.is-on) {
+  opacity: 0.85;
+}
+}
+/* Case story: pinned stage, step rail and a ribbon line (Tixters "What I did"). Phones and no-JS:
+   each step shows its own picture inline. Wide screens with JS: the stage pins and swaps. */
+.story-step + .story-step {
+  margin-top: 40px;
+}
+.step-k {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 12px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 10px;
+}
+.step-n {
+  color: var(--muted);
+}
+.story-step h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+.step-media {
+  margin-top: 18px;
+}
+.story-rail,
+.story-ribbon,
+.story-stage {
+  display: none;
+}
+.story-shot {
+  margin: 0;
+  position: relative;
+}
+.story-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.lock-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 26px 28px;
+  box-shadow: 0 18px 40px -24px rgb(28 25 23 / 30%);
+}
+.lock-h {
+  font: 600 12px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ok);
+  margin: 0 0 16px;
+}
+.lock-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.lock-card li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--raised);
+  font-weight: 600;
+  margin: 0;
+}
+.lock-card li::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid var(--ok);
+}
+.lock-card li.is-locked::before {
+  border: 0;
+  border-radius: 4px;
+  background: var(--orange)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'%3E%3Crect x='6' y='11' width='12' height='9' rx='1.5'/%3E%3Cpath d='M9 11V8a3 3 0 0 1 6 0v3'/%3E%3C/svg%3E")
+      center / 14px no-repeat;
+}
+.lock-card li:not(.is-locked) {
+  background: transparent;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+}
+.lock-note {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+@media (min-width: 1100px) {
+.story.js {
+  width: 100cqw;
+}
+.story.js .story-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 120px minmax(0, 0.85fr) minmax(0, 1.15fr);
+  column-gap: 48px;
+}
+.story.js .step-media {
+  display: none;
+}
+.story.js .story-steps {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+}
+.story.js .story-step {
+  min-height: 54vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  opacity: 0.28;
+  transition: opacity 0.5s var(--ease);
+}
+.story.js .story-step:first-child {
+  min-height: 50vh;
+}
+.story.js .story-step:last-child {
+  min-height: 50vh;
+}
+/* Rail: sticky list of step names with a moving dot. */
+.story.js .story-rail {
+  display: grid;
+  align-content: start;
+  gap: 22px;
+  grid-column: 1;
+  grid-row: 1;
+  position: sticky;
+  top: 30vh;
+  align-self: start;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 4px;
+  z-index: 1;
+}
+.story-rail li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font: 600 12.5px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0.55;
+  transition:
+        opacity 0.35s var(--ease),
+        color 0.35s var(--ease);
+}
+.rail-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dot);
+  transition:
+        background 0.35s var(--ease),
+        transform 0.35s var(--ease),
+        box-shadow 0.35s var(--ease);
+}
+/* Ribbon: a loose pen line behind the rail and the text, drawn by scroll. */
+.story.js .story-ribbon {
+  display: block;
+  position: absolute;
+  left: -48px;
+  top: 0;
+  width: 36px;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.story.js .story-step h3 {
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+.story-ribbon path {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.ribbon-bg {
+  stroke: var(--line);
+}
+.ribbon {
+  stroke: var(--orange);
+  opacity: 0.55;
+}
+/* Stage: pinned, centred in the screen, one picture at a time. */
+.story.js .story-stage {
+  display: block;
+  grid-column: 3;
+  grid-row: 1;
+  position: sticky;
+  top: calc(50vh - 220px);
+  align-self: start;
+  height: 440px;
+}
+.stage-inner {
+  position: relative;
+  height: 100%;
+}
+.stage-item {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(24px) scale(0.97);
+  transition:
+        opacity 0.55s var(--ease),
+        transform 0.7s var(--ease);
+  pointer-events: none;
+}
+.stage-item > * {
+  width: 100%;
+}
+.stage-item .lock-card {
+  max-width: 420px;
+  margin-inline: auto;
+}
+.stage-item .frame {
+  box-shadow: 0 30px 60px -30px rgb(28 25 23 / 45%);
+}
+/* Active step: one rule per step keeps it CSS-only once JS sets data-step. */
+.story[data-step='0'] .story-step[data-i='0'],
+.story[data-step='1'] .story-step[data-i='1'],
+.story[data-step='2'] .story-step[data-i='2'],
+.story[data-step='3'] .story-step[data-i='3'] {
+  opacity: 1;
+}
+.story[data-step='0'] .stage-item[data-i='0'],
+.story[data-step='1'] .stage-item[data-i='1'],
+.story[data-step='2'] .stage-item[data-i='2'],
+.story[data-step='3'] .stage-item[data-i='3'] {
+  opacity: 1;
+  transform: none;
+}
+.story[data-step='0'] .story-rail li[data-i='0'],
+.story[data-step='1'] .story-rail li[data-i='1'],
+.story[data-step='2'] .story-rail li[data-i='2'],
+.story[data-step='3'] .story-rail li[data-i='3'] {
+  opacity: 1;
+  color: var(--text);
+}
+.story[data-step='0'] .story-rail li[data-i='0'] .rail-dot,
+.story[data-step='1'] .story-rail li[data-i='1'] .rail-dot,
+.story[data-step='2'] .story-rail li[data-i='2'] .rail-dot,
+.story[data-step='3'] .story-rail li[data-i='3'] .rail-dot {
+  background: var(--orange);
+  transform: scale(1.5);
+  box-shadow: 0 0 0 4px rgb(194 65 12 / 15%);
+}
+}
+@media (min-width: 1100px) and (prefers-reduced-motion: reduce) {
+/* Build step: the three generations light up in turn. */
+.stage-item,
+.story.js .story-step {
+  transition: none;
+  transform: none;
+}
+}
+@media print {
+.story-rail,
+.story-ribbon,
+.story-stage {
+  display: none !important;
+}
+.story .step-media {
+  display: block !important;
+}
+.story .story-step {
+  opacity: 1 !important;
+  min-height: 0 !important;
+}
+}
+@media (min-width: 1100px) {
+.story-rail li.is-on {
+  opacity: 1;
+  color: var(--text);
+}
+.story-rail li.is-on .rail-dot {
+  background: var(--orange);
+  transform: scale(1.5);
+  box-shadow: 0 0 0 4px rgb(194 65 12 / 15%);
+}
+}
+@media (min-width: 641px) and (max-width: 1099px) {
+/* Tixters steps: text beside its picture until the scroll story takes over at 1100. */
+.pg .story-step {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  column-gap: 32px;
+}
+.pg .story-step > * {
+  grid-column: 1;
+}
+.pg .story-step .step-media {
+  grid-area: 1 / 2 / span 5 / 3;
+  margin: 0;
+}
+.pg .story-step + .story-step {
+  margin-top: 48px;
+}
+.pg .story-step > .step-k {
+  align-self: end;
+}
+}
+@media (max-width: 640px) {
+.story .step-media .story-shot .frame {
+  overflow: hidden;
+}
+.story .step-media .story-shot img {
+  width: 165%;
+  max-width: none;
+}
+.story .step-media .story-shot img[src*='venue'] {
+  width: 150%;
+  margin-left: -25%;
+}
+.story .step-media .story-shot img[src*='door'] {
+  margin-left: -9%;
+}
+.pg .story-step h3 {
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+.story-step + .story-step {
+  margin-top: 52px;
+}
+.pg .story-step > p:not(.step-k) {
+  font-size: 17px;
+  line-height: 1.6;
+}
+.lock-card {
+  padding: 20px 18px;
+}
+}
+@media (max-width: 1000px) {
+.pg .step-k,
+.pg .step-n {
+  font-size: 13px;
+}
+}
+@media (pointer: coarse) {
+.pg .story-step a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.35em;
+}
+}

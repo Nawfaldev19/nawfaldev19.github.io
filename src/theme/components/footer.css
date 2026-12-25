@@ -1,0 +1,52 @@
+/* Footer. */
+
+/* Footer */
+.site-foot {
+  background: var(--bg);
+}
+.foot {
+  padding-block: 28px 40px;
+  color: var(--muted);
+  font-size: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+}
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+.foot-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--deco);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s;
+}
+.foot-links a:hover {
+  text-decoration-color: var(--orange);
+}
+/* Pages without a closing contact band get a rule above the footer. */
+main:not(:has(.contact)) + .site-foot {
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 640px) {
+.site-foot .foot-links {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: 0 24px;
+}
+}
+@media (pointer: coarse) {
+.site-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+}

@@ -1,0 +1,43 @@
+/* Entrance motion shared by every page. */
+
+@media (prefers-reduced-motion: no-preference) {
+/* Section reveals: only when JS has marked the page (html.mo) and the block starts below the fold. */
+.mo [data-rv].below {
+  opacity: 0;
+}
+.mo [data-rv].below.in {
+  opacity: 1;
+  transform: none;
+}
+/* Experience: one row per role, highlights in a single fold underneath. */
+/* Cards: More work and How I work with AI. */
+/* Closing band: About + FAQ, then the contact line, in one section. */
+/* Motion: one easing; blocks fade and rise once. */
+.mo [data-rv].below {
+  transform: translateY(10px);
+  transition: opacity 0.42s var(--ease), transform 0.42s var(--ease);
+}
+}
+.mo [data-rv].st:not(.in) > * {
+  opacity: 0;
+}
+.mo [data-rv].st.in > * {
+  animation: st-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 50ms) backwards;
+}
+.mo [data-rv].st.below {
+  opacity: 1;
+  transform: none;
+}
+@media print {
+[data-rv],
+[data-rv] * {
+  opacity: 1 !important;
+  transform: none !important;
+}
+}
+@keyframes st-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
