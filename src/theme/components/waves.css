@@ -3,7 +3,7 @@
 .waves {
   position: absolute;
   inset: 34% 0 0;
-  z-index: -1;
+  z-index: var(--layer-below);
   pointer-events: none;
 }
 .waves svg {
@@ -15,23 +15,23 @@
   will-change: transform;
 }
 .waves svg:nth-child(1) {
-  fill: rgb(255 138 76 / 16%);
+  fill: var(--wave-1);
 }
 .waves svg:nth-child(2) {
   height: 88%;
-  fill: rgb(255 106 40 / 12%);
+  fill: var(--wave-2);
 }
 .waves svg:nth-child(3) {
   height: 74%;
-  fill: rgb(255 176 130 / 34%);
+  fill: var(--wave-3);
 }
 .waves svg:nth-child(4) {
   height: 58%;
-  fill: rgb(255 120 60 / 18%);
+  fill: var(--wave-4);
 }
 .waves svg:nth-child(5) {
   height: 42%;
-  fill: rgb(255 255 255 / 72%);
+  fill: var(--wave-5);
 }
 .wave-pause {
   position: absolute;
@@ -42,19 +42,19 @@
   width: 44px;
   height: 44px;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background: none;
-  color: var(--muted);
+  color: var(--color-text-muted);
   cursor: pointer;
 }
 .wave-pause[hidden] {
   display: none;
 }
 .wave-pause:hover {
-  background: rgb(255 255 255 / 75%);
+  background: color-mix(in srgb, var(--color-surface) 75%, transparent);
 }
 .wave-pause:focus-visible {
-  outline: 2px solid var(--orange);
+  outline: 2px solid var(--color-accent);
 }
 .wave-pause span {
   width: 10px;
@@ -68,7 +68,7 @@
   border-right: 0;
 }
 @media print {
-.pg .waves {
-  display: none;
-}
+  .pg .waves {
+    display: none;
+  }
 }

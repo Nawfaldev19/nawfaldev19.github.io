@@ -25,8 +25,9 @@ function soldPattern(seats: Seat[]): Uint8Array {
   return out
 }
 
-function token(name: string, fallback: string) {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback
+/** A colour or font from the theme (src/theme/tokens.css). */
+function token(name: string) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 }
 
 export function startSeatMap(root: HTMLElement) {
@@ -79,14 +80,14 @@ export function startSeatMap(root: HTMLElement) {
   }
   const near: Seat[] = []
   const col = {
-    seat: token('--seat-free', '#978f86'),
-    sold: token('--seat-sold', '#e7e2d9'),
-    label: token('--muted', '#57534e'),
-    line: token('--line', '#25292f'),
-    orange: token('--orange', '#f26b33'),
-    lime: token('--lime', '#cfe3a3'),
-    bg: getComputedStyle(root.closest('.frame') ?? root).backgroundColor || '#ffffff',
-    mono: token('--mono', 'monospace'),
+    seat: token('--color-seat-free'),
+    sold: token('--color-seat-sold'),
+    label: token('--color-text-muted'),
+    line: token('--color-line'),
+    orange: token('--color-accent'),
+    lime: token('--color-accent'),
+    bg: getComputedStyle(root.closest('.frame') ?? root).backgroundColor || token('--color-surface'),
+    mono: token('--font-mono'),
   }
   const motionQ = matchMedia('(prefers-reduced-motion: reduce)')
   let reduce = motionQ.matches

@@ -12,8 +12,8 @@
   position: relative;
   width: 100%;
   height: 440px;
-  color: var(--text);
-  font-family: var(--mono);
+  color: var(--color-text);
+  font-family: var(--font-mono);
 }
 @media (max-width: 700px) {
   .fig1 {
@@ -41,9 +41,9 @@
 
 /* ---------- React Flow chrome ---------- */
 .fig1 .react-flow {
-  --xy-edge-stroke: var(--line);
-  --xy-edge-stroke-selected: var(--orange);
-  --xy-connectionline-stroke: var(--orange);
+  --xy-edge-stroke: var(--color-line);
+  --xy-edge-stroke-selected: var(--color-accent);
+  --xy-connectionline-stroke: var(--color-accent);
   --xy-attribution-background-color: transparent;
   background: transparent;
 }
@@ -51,7 +51,7 @@
   margin: 0 6px 4px 0;
   padding: 0;
   background: transparent;
-  font: 8px/1.4 var(--mono);
+  font: 8px/1.4 var(--font-mono);
   letter-spacing: 0.04em;
   opacity: 0.7;
 }
@@ -60,7 +60,7 @@
   align-items: center;
   min-width: 26px;
   min-height: 26px;
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 .fig1--coarse .react-flow__pane {
   touch-action: pan-y; /* let the page scroll over the canvas on touch screens */
@@ -69,7 +69,7 @@
   outline: none;
 }
 .fig1 .react-flow__node:focus-visible {
-  outline: 1px dashed var(--lime);
+  outline: 1px dashed var(--color-accent);
   outline-offset: 6px;
 }
 
@@ -85,11 +85,11 @@
   height: 32px;
   margin-left: 0;
   padding: 0;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-line);
   border-radius: 6px;
-  background: var(--raised);
-  color: var(--text);
-  font: 13px/1 var(--mono);
+  background: var(--color-raised);
+  color: var(--color-text);
+  font: 13px/1 var(--font-mono);
   cursor: pointer;
 }
 .fig1-zoom__btn--wide {
@@ -100,14 +100,14 @@
   text-transform: uppercase;
 }
 .fig1-zoom__btn:hover {
-  background: var(--text);
-  color: var(--raised);
+  background: var(--color-text);
+  color: var(--color-raised);
 }
 .fig1-zoom__btn:focus-visible,
 .fig1-btn:focus-visible,
 .fig1-unwired:focus-visible,
 .fig1-switch:focus-visible {
-  outline: 2px solid var(--lime);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
   position: relative;
   z-index: 1;
@@ -117,8 +117,8 @@
 .fig1-hint.react-flow__panel {
   margin: 12px;
   padding: 4px 8px 4px 6px;
-  border: 1px solid var(--line);
-  background: var(--raised);
+  border: 1px solid var(--color-line);
+  background: var(--color-raised);
   font-size: 10px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -132,14 +132,14 @@
   width: 6px;
   height: 6px;
   margin-right: 7px;
-  background: var(--orange);
+  background: var(--color-accent);
   vertical-align: 1px;
 }
 .fig1-toast.react-flow__panel {
   margin-bottom: 14px;
   padding: 4px 9px;
-  background: var(--text);
-  color: var(--raised);
+  background: var(--color-text);
+  color: var(--color-raised);
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -149,28 +149,28 @@
 
 /* ---------- edges ---------- */
 .fig1 .fig1-wire {
-  stroke: var(--line);
+  stroke: var(--color-line);
   stroke-width: 1;
   fill: none;
 }
 .fig1 .react-flow__edge:hover .fig1-wire {
-  stroke: var(--text);
+  stroke: var(--color-text);
 }
 .fig1 .react-flow__edge.selected .fig1-wire,
 .fig1 .react-flow__edge:focus-visible .fig1-wire {
-  stroke: var(--orange);
+  stroke: var(--color-accent);
   stroke-width: 2;
 }
 .fig1-pulse {
-  fill: var(--orange);
-  stroke: var(--raised);
+  fill: var(--color-accent);
+  stroke: var(--color-raised);
   stroke-width: 1.5px;
   pointer-events: none;
 }
 .fig1--intro .fig1-wire {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: fig1-draw 750ms cubic-bezier(0.6, 0, 0.2, 1) 250ms forwards;
+  animation: fig1-draw 750ms var(--ease-draw) 250ms forwards;
 }
 .fig1--intro .react-flow__edge:nth-of-type(2) .fig1-wire { animation-delay: 330ms; }
 .fig1--intro .react-flow__edge:nth-of-type(3) .fig1-wire { animation-delay: 410ms; }
@@ -207,14 +207,14 @@
   box-sizing: border-box;
   width: 100%;
   height: 100%;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-line);
   border-radius: 8px;
-  background: var(--raised);
-  color: var(--text);
-  font-family: var(--mono);
+  background: var(--color-raised);
+  color: var(--color-text);
+  font-family: var(--font-mono);
 }
 .react-flow__node.selected > .fig1-node {
-  outline: 2px solid var(--orange);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
 
@@ -225,21 +225,21 @@
   gap: 6px;
   height: 20px;
   padding: 0 8px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--color-line);
   font-size: 9.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 .fig1-strip__code {
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 .fig1-strip__title {
   font-weight: 600;
 }
 .fig1-strip__tag {
   margin-left: auto;
-  color: var(--muted);
+  color: var(--color-text-muted);
   font-size: 8.5px;
 }
 .fig1-node__body {
@@ -257,9 +257,9 @@
 .fig1-unwired {
   padding: 1px 0;
   border: 0;
-  border-bottom: 1px dashed var(--orange);
+  border-bottom: 1px dashed var(--color-accent);
   background: none;
-  color: var(--orange);
+  color: var(--color-accent);
   font: inherit;
   letter-spacing: inherit;
   text-transform: uppercase;
@@ -276,7 +276,7 @@
   top: 50%;
   left: calc(100% + 6px);
   width: 26px;
-  border-top: 1px dashed var(--muted);
+  border-top: 1px dashed var(--color-text-muted);
   pointer-events: none;
 }
 .fig1-stub::after {
@@ -285,7 +285,7 @@
   right: 0;
   top: -4px;
   height: 7px;
-  border-left: 1px solid var(--muted);
+  border-left: 1px solid var(--color-text-muted);
 }
 
 /* ---------- typed ports: the handle is a transparent hit box, the shape is drawn in ::before ---------- */
@@ -312,8 +312,8 @@
   width: 9px;
   height: 9px;
   transform: translate(-50%, -50%);
-  border: 1px solid var(--text);
-  background: var(--raised);
+  border: 1px solid var(--color-text);
+  background: var(--color-raised);
   pointer-events: none;
 }
 .fig1-port--color::before {
@@ -336,7 +336,7 @@
   width: 11px;
   height: 12px;
   border: 0;
-  background: var(--text);
+  background: var(--color-text);
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 .fig1-port--seed::after {
@@ -347,21 +347,21 @@
 }
 .fig1-port.is-wired::before,
 .fig1-port--seed.is-wired::after {
-  background: var(--orange);
+  background: var(--color-accent);
 }
 .fig1-port--seed.is-wired::before {
-  background: var(--text);
+  background: var(--color-text);
 }
 .fig1-port:hover::before,
 .fig1 .react-flow__handle.connectingfrom::before {
-  outline: 1px solid var(--text);
+  outline: 1px solid var(--color-text);
   outline-offset: 2px;
 }
 .fig1 .react-flow__handle.connectingto.valid::before {
-  background: var(--orange);
+  background: var(--color-accent);
 }
 .fig1 .react-flow__handle.connectingto:not(.valid)::before {
-  outline: 1px dashed var(--muted);
+  outline: 1px dashed var(--color-text-muted);
   outline-offset: 3px;
 }
 
@@ -384,7 +384,7 @@
 .fig1-legend {
   margin-bottom: 6px;
   padding: 0;
-  color: var(--muted);
+  color: var(--color-text-muted);
   font-size: 10px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -393,14 +393,14 @@
   display: flex;
   gap: 8px;
   margin: 0;
-  color: var(--muted);
+  color: var(--color-text-muted);
   font-size: 8.5px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 .fig1-readout span {
-  color: var(--text);
+  color: var(--color-text);
 }
 
 .fig1-swatches {
@@ -417,17 +417,17 @@
 .fig1-swatch__chip {
   box-sizing: border-box;
   margin: 3px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-line);
   border-radius: 4px;
 }
 .fig1-swatch input:checked + .fig1-swatch__chip {
   margin: 2px;
-  border: 1px solid var(--text);
-  outline: 1px solid var(--text);
+  border: 1px solid var(--color-text);
+  outline: 1px solid var(--color-text);
   outline-offset: 1px;
 }
 .fig1-swatch input:focus-visible + .fig1-swatch__chip {
-  outline: 2px dashed var(--text);
+  outline: 2px dashed var(--color-text);
   outline-offset: 2px;
 }
 .fig1-field:disabled .fig1-swatch {
@@ -439,7 +439,7 @@
   grid-auto-columns: 1fr;
   grid-auto-flow: column;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-line);
   border-radius: 6px;
 }
 .fig1-seg__opt {
@@ -448,7 +448,7 @@
   cursor: pointer;
 }
 .fig1-seg__opt + .fig1-seg__opt {
-  border-left: 1px solid var(--line);
+  border-left: 1px solid var(--color-line);
 }
 .fig1-seg__face {
   display: flex;
@@ -462,14 +462,14 @@
   white-space: nowrap;
 }
 .fig1-seg__opt:hover .fig1-seg__face {
-  background: var(--line);
+  background: var(--color-line);
 }
 .fig1-seg input:checked + .fig1-seg__face {
-  background: var(--orange);
-  color: var(--on-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 .fig1-seg input:focus-visible + .fig1-seg__face {
-  outline: 2px solid var(--lime);
+  outline: 2px solid var(--color-accent);
   outline-offset: 1px;
   position: relative;
   z-index: 1;
@@ -500,8 +500,8 @@
   padding: 4px 2px;
   border: 0;
   background: none;
-  color: var(--text);
-  font: 10px var(--mono);
+  color: var(--color-text);
+  font: 10px var(--font-mono);
   letter-spacing: 0.1em;
   cursor: pointer;
 }
@@ -510,7 +510,7 @@
   box-sizing: border-box;
   width: 32px;
   height: 14px;
-  border: 1px solid var(--muted);
+  border: 1px solid var(--color-text-muted);
   border-radius: 999px;
 }
 .fig1-switch__knob {
@@ -519,41 +519,41 @@
   left: 2px;
   width: 8px;
   height: 8px;
-  border: 1px solid var(--muted);
+  border: 1px solid var(--color-text-muted);
   border-radius: 50%;
-  background: var(--raised);
+  background: var(--color-raised);
   transition: left 160ms ease, background-color 160ms ease;
 }
 .fig1-switch[aria-checked='true'] .fig1-switch__knob {
   left: 20px;
-  background: var(--orange);
-  border-color: var(--orange);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 .fig1-btn {
   min-height: 26px;
   padding: 5px 8px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-line);
   border-radius: 6px;
   background: transparent;
-  color: var(--text);
-  font: 9px/1.2 var(--mono);
+  color: var(--color-text);
+  font: 9px/1.2 var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
 }
 .fig1-btn:hover:not(:disabled) {
-  border-color: var(--muted);
+  border-color: var(--color-text-muted);
 }
 .fig1-btn:disabled {
   border-style: dashed;
-  color: var(--muted);
+  color: var(--color-text-muted);
   cursor: not-allowed;
 }
 .fig1-btn.is-done {
-  border-color: var(--orange);
-  color: var(--orange);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 .fig1-seed {
   gap: 10px;
@@ -564,12 +564,12 @@
   position: absolute;
   left: 11px;
   transform: translateY(-50%);
-  color: var(--text);
+  color: var(--color-text);
   font-size: 8px;
   letter-spacing: 0.08em;
 }
 .fig1-inlabel.is-off {
-  color: var(--muted);
+  color: var(--color-text-muted);
   text-decoration: line-through;
 }
 .fig1-page {
@@ -580,7 +580,7 @@
   min-height: 0;
   margin-left: 58px;
   padding: 10px 10px 10px 10px;
-  border-left: 1px solid var(--line);
+  border-left: 1px solid var(--color-line);
 }
 .fig1-mini {
   --m-bg: #0b0c0e;
@@ -644,7 +644,7 @@
 }
 .fig1-mini__h {
   color: var(--m-text);
-  font-family: var(--display);
+  font-family: var(--font-sans);
   font-size: 21px;
   font-weight: 500;
   line-height: 1;
@@ -700,10 +700,10 @@
   display: flex;
   justify-content: space-between;
   padding-bottom: 2px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--color-line);
 }
 .fig1-spec dt {
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 .fig1-spec dd {
   display: flex;
@@ -736,32 +736,32 @@
   margin-inline: auto;
 }
 .fig1-svg-box {
-  fill: var(--raised);
-  stroke: var(--line);
+  fill: var(--color-raised);
+  stroke: var(--color-line);
   stroke-width: 1;
 }
 .fig1-svg-code {
-  fill: var(--muted);
-  font: 7.5px var(--mono);
+  fill: var(--color-text-muted);
+  font: 7.5px var(--font-mono);
   letter-spacing: 0.08em;
 }
 .fig1-svg-type {
-  fill: var(--muted);
-  font: 6.5px var(--mono);
+  fill: var(--color-text-muted);
+  font: 6.5px var(--font-mono);
   letter-spacing: 0.08em;
 }
 .fig1-svg-val {
-  fill: var(--text);
-  font: 10.5px var(--mono);
+  fill: var(--color-text);
+  font: 10.5px var(--font-mono);
 }
 .fig1-svg-wire {
   fill: none;
-  stroke: var(--line);
+  stroke: var(--color-line);
   stroke-width: 1;
 }
 .fig1-svg-port {
-  fill: var(--orange);
-  stroke: var(--text);
+  fill: var(--color-accent);
+  stroke: var(--color-text);
   stroke-width: 1;
 }
 .fig1-svg-sheet {
@@ -771,7 +771,7 @@
 }
 .fig1-svg-h {
   fill: var(--m-text);
-  font: 500 18px var(--display);
+  font: 500 18px var(--font-sans);
 }
 .fig1-svg-accent {
   fill: var(--mini-accent);
@@ -789,14 +789,14 @@
   display: grid;
   gap: 14px;
   padding: 14px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-line);
   border-radius: 8px;
-  background: var(--raised);
+  background: var(--color-raised);
 }
 .fig1-form__title {
   margin: 0;
   padding-bottom: 8px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--color-line);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -809,7 +809,7 @@
 }
 .fig1-form__code {
   padding-top: 1px;
-  color: var(--muted);
+  color: var(--color-text-muted);
   font-size: 9px;
   letter-spacing: 0.06em;
 }

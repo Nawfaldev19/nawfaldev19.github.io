@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node scripts/dev.mjs --port 4180",
     "build": "tsc -b && vite build --config scripts/vite.client.config.ts && vite build --config scripts/vite.ssr.config.ts && node scripts/prerender.mjs && vite build --config playground/vite.config.ts",
-    "lint": "oxlint",
+    "lint": "oxlint && node scripts/theme-check.mjs",
     "preview": "vite preview --config scripts/vite.client.config.ts --port 4180 --strictPort"
   },
   "dependencies": {

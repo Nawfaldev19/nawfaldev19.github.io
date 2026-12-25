@@ -1,31 +1,30 @@
 /* Home: section rhythm and headings. */
 
 .h-sec {
-  padding: clamp(48px, 5vw, 72px) 0;
+  padding: var(--space-section) 0;
 }
 .h-first {
-  padding-top: clamp(16px, 2vw, 24px);
+  padding-top: var(--space-grid);
 }
 .h-sec h2 {
-  font-size: clamp(30px, 3.4vw, 44px);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  margin-bottom: clamp(24px, 3vw, 36px);
+  font-size: var(--title-section);
+  font-weight: var(--weight-heavy);
+  letter-spacing: var(--tracking-heading);
+  margin-bottom: var(--space-32);
 }
 .home .h-src {
-  margin: 0 0 20px;
-  font-size: 13.5px;
-  line-height: 1.45;
+  margin: 0 0 var(--space-20);
+  font-size: var(--text-xs);
+  line-height: var(--leading-text);
 }
 @media (max-width: 640px) {
-.home .h-first {
-  padding-top: 8px;
-}
-.home .h-sec h2 {
-  margin-bottom: 18px;
-  font-size: 34px;
-}
-.home .h-sec {
-  padding: 48px 0;
-}
+  .home .h-first {
+    padding-top: var(--space-8);
+  }
+  .home .h-sec h2 {
+    margin-bottom: var(--space-18);
+  }
+  .home .h-sec {
+    padding: var(--space-48) 0;
+  }
 }

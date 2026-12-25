@@ -7,8 +7,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import * as cv from '../src/content/cv.ts'
+import { parseTheme } from '../src/theme/parse.ts'
 import { EMAIL, JOB_TITLE, LINKS, NAME, SITE_URL } from '../src/site.ts'
 
+const theme = parseTheme(readFileSync(new URL('../src/theme/tokens.css', import.meta.url), 'utf8')).values
+const ink = (name) => theme[name]
 const root = fileURLToPath(new URL('..', import.meta.url))
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 const tmp = mkdtempSync(join(tmpdir(), 'cv-'))
@@ -29,26 +32,26 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 @font-face{font-family:Manrope;font-weight:200 800;src:url(data:font/woff2;base64,${font('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2')})}
 @page{size:A4;margin:11mm 14mm 10mm}
 *{box-sizing:border-box;margin:0;padding:0}
-body{color:#1c1917;font:500 9pt/1.45 Manrope,sans-serif;font-variant-ligatures:none;word-spacing:.05em}
+body{color:${ink('--color-text')};font:500 9pt/1.45 Manrope,sans-serif;font-variant-ligatures:none;word-spacing:.05em}
 a{color:inherit;text-decoration:none}
 h1{font-size:25pt;font-weight:800;letter-spacing:-.02em;line-height:1}
-.role{margin-top:5px;font-size:10.6pt;font-weight:700;color:#c2410c}
-.contact{margin-top:5px;color:#57534e;font-size:8.3pt}
-.contact span{padding:0 5px;color:#a8a29e}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 11px;padding:9px 0;border:solid #e0dbd3;border-width:1px 0}
-.stats b{display:block;font-size:13.5pt;font-weight:800;letter-spacing:-.03em;line-height:1.15;color:#c2410c}
-.stats p{margin-top:2px;font-size:8pt;line-height:1.35;color:#57534e}
-h2{margin:11px 0 5px;font-size:8.2pt;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#c2410c;break-after:avoid}
+.role{margin-top:5px;font-size:10.6pt;font-weight:700;color:${ink('--color-accent')}}
+.contact{margin-top:5px;color:${ink('--color-text-muted')};font-size:8.3pt}
+.contact span{padding:0 5px;color:${ink('--color-line-dark-strong')}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 11px;padding:9px 0;border:solid ${ink('--color-line')};border-width:1px 0}
+.stats b{display:block;font-size:13.5pt;font-weight:800;letter-spacing:-.03em;line-height:1.15;color:${ink('--color-accent')}}
+.stats p{margin-top:2px;font-size:8pt;line-height:1.35;color:${ink('--color-text-muted')}}
+h2{margin:11px 0 5px;font-size:8.2pt;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:${ink('--color-accent')};break-after:avoid}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;break-after:avoid}
 h3{font-size:10.4pt;font-weight:800;letter-spacing:-.015em}
 .when{font-weight:700;white-space:nowrap}
 h4{font-size:9.7pt;font-weight:800}
-.meta{color:#57534e;font-size:8.4pt}
+.meta{color:${ink('--color-text-muted')};font-size:8.4pt}
 .bh{margin-top:6px;break-inside:avoid;break-after:avoid}
 .job+.job{margin-top:9px}
 ul{margin-top:2px;list-style:none}
 li{position:relative;margin-top:2.4px;padding-left:12px;break-inside:avoid}
-li::before{content:'•';position:absolute;left:1px;color:#c2410c;font-weight:800}
+li::before{content:'•';position:absolute;left:1px;color:${ink('--color-accent')};font-weight:800}
 .skills p{display:grid;grid-template-columns:98px 1fr;gap:8px;margin-top:1.8px}
 .keep{break-inside:avoid}
 </style></head><body>

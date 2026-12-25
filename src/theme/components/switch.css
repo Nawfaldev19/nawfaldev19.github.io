@@ -5,43 +5,41 @@
   display: grid;
   grid-template-columns: repeat(4, 88px);
   margin: 0;
-  padding: 5px;
+  padding: var(--space-4);
   border: 0;
-  border-radius: 999px;
-  background: #fff;
-  box-shadow:
-      0 0 0 1px var(--edge),
-      0 12px 26px -16px rgb(17 24 39 / 35%);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-control);
 }
 .tour-thumb {
   position: absolute;
   inset: 5px auto 5px 5px;
   width: calc((100% - 10px) / 4);
-  border-radius: 999px;
-  background: var(--text);
+  border-radius: var(--radius-pill);
+  background: var(--color-dark);
   transform: translateX(calc(var(--a) * 100%));
-  transition: transform 0.45s var(--ease);
+  transition: transform var(--time-move) var(--ease-out);
 }
 .tour-tab {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 44px;
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 15.5px;
-  font-weight: 700;
+  min-height: var(--size-tap);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
   cursor: pointer;
-  transition: color 0.25s var(--ease);
+  transition: color var(--time-base) var(--ease-out);
 }
 .tour-tab:hover {
-  color: var(--text);
+  color: var(--color-text);
 }
 .tour-tab:has(:checked) {
-  color: #fff;
+  color: var(--color-on-accent);
 }
 .tour-tab:has(:focus-visible) {
-  outline: 2px solid var(--orange);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 .tour-tab input {
@@ -58,39 +56,37 @@
   display: grid;
   grid-template-columns: repeat(2, 88px);
   margin: 0;
-  padding: 5px;
+  padding: var(--space-4);
   border: 0;
-  border-radius: 999px;
-  background: #fff;
-  box-shadow:
-      0 0 0 1px var(--edge),
-      0 12px 26px -16px rgb(17 24 39 / 35%);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-control);
 }
 .ba-thumb {
   position: absolute;
   inset: 5px auto 5px 5px;
   width: calc((100% - 10px) / 2);
-  border-radius: 999px;
-  background: var(--text);
-  transition: transform 0.45s var(--ease);
+  border-radius: var(--radius-pill);
+  background: var(--color-dark);
+  transition: transform var(--time-move) var(--ease-out);
 }
 .ba-tabs label {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 44px;
-  border-radius: 999px;
-  font-size: 15.5px;
-  font-weight: 700;
-  color: var(--muted);
+  min-height: var(--size-tap);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-muted);
   cursor: pointer;
-  transition: color 0.25s var(--ease);
+  transition: color var(--time-base) var(--ease-out);
 }
 .ba-tabs label:has(:checked) {
-  color: #fff;
+  color: var(--color-on-accent);
 }
 .ba-tabs label:has(:focus-visible) {
-  outline: 2px solid var(--ba-accent);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 .ba-tabs input {
@@ -103,39 +99,39 @@
   cursor: pointer;
 }
 @media (max-width: 900px) {
-.tour-tabs {
-  order: -1;
-  justify-self: center;
-}
+  .tour-tabs {
+    order: -1;
+    justify-self: center;
+  }
 }
 @media (max-width: 640px) {
-.tour-tabs {
-  justify-self: stretch;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.ba-tabs {
-  grid-template-columns: repeat(2, 96px);
-}
+  .tour-tabs {
+    justify-self: stretch;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .ba-tabs {
+    grid-template-columns: repeat(2, 96px);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-.tour-thumb,
-.ba-thumb {
-  transition: none;
-}
+  .tour-thumb,
+  .ba-thumb {
+    transition: none;
+  }
 }
 @media print {
-.tour-tabs {
-  display: none;
-}
+  .tour-tabs {
+    display: none;
+  }
 }
 @media (max-width: 640px) {
-.tour-tab,
-.ba-tabs label {
-  min-height: 46px;
-}
+  .tour-tab,
+  .ba-tabs label {
+    min-height: var(--size-tap);
+  }
 }
 @media (max-width: 350px) {
-.tour-tab {
-  font-size: 14.5px;
-}
+  .tour-tab {
+    font-size: var(--text-sm);
+  }
 }

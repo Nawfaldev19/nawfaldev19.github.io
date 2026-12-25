@@ -2,29 +2,29 @@
 
 .pg-head {
   display: grid;
-  gap: 16px;
+  gap: var(--space-16);
   justify-items: start;
-  padding-block: 56px 40px;
+  padding-block: var(--space-section) var(--space-40);
   max-width: 760px;
 }
 .pg-head h1 {
-  font-size: clamp(32px, 4.6vw, 50px);
-  font-weight: 800;
-  line-height: 1.06;
+  font-size: var(--title-panel);
+  font-weight: var(--weight-heavy);
+  line-height: var(--leading-title);
 }
 .pg-toc {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 4px;
+  gap: var(--space-8);
+  margin-top: var(--space-4);
 }
 .pg-toc a {
-  font: 500 13px/1 var(--mono);
-  color: var(--muted);
+  font: var(--weight-medium) var(--text-xs)/var(--leading-none) var(--font-mono);
+  color: var(--color-text-muted);
   text-decoration: none;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 8px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  padding: var(--space-8) var(--space-12);
 }
 @media (max-width: 640px) {
   .pg-toc a {
@@ -34,60 +34,60 @@
   }
 }
 .pg-toc a:hover {
-  color: var(--text);
-  border-color: var(--muted);
+  color: var(--color-text);
+  border-color: var(--color-text-muted);
 }
 
 /* One section per demo. */
 section.demo {
-  border-top: 1px solid var(--line);
-  padding-block: 56px;
+  border-top: 1px solid var(--color-line);
+  padding-block: var(--space-48);
   display: grid;
-  gap: 24px;
+  gap: var(--space-24);
 }
 .demo-head {
   display: grid;
-  gap: 12px;
+  gap: var(--space-12);
   max-width: 760px;
 }
 .demo-copy {
   display: grid;
-  gap: 10px;
-  color: var(--muted);
+  gap: var(--space-10);
+  color: var(--color-text-muted);
 }
 .demo-copy a {
-  color: var(--orange);
+  color: var(--color-accent);
 }
 .demo-tag {
   justify-self: start;
-  font: 500 12px/1.5 var(--mono);
-  color: var(--muted);
-  border: 1px dashed var(--line);
-  border-radius: 6px;
-  padding: 4px 9px;
+  font: var(--weight-medium) var(--text-2xs)/var(--leading-text) var(--font-mono);
+  color: var(--color-text-muted);
+  border: 1px dashed var(--color-line);
+  border-radius: var(--radius-sm);
+  padding: var(--space-4) var(--space-8);
 }
 .demo-narrow {
   display: none;
-  font-size: 15px;
-  color: var(--text);
-  border-left: 3px solid var(--line);
-  padding: 2px 0 2px 12px;
+  font-size: var(--text-md);
+  color: var(--color-text);
+  border-left: 3px solid var(--color-line);
+  padding: var(--space-2) 0 var(--space-2) var(--space-12);
 }
-@media (max-width: 700px) {
+@media (max-width: 720px) {
   .demo-narrow {
     display: block;
   }
 }
 .demo-frame {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  padding: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: var(--space-20);
   min-width: 0;
 }
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .demo-frame {
-    padding: 14px 12px;
+    padding: var(--space-14) var(--space-12);
   }
 }
 
@@ -105,7 +105,7 @@ section.demo {
   min-height: 430px;
 }
 /* Phones: the diagram scales with width and the editor starts as a form. */
-@media (max-width: 700px) {
+@media (max-width: 720px) {
   .demo-slot--rerenders {
     min-height: 333px;
   }
@@ -120,13 +120,13 @@ section.demo {
   display: grid;
   place-items: center;
   min-height: inherit;
-  font: 500 13px var(--mono);
-  color: var(--muted);
+  font: var(--weight-medium) var(--text-xs) var(--font-mono);
+  color: var(--color-text-muted);
 }
 .demo-slot:not([data-ready]) {
   display: grid;
 }
 
 main > .wrap {
-  padding-bottom: 24px;
+  padding-bottom: var(--space-24);
 }

@@ -19,8 +19,8 @@ interface Props {
 /** Canvas can't read CSS variables, so the theme colours are resolved once on mount. */
 function readTokens() {
   const cs = getComputedStyle(document.documentElement);
-  const v = (n: string, fallback: string) => cs.getPropertyValue(n).trim() || fallback;
-  return { seat: v('--seat-free', '#978f86'), line: v('--line', '#25292f'), accent: v('--orange', '#f26b33'), muted: v('--muted', '#9a9fa8'), font: v('--mono', 'monospace') };
+  const v = (n: string) => cs.getPropertyValue(n).trim();
+  return { seat: v('--color-seat-free'), line: v('--color-line'), accent: v('--color-accent'), muted: v('--color-text-muted'), font: v('--font-mono') };
 }
 
 const rad = (deg: number) => (deg * Math.PI) / 180;

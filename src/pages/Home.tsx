@@ -178,8 +178,8 @@ export function Home() {
                       production.
                       <svg className="h1-wave" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true">
                         <linearGradient id="h1-wave-g">
-                          <stop stopColor="#fb923c" />
-                          <stop offset="1" stopColor="#c2410c" />
+                          <stop style={{ stopColor: 'var(--color-accent-bright)' }} />
+                          <stop offset="1" style={{ stopColor: 'var(--color-accent)' }} />
                         </linearGradient>
                         <path d="M2 22C58 4 122 3 184 16S316 31 398 7C322 41 242 38 178 26S62 13 2 22Z" />
                         <path d="M150 37C206 33 262 45 336 31C268 48 208 42 150 37Z" />

@@ -1,82 +1,79 @@
 /* Live before / after pictures. */
 
-/* The two other projects: same family as the Tixters panel, each with its own colour. */
+/* The two other projects: same family as the Tixters panel. */
 .h-two {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 24px);
-  margin-top: clamp(16px, 2vw, 24px);
+  gap: var(--space-grid);
+  margin-top: var(--space-grid);
 }
 .ba {
   display: grid;
   grid-template-rows: 1fr auto auto;
   min-width: 0;
-  padding: clamp(28px, 3vw, 44px) clamp(14px, 2vw, 28px) clamp(18px, 2vw, 26px);
-  border-radius: 32px;
-  --ba-accent: var(--orange);
-  --ba-lit: #fbdcc6;
-  --ba-dot: #b3b3b8;
-  background: #fff;
-  box-shadow: inset 0 0 0 1px var(--line);
-  color: var(--text);
+  padding: var(--space-panel) var(--space-grid) var(--space-grid);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-line);
+  color: var(--color-text);
 }
 .ba header {
   max-width: 480px;
-  margin: 0 auto clamp(20px, 2vw, 28px);
+  margin: 0 auto var(--space-block);
   text-align: center;
 }
 .ba header .ba-ctx {
-  margin: 0 0 12px;
-  font: 500 12.5px var(--mono);
+  margin: 0 0 var(--space-12);
+  font: var(--weight-medium) var(--text-2xs) var(--font-mono);
 }
 .ba h3 {
-  font-size: clamp(27px, 2.7vw, 38px);
-  font-weight: 800;
-  line-height: 1.06;
-  letter-spacing: -0.04em;
+  font-size: var(--title-card);
+  font-weight: var(--weight-heavy);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-title);
   text-wrap: balance;
 }
 .ba h3 em {
-  font: italic 400 1.12em/0.9 var(--serif);
-  letter-spacing: -0.01em;
+  font: italic var(--weight-normal) 1.12em/0.9 var(--font-serif);
+  letter-spacing: var(--tracking-serif);
   white-space: nowrap;
-  color: var(--ba-accent);
+  color: var(--color-accent);
 }
 .ba header p {
-  margin-top: 12px;
-  font-size: 16px;
+  margin-top: var(--space-12);
+  font-size: var(--text-base);
   text-wrap: pretty;
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 .ba-win {
-  padding: clamp(14px, 1.4vw, 20px);
-  border-radius: 20px;
-  background: #f7f7f8;
+  padding: var(--space-18);
+  border-radius: var(--radius-xl);
+  background: var(--color-inset);
 }
 .ba-read {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
-  font-size: 14px;
-  color: var(--muted);
+  gap: var(--space-12);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
 }
 .ba-read b {
-  font-size: clamp(22px, 2vw, 28px);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font-size: var(--title-small);
+  font-weight: var(--weight-heavy);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
   white-space: nowrap;
-  color: var(--text);
+  color: var(--color-text);
 }
 .ba-read b:last-child {
-  color: var(--ba-accent);
+  color: var(--color-accent);
 }
 .ba canvas {
   display: block;
   width: 100%;
   height: clamp(180px, 14vw, 210px);
-  margin: 14px 0 12px;
+  margin: var(--space-14) 0 var(--space-12);
 }
 .ba-swap {
   display: grid;
@@ -88,7 +85,7 @@
   grid-area: 1 / 1;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s var(--ease);
+  transition: opacity var(--time-base) var(--ease-out);
 }
 .ba:has(label:nth-of-type(1) :checked) .ba-swap > :nth-child(1),
 .ba:has(label:nth-of-type(2) :checked) .ba-swap > :nth-child(2) {
@@ -96,81 +93,71 @@
   visibility: visible;
 }
 .ba-notes {
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-text);
+  color: var(--color-text-muted);
 }
 .ba-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 20px;
-  margin-top: clamp(20px, 2vw, 28px);
+  gap: var(--space-8) var(--space-20);
+  margin-top: var(--space-block);
 }
 .ba:has(label:nth-of-type(2) :checked) .ba-thumb {
   transform: translateX(100%);
 }
 .ba .h-lead-go {
-  color: var(--text);
+  color: var(--color-text);
 }
 .ba .h-lead-go:focus-visible {
-  outline-color: var(--ba-accent);
+  outline-color: var(--color-accent);
 }
 @media (max-width: 900px) {
-.h-two {
-  grid-template-columns: minmax(0, 1fr);
-}
+  .h-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 @media (max-width: 640px) {
-.ba {
-  padding: 30px 14px 18px;
-  border-radius: 24px;
-}
-.ba-win {
-  border-radius: 16px;
-}
-.ba-bar {
-  flex-direction: column;
-  gap: 6px;
-}
+  .ba {
+    padding: var(--space-28) var(--space-14) var(--space-18);
+  }
+  .ba-win {
+    border-radius: var(--radius-lg);
+  }
+  .ba-bar {
+    flex-direction: column;
+    gap: var(--space-6);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-.ba-swap > * {
-  transition: none;
-}
+  .ba-swap > * {
+    transition: none;
+  }
 }
 @media (min-width: 720px) and (max-width: 1000px) {
-/* The two project panels sit side by side as soon as each can hold its picture. */
-.h-two {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.h-two .ba {
-  padding: 28px 14px 18px;
-  border-radius: 28px;
-}
-.h-two .ba h3 {
-  font-size: clamp(24px, 3.3vw, 32px);
-}
-.h-two .ba-read {
-  flex-wrap: wrap;
-  gap: 2px 12px;
-}
-.h-two .ba-notes {
-  min-height: 3em;
-}
-.h-two .ba-bar {
-  flex-direction: column;
-  gap: 6px;
-}
-}
-@media (max-width: 640px) {
-.ba h3 {
-  font-size: clamp(27px, 7.8vw, 34px);
-}
+  /* The two project panels sit side by side as soon as each can hold its picture. */
+  .h-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .h-two .ba {
+    padding: var(--space-28) var(--space-14) var(--space-18);
+  }
+  .h-two .ba-read {
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-12);
+  }
+  .h-two .ba-notes {
+    min-height: 3em;
+  }
+  .h-two .ba-bar {
+    flex-direction: column;
+    gap: var(--space-6);
+  }
 }
 @media (max-width: 1000px) {
-.home .ba-ctx {
-  font-size: 13px;
-}
+  .home .ba-ctx {
+    font-size: var(--text-xs);
+  }
 }

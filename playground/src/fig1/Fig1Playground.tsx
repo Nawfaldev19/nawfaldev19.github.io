@@ -201,7 +201,7 @@ function Canvas({ width, coarse }: { width: number; coarse: boolean }) {
         panOnDrag={!coarse}
         selectionOnDrag={false}
         connectionRadius={coarse ? 28 : 18}
-        connectionLineStyle={{ stroke: 'var(--orange)', strokeWidth: 1.5, strokeDasharray: '4 3' }}
+        connectionLineStyle={{ stroke: 'var(--color-accent)', strokeWidth: 1.5, strokeDasharray: '4 3' }}
         aria-label="Node editor canvas"
       >
         <ZoomControls />

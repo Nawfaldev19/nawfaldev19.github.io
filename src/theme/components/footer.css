@@ -1,52 +1,51 @@
 /* Footer. */
 
-/* Footer */
 .site-foot {
-  background: var(--bg);
+  background: var(--color-page);
 }
 .foot {
-  padding-block: 28px 40px;
-  color: var(--muted);
-  font-size: 14px;
+  padding-block: var(--space-28) var(--space-40);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px 24px;
+  gap: var(--space-12) var(--space-24);
 }
 .foot-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 20px;
+  gap: 0 var(--space-20);
 }
 .foot-links a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  color: var(--text);
+  min-height: var(--size-tap);
+  color: var(--color-text);
   text-decoration: underline;
-  text-decoration-color: var(--deco);
+  text-decoration-color: var(--color-underline);
   text-underline-offset: 4px;
-  transition: text-decoration-color 0.15s;
+  transition: text-decoration-color var(--time-fast);
 }
 .foot-links a:hover {
-  text-decoration-color: var(--orange);
+  text-decoration-color: var(--color-accent);
 }
 /* Pages without a closing contact band get a rule above the footer. */
 main:not(:has(.contact)) + .site-foot {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--color-line);
 }
 @media (max-width: 640px) {
-.site-foot .foot-links {
-  display: grid;
-  grid-template-columns: repeat(3, max-content);
-  gap: 0 24px;
-}
+  .site-foot .foot-links {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    gap: 0 var(--space-24);
+  }
 }
 @media (pointer: coarse) {
-.site-foot a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
+  .site-foot a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-tap);
+  }
 }

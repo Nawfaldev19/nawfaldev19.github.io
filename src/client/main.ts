@@ -323,6 +323,12 @@ function startMotion() {
   import('./motion-fx').then(({ startFx }) => startFx()).catch(() => {})
 }
 
+/** /theme/: copy names, real sizes and motion samples. */
+function setupThemePage() {
+  const page = document.querySelector<HTMLElement>('[data-theme-page]')
+  if (page) import('./theme-page').then(({ startThemePage }) => startThemePage(page)).catch(() => {})
+}
+
 setupHeader()
 setupReveal()
 setupPlay()
@@ -335,3 +341,4 @@ setupBeforeAfter()
 showPath()
 openWide()
 setupCopy()
+setupThemePage()

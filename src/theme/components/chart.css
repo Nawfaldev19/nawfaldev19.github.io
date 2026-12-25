@@ -1,82 +1,75 @@
 /* Bar chart. */
 
-/* Bottom fade so the light screenshot settles into the dark page. */
-/* Readout */
-/* Before/after bars, shared by the readout and the work data panels. Before = neutral grey, after = lime. */
 .bars {
   display: grid;
-  gap: 7px;
+  gap: var(--space-6);
 }
-/* Light screenshots sit in a dark window frame, slightly dimmed so they don't glare on graphite. */
 /* Inline SVG bar charts on case pages. */
 .chart {
-  margin-block: 14px;
-  padding: 18px 20px;
+  margin-block: var(--space-14);
+  padding: var(--space-18) var(--space-20);
   display: grid;
-  gap: 12px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
+  gap: var(--space-12);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
 }
 .chart svg {
   display: block;
   overflow: visible;
 }
 .chart text {
-  font: 500 13px var(--mono);
-  fill: var(--text);
+  font: var(--weight-medium) var(--text-xs) var(--font-mono);
+  fill: var(--color-text);
 }
 .chart .lab {
-  font: 600 14px var(--body);
+  font: var(--weight-semibold) var(--text-sm) var(--font-sans);
   paint-order: stroke;
-  stroke: var(--surface);
+  stroke: var(--color-surface);
   stroke-width: 5px;
   stroke-linejoin: round;
 }
 .bar-b {
-  fill: var(--before);
+  fill: var(--color-data-before);
 }
 .bar-a {
-  fill: var(--lime);
+  fill: var(--color-data-after);
 }
 .chart-key {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font: 500 12px var(--mono);
-  color: var(--muted);
+  gap: var(--space-8);
+  font: var(--weight-medium) var(--text-2xs) var(--font-mono);
+  color: var(--color-text-muted);
 }
 .key {
   width: 12px;
   height: 12px;
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   display: inline-block;
 }
 .key-b {
-  background: var(--before);
+  background: var(--color-data-before);
 }
 .key-a {
-  background: var(--lime);
-  margin-left: 10px;
+  background: var(--color-data-after);
+  margin-left: var(--space-10);
 }
 .chart figcaption {
-  font-size: 14px;
-  color: var(--muted);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
 }
 @media (prefers-reduced-motion: no-preference) {
-/* Engineering highlights: three open cards ahead of the collapsed list. */
-/* Case header: metric callout and an optional first-screen figure. */
-/* Case charts: bars grow from the left when the chart scrolls into view. */
-.mo .chart[data-rv] rect {
-  transform-box: fill-box;
-  transform-origin: left center;
-  transform: scaleX(0);
-  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.mo .chart[data-rv].in rect {
-  transform: none;
-}
-.mo .chart[data-rv].in rect:nth-of-type(2n) {
-  transition-delay: 0.35s;
-}
+  .mo .chart[data-rv] rect {
+    transform-box: fill-box;
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform var(--time-draw) var(--ease-out);
+  }
+  .mo .chart[data-rv].in rect {
+    transform: none;
+  }
+  .mo .chart[data-rv].in rect:nth-of-type(2n) {
+    transition-delay: 0.35s;
+  }
 }

@@ -1,72 +1,326 @@
-:root {
-  --panel-shadow: 0 36px 70px -36px rgb(17 24 39 / 32%);
-  --edge: rgb(17 24 39 / 9%);
-}
+/*
+ * THE THEME. Every colour, size, space, corner, shadow and movement on the site is defined here, once.
+ *
+ * How to read it
+ *   @group  starts a group; the /theme/ page is built from this file, so the notes here are its text.
+ *   Raw colours (--paper-*, --ink-*, --ember-*, --leaf-*) are only used in this file.
+ *   Components use roles (--color-*, --text-*, --title-*, --space-*, --radius-*, --shadow-*, --ease-*).
+ *   Phone, tablet and short-laptop values live at the bottom, so components need no size rules of their own.
+ *
+ * `npm run lint` fails if a component uses a value that isn't in the theme (scripts/theme-check.mjs).
+ */
 :root {
   color-scheme: light;
-  --bg: #faf8f4;
-  --surface: #ffffff;
-  --raised: #f2eee7;
-  --line: #e7e2d9;
-  --dot: #d6cfc4;
-  --text: #1c1917;
-  --body-ink: #3a3531;
-  --muted: #57534e;
-  --orange: #c2410c;
-  --lime: #c2410c;
-  --on-accent: #ffffff;
-  --ok: #16a34a;
-  --before: #cfc8bd;
-  --before-ink: #3a3531;
-  --seat-free: #978f86;
-  --seat-sold: #e7e2d9;
-  --hl-bg: #fcebdd;
-  --hl-ink: #9a3412;
-  /* Colour roles: orange = actions (buttons, links, focus, current page), lime = data only
-     (numbers, metric callouts, chart bars); never UI chrome. Grey = decoration (bullets, rules). */;
-  --orange-hi: #9a3412;
-  --deco: #a8a29e;
-  /* Background field (src/client/ink-field.ts, switched by INK_FIELD in Document.tsx).
-     Colours must be 6-digit hex.
-     intensity: stroke opacity (0-1) · speed: time scale · density: particles (1 = default)
-     ring: ring radius · dash: dash length · pull: ring push · idle: brightness away from the ring */;
-  --field-intensity: 0.28;
-  --field-speed: 0.6;
-  --field-density: 1;
-  --field-ring: 0.175;
-  --field-dash: 1.25;
-  --field-pull: 0.11;
-  --field-idle: 0.45;
-  --field-color-1: #c2410c;
-  --field-color-2: #a8a29e;
-  --field-color-3: #d6cfc4;
-  --display: "Manrope", "Avenir Next", "Segoe UI", Roboto, Arial, sans-serif;
-  --body: "Manrope", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
-  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --r: 10px;
+
+  /* @group Raw colours: Paper | Warm whites and greys. The page, its panels and its lines. */
+  --white: #ffffff;
+  --paper-50: #faf8f4;
+  --paper-100: #f2eee7;
+  --paper-200: #e7e2d9;
+  --paper-300: #d6cfc4;
+  --paper-400: #cfc8bd;
+  --paper-500: #978f86;
+
+  /* @group Raw colours: Ink | Warm near-blacks. Text, primary buttons and the dark band. */
+  --black: #000000;
+  --ink-900: #1c1917;
+  --ink-800: #292524;
+  --ink-700: #3a3531;
+  --ink-600: #44403c;
+  --ink-500: #57534e;
+  --ink-400: #78716c;
+  --ink-300: #a8a29e;
+  --ink-200: #d6d3d1;
+  --ink-100: #e7e5e4;
+
+  /* @group Raw colours: Ember | The one accent, from a pale tint to a deep burnt orange. */
+  --ember-50: #fff0e6;
+  --ember-100: #fcebdd;
+  --ember-200: #f3e3d8;
+  --ember-250: #fbdcc6;
+  --ember-300: #fdba74;
+  --ember-400: #fb923c;
+  --ember-500: #f97316;
+  --ember-600: #ea580c;
+  --ember-700: #c2410c;
+  --ember-800: #9a3412;
+
+  /* @group Raw colours: Support | Green for "yes" states, and two cool greys used only inside live pictures. */
+  --leaf-600: #16a34a;
+  --leaf-700: #15803d;
+  --cool-100: #f7f7f8;
+  --cool-400: #b3b3b8;
+
+  /* @group Colour roles: Surfaces | What things sit on. */
+  --color-page: var(--paper-50); /* The page itself */
+  --color-surface: var(--white); /* Panels, cards, menus */
+  --color-inset: var(--cool-100); /* The live-picture area inside a white panel */
+  --color-raised: var(--paper-100); /* Quiet fills: tags, locked rows, hovered links */
+  --color-dark: var(--ink-900); /* Dark band, dark cards, primary buttons */
+  --color-dark-hover: var(--black); /* Primary button while hovered */
+  --color-dark-raised: var(--ink-800); /* Buttons on dark */
+
+  /* @group Colour roles: Text | All pass WCAG AA on the surfaces they are used on. */
+  --color-text: var(--ink-900); /* Headings and strong text */
+  --color-text-body: var(--ink-700); /* Long reading text */
+  --color-text-muted: var(--ink-500); /* Supporting text, captions, labels */
+  --color-on-dark: var(--paper-50); /* Headings on dark */
+  --color-on-dark-body: var(--ink-100); /* Text and links on dark */
+  --color-on-dark-muted: var(--ink-200); /* Supporting text on dark */
+
+  /* @group Colour roles: Accent | Orange means "look here": one word per heading, key numbers, focus. */
+  --color-accent: var(--ember-700); /* Serif words, key numbers, focus rings */
+  --color-accent-strong: var(--ember-800); /* Accent text while hovered */
+  --color-accent-soft: var(--ember-100); /* Tint behind small icons */
+  --color-accent-line: var(--ember-200); /* Hairline around the glowing panels */
+  --color-accent-bright: var(--ember-400); /* Light end of the headline brush stroke */
+  --color-accent-on-dark: var(--ember-400); /* The accent on dark surfaces */
+  --color-on-accent: var(--white); /* Text and icons on orange or black */
+
+  /* @group Colour roles: Lines | Hairlines and outlines. */
+  --color-line: var(--paper-200); /* Default hairline */
+  --color-line-strong: var(--paper-300); /* Dots, idle markers */
+  --color-underline: var(--ink-300); /* Resting link underline */
+  --color-line-dark: var(--ink-600); /* Hairline on dark */
+  --color-line-dark-strong: var(--ink-400); /* Underlines and outlines on dark */
+  --color-edge: rgb(17 24 39 / 9%); /* Neutral edge around floating windows */
+
+  /* @group Colour roles: State and data | Status, charts and the seat map. */
+  --color-ok: var(--leaf-600); /* Live dot, ticks */
+  --color-ok-text: var(--leaf-700); /* Green text */
+  --color-data-before: var(--paper-400); /* "Before" bars */
+  --color-data-after: var(--ember-700); /* "After" bars */
+  --color-data-quiet: var(--cool-400); /* Idle dots and lines in live pictures */
+  --color-data-lit: var(--ember-250); /* A shape while it redraws */
+  --color-seat-free: var(--paper-500); /* A seat you can hold */
+  --color-seat-sold: var(--paper-200); /* A seat already gone */
+
+  /* @group Light: Glow and waves | The orange light: hero glow, panel wash and the five wave bands, back to front. */
+  --gradient-panel: radial-gradient(
+    120% 90% at 50% -10%,
+    var(--white) 0%,
+    var(--white) 45%,
+    var(--ember-50) 100%
+  ); /* Tixters panel, CV and case openings */
+  --gradient-portrait: linear-gradient(150deg, #f3eee6 0%, #ebe3d6 100%); /* Behind the photo */
+  --gradient-glow: radial-gradient(
+    closest-side,
+    rgb(251 146 60 / 24%),
+    rgb(251 146 60 / 8%) 55%,
+    transparent
+  ); /* Hero, right */
+  --gradient-glow-soft: radial-gradient(
+    closest-side,
+    rgb(253 186 116 / 20%),
+    rgb(253 186 116 / 6%) 55%,
+    transparent
+  ); /* Hero, left */
+  --wave-1: rgb(255 138 76 / 16%);
+  --wave-2: rgb(255 106 40 / 12%);
+  --wave-3: rgb(255 176 130 / 34%);
+  --wave-4: rgb(255 120 60 / 18%);
+  --wave-5: rgb(255 255 255 / 72%);
+  --wave-solid-1: var(--ember-700); /* Solid set, for the dark band */
+  --wave-solid-2: var(--ember-600);
+  --wave-solid-3: var(--ember-500);
+  --wave-solid-4: var(--ember-400);
+  --wave-solid-5: var(--ember-300);
+
+  /* @group Type: Families | Bold sans for everything, one italic serif word per heading, mono for small labels. */
+  --font-sans: 'Manrope', 'Avenir Next', 'Segoe UI', Roboto, Arial, sans-serif; /* Headings and text */
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif; /* The accent word, always italic */
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace; /* Labels, dates, data */
+
+  /* @group Type: Text sizes | Fixed sizes for text and labels. */
+  --text-2xs: 12px; /* Smallest label */
+  --text-xs: 13px; /* Mono labels, tags */
+  --text-sm: 14px; /* Notes, footer */
+  --text-md: 15px; /* Buttons, captions */
+  --text-base: 16px; /* Supporting text, phone body */
+  --text-lg: 17px; /* Body */
+  --text-xl: 18px; /* Comfortable reading */
+  --text-2xl: 20px; /* Small titles */
+  --text-3xl: 26px; /* Serif company names, big arrows */
+  --text-4xl: 30px; /* Badge number */
+  --text-numeral: 44px; /* Serif step numbers */
+  --text-mark: 72px; /* Quote mark */
+  --text-read: clamp(17px, 1.3vw, 19px); /* Long text on the CV and case studies */
+
+  /* @group Type: Title sizes | Fluid sizes. Each grows with the window between a floor and a ceiling. */
+  --title-hero: clamp(48px, 6.6vw, 96px); /* Home headline */
+  --title-name: clamp(46px, 7vw, 104px); /* Name on the CV */
+  --title-page: clamp(38px, 5.6vw, 80px); /* Case study title */
+  --title-band: clamp(40px, 5vw, 72px); /* Closing band, 404 */
+  --title-panel: clamp(36px, 4.6vw, 62px); /* Tixters panel, "Experience" on the CV, playground title */
+  --title-statement: clamp(28px, 3.5vw, 52px); /* The judgment call */
+  --title-role: clamp(28px, 3.1vw, 46px); /* Serif role under the name */
+  --title-section: clamp(30px, 3.4vw, 44px); /* Home section headings */
+  --title-chapter: clamp(28px, 2.9vw, 42px); /* CV and case study headings */
+  --title-number: clamp(27px, 2.9vw, 42px); /* Key numbers in a row */
+  --title-card: clamp(27px, 2.7vw, 38px); /* Project panels */
+  --title-lead: clamp(23px, 2.2vw, 32px); /* Opening sentence, job titles */
+  --title-sub: clamp(22px, 2.2vw, 30px); /* Under the home headline */
+  --title-small: clamp(22px, 2vw, 28px); /* Side-by-side headings, live numbers */
+  --title-item: clamp(20px, 1.8vw, 26px); /* Cards and steps */
+  --title-mini: clamp(19px, 1.6vw, 22px); /* Titles inside cards, home quotes */
+
+  /* @group Type: Weights */
+  --weight-normal: 400; /* Serif only */
+  --weight-medium: 500; /* Text, mono labels */
+  --weight-semibold: 600; /* Links, small emphasis */
+  --weight-bold: 700; /* Buttons, sub-headings */
+  --weight-heavy: 800; /* Headings and numbers */
+
+  /* @group Type: Line heights */
+  --leading-none: 1; /* Labels and single-line numbers */
+  --leading-title: 1; /* Large titles */
+  --leading-heading: 1.08; /* Headings that can wrap */
+  --leading-snug: 1.25; /* Short paragraphs, big sentences */
+  --leading-text: 1.45; /* Captions and notes */
+  --leading-read: 1.6; /* Body text */
+
+  /* @group Type: Letter spacing | Big type is set tighter; mono labels in capitals are set wider. */
+  --tracking-title: -0.04em; /* Large titles */
+  --tracking-heading: -0.03em; /* Headings */
+  --tracking-snug: -0.02em; /* Small titles */
+  --tracking-serif: -0.01em; /* Serif words */
+  --tracking-label: 0.08em; /* Capital mono labels */
+  --tracking-wide: 0.16em; /* Skills strip label */
+
+  /* @group Space: Steps | Distances between and inside things, in pixels. */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-18: 18px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-72: 72px;
+
+  /* @group Space: Fluid | Layout distances that grow with the window. */
+  --space-gutter: clamp(20px, 4vw, 56px); /* Page side margin */
+  --space-section: clamp(48px, 5vw, 72px); /* Between home sections */
+  --space-chapter: clamp(56px, 6.4vw, 104px); /* Between CV and case study sections */
+  --space-band: clamp(64px, 8vw, 112px); /* Inside the closing band */
+  --space-column: clamp(32px, 5vw, 80px); /* Between a heading and its text */
+  --space-column-wide: clamp(40px, 6vw, 88px); /* Between the two halves of a home section */
+  --space-grid: clamp(16px, 2vw, 24px); /* Between cards */
+  --space-panel: clamp(28px, 3vw, 44px); /* Inside large panels, above numbers */
+  --space-frame: clamp(24px, 2.6vw, 38px); /* Top and bottom of opening panels, above a job */
+  --space-card: clamp(20px, 2.2vw, 32px); /* Inside cards */
+  --space-block: clamp(20px, 2.2vw, 30px); /* Between blocks inside a panel */
+  --space-stack: clamp(28px, 3.2vw, 48px); /* Between a heading and a large picture */
+  --space-bandlet: clamp(36px, 4vw, 60px); /* Slim bands and panel tops */
+
+  /* @group Size: Page | Widths, and the smallest thing a finger can hit. */
+  --size-page: 1440px; /* Widest content */
+  --size-header: 980px; /* The header pill */
+  --size-window: 980px; /* Product windows; narrower on short laptops so they fit the screen */
+  --size-read: 68ch; /* Longest line of reading text */
+  --size-tap: 44px; /* Smallest touch target */
+  --size-button: 44px; /* Button height */
+
+  /* @group Shape: Corners | Bigger things get rounder corners. */
+  --radius-xs: 4px; /* Bars, focus rings */
+  --radius-sm: 6px; /* Labels in frames */
+  --radius-md: 10px; /* Buttons */
+  --radius-lg: 14px; /* Rows, phone buttons */
+  --radius-xl: 18px; /* Frames and boxes */
+  --radius-2xl: 22px; /* Menus, small cards */
+  --radius-card: 24px; /* Cards, product windows */
+  --radius-panel: 32px; /* Large panels */
+  --radius-pill: 999px; /* Switches, chips, the header */
+  --radius-round: 50%; /* Dots, icon buttons, the photo */
+
+  /* @group Shape: Depth | Flat cards get an inner hairline. Only things that float cast a shadow. */
+  --shadow-line: inset 0 0 0 1px var(--color-line); /* Flat white cards */
+  --shadow-line-accent: inset 0 0 0 1px var(--color-accent-line); /* Glowing panels */
+  --shadow-line-active: inset 0 0 0 2px var(--color-accent); /* Hovered link cards */
+  --shadow-control: 0 0 0 1px var(--color-edge), 0 12px 26px -16px rgb(17 24 39 / 35%); /* Pill switches */
+  --shadow-window: 0 0 0 1px var(--color-edge), 0 36px 70px -36px rgb(17 24 39 / 32%); /* Product windows */
+  --shadow-card: 0 18px 40px -24px rgb(28 25 23 / 30%); /* Boxes and frames */
+  --shadow-float: 0 8px 24px rgb(28 25 23 / 8%), 0 1px 0 rgb(28 25 23 / 4%); /* Header, badges */
+  --shadow-menu: 0 20px 50px rgb(28 25 23 / 14%); /* Phone menu */
+  --shadow-button: 0 6px 18px -8px rgb(28 25 23 / 45%); /* Primary button while hovered */
+  --shadow-halo: 0 0 0 4px rgb(194 65 12 / 15%); /* Around the current step's dot */
+  --shadow-live: 0 0 0 3px color-mix(in srgb, var(--color-ok) 20%, transparent); /* Live dot */
+  --shadow-live-wide: 0 0 0 6px color-mix(in srgb, var(--color-ok) 6%, transparent); /* Live dot, mid-pulse */
+  --shadow-photo: 0 18px 40px rgb(28 25 23 / 14%); /* The photo */
+  --shadow-sheet:
+    0 0 0 1px var(--color-edge), 0 -10px 60px -20px rgb(154 52 18 / 45%); /* The CV sheet, lit from below */
+
+  /* @group Motion: Speed */
+  --time-fast: 0.15s; /* Colour changes */
+  --time-base: 0.25s; /* Hover movement */
+  --time-swap: 0.35s; /* Cross-fades */
+  --time-move: 0.45s; /* Switches, cards arriving */
+  --time-enter: 0.6s; /* First-screen entrance */
+  --time-draw: 0.9s; /* Drawn lines */
+
+  /* @group Motion: Easing */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1); /* Default: quick start, soft landing */
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1); /* Things arriving */
+  --ease-draw: cubic-bezier(0.65, 0, 0.35, 1); /* Lines being drawn */
+  --ease-pop: cubic-bezier(0.34, 1.4, 0.64, 1); /* Badges and ticks: a slight overshoot */
+
+  /* @group Layers | Stacking order. */
+  --layer-below: -1; /* Waves and glow */
+  --layer-raised: 1; /* Above its neighbours */
+  --layer-menu: 10; /* Open menus */
+  --layer-header: 20; /* The sticky header */
+  --layer-skip: 50; /* "Skip to content" */
 }
-:root {
-  --maxw: 1440px;
-  --gutter: clamp(20px, 4vw, 56px);
-  --s-2: 8px;
-  --s-3: 12px;
-  --s-4: 16px;
-  --s-5: 24px;
-  --s-6: 32px;
-  --s-7: 48px;
-  --s-8: 72px;
-  --sec-pad: clamp(64px, 7vw, 104px);
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --measure: 64ch;
-}
+
+/* @screen Wide | 1600px and up */
 @media (min-width: 1600px) {
-:root {
-  --maxw: 1400px;
+  :root {
+    --size-page: 1400px;
+  }
 }
+
+/* @screen Tablet | 641 to 1000px */
+@media (min-width: 641px) and (max-width: 1000px) {
+  :root {
+    --title-hero: clamp(44px, 7.2vw, 70px);
+    --title-name: clamp(46px, 8vw, 78px);
+    --title-sub: clamp(19px, 2.5vw, 24px);
+    --title-card: clamp(24px, 3.3vw, 32px);
+    --title-number: clamp(23px, 3.2vw, 31px);
+    --radius-panel: 28px;
+  }
 }
+
+/* @screen Phone | 640px and below */
 @media (max-width: 640px) {
-:root {
-  --sec-pad: 56px;
+  :root {
+    --title-hero: clamp(42px, 13.2vw, 60px);
+    --title-page: clamp(36px, 10.6vw, 48px);
+    --title-band: 36px;
+    --title-panel: clamp(38px, 11vw, 48px);
+    --title-section: 34px;
+    --title-card: clamp(27px, 7.8vw, 34px);
+    --title-sub: clamp(20px, 5.4vw, 23px);
+    --space-chapter: 56px;
+    --space-bandlet: 32px;
+    --radius-panel: 24px;
+    --size-button: 50px;
+  }
 }
+
+/* @screen Short laptop | 1001px and up, 800px tall or less */
+@media (min-width: 1001px) and (max-height: 800px) {
+  :root {
+    --title-hero: clamp(60px, 12vh, 84px);
+    --title-page: clamp(42px, 8.6vh, 66px);
+    --title-panel: clamp(36px, 7vh, 54px);
+    --size-window: min(980px, 122vh);
+  }
 }

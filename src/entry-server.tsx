@@ -10,6 +10,7 @@ import { ReportPerformance } from './pages/ReportPerformance'
 import { Editors } from './pages/Editors'
 import { Cv } from './pages/Cv'
 import { NotFound } from './pages/NotFound'
+import { Theme } from './pages/Theme'
 import { JOB_TITLE, LINKS, NAME, abs } from './site'
 
 export type Route = {
@@ -64,6 +65,18 @@ export const routes: Route[] = [
     file: 'cv/index.html',
     inSitemap: true,
     page: () => <Cv />,
+  },
+  {
+    // The visual system. Reachable by address only: not linked, not in the sitemap, not indexed.
+    meta: {
+      title: `Theme · ${NAME}`,
+      description: 'The colours, type, spacing, motion and components this site is built from.',
+      path: '/theme/',
+      noindex: true,
+    },
+    file: 'theme/index.html',
+    inSitemap: false,
+    page: () => <Theme />,
   },
   {
     meta: {

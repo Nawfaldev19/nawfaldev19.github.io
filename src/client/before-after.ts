@@ -23,8 +23,8 @@ function queries(canvas: HTMLCanvasElement, ctx: Ctx, still: boolean): Picture {
   const LEFT = 9
   const MOVE_MS = 1100
   const css = getComputedStyle(canvas)
-  const many = css.getPropertyValue('--ba-dot').trim()
-  const few = css.getPropertyValue('--ba-accent').trim()
+  const many = css.getPropertyValue('--color-data-quiet').trim()
+  const few = css.getPropertyValue('--color-accent').trim()
   let size = { w: 0, h: 0 }
   let cols = 1
   let step = 1
@@ -36,7 +36,7 @@ function queries(canvas: HTMLCanvasElement, ctx: Ctx, still: boolean): Picture {
   // The dots are written straight into a pixel buffer: one upload per frame instead of 12,000 shapes.
   let image: ImageData | null = null
   let pixels = new Uint32Array(0)
-  const [cr, cg, cb] = (/^#(..)(..)(..)$/.exec(many)?.slice(1) ?? ['b3', 'b3', 'b8']).map((v) => parseInt(v, 16))
+  const [cr, cg, cb] = (/^#(..)(..)(..)$/.exec(many)?.slice(1) ?? ['00', '00', '00']).map((v) => parseInt(v, 16))
   const ink = (255 << 24) | (cb << 16) | (cg << 8) | cr
 
   const flying = (e: number, gap: number) => {
@@ -122,9 +122,9 @@ function shapes(canvas: HTMLCanvasElement, ctx: Ctx, still: boolean): Picture {
   const OLD_FRAME_MS = 1000 / 9
   const PLAY_MS = 6000
   const css = getComputedStyle(canvas)
-  const accent = css.getPropertyValue('--ba-accent').trim()
-  const lit = css.getPropertyValue('--ba-lit').trim()
-  const line = css.getPropertyValue('--ba-dot').trim()
+  const accent = css.getPropertyValue('--color-accent').trim()
+  const lit = css.getPropertyValue('--color-data-lit').trim()
+  const line = css.getPropertyValue('--color-data-quiet').trim()
   let size = { w: 0, h: 0 }
   let lastOld = 0
   let clock = 0

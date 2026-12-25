@@ -2,171 +2,162 @@
 
 /* Quotes: set as text, not boxed. */
 .h-quotes {
-  padding: 0 0 clamp(48px, 5vw, 72px);
+  padding: 0 0 var(--space-section);
 }
 .h-quotes .wrap {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 32px clamp(40px, 6vw, 88px);
+  gap: var(--space-32) var(--space-column-wide);
 }
 .h-quotes p {
-  font-size: clamp(19px, 1.8vw, 23px);
-  font-weight: 600;
-  line-height: 1.42;
-  letter-spacing: -0.015em;
+  font-size: var(--title-mini);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-text);
+  letter-spacing: var(--tracking-serif);
   text-wrap: pretty;
 }
 .h-quotes blockquote {
   margin: 0;
 }
 .h-quotes figcaption {
-  margin-top: 14px;
-  color: var(--muted);
-  font-size: 15px;
+  margin-top: var(--space-14);
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
 }
 @media (max-width: 900px) {
-.h-quotes .wrap {
-  grid-template-columns: minmax(0, 1fr);
-}
+  .h-quotes .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 @media (max-width: 640px) {
-.h-quotes {
-  padding-bottom: 40px;
-}
-.h-quotes .wrap {
-  gap: 24px;
-}
-.h-quotes p {
-  font-size: 18px;
-}
+  .h-quotes {
+    padding-bottom: var(--space-40);
+  }
+  .h-quotes .wrap {
+    gap: var(--space-24);
+  }
+  .h-quotes p {
+    font-size: var(--text-xl);
+  }
 }
 .pg .quotes {
   margin-top: 0;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 @media (max-width: 900px) {
-.pg .quotes {
-  grid-template-columns: minmax(0, 1fr);
+  .pg .quotes {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
-}
-/* Data panels: same chrome as the screenshot, with a big before → after head. */
-/* Frame strip: one tick per frame in a second. */
-/* Query shapes: eight lines of repeated queries, then eight single loads. */
-/* Quotes */
 .quotes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-  gap: 16px;
-  margin-top: clamp(28px, 4vw, 44px);
+  gap: var(--space-16);
+  margin-top: var(--space-stack);
 }
 .quote {
   position: relative;
   display: grid;
   align-content: space-between;
-  gap: 18px;
-  padding: 26px 26px 22px 26px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
+  gap: var(--space-18);
+  padding: var(--space-24) var(--space-24) var(--space-20) var(--space-24);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
 }
 .quote blockquote {
-  border-left: 3px solid var(--orange);
-  padding-left: 16px;
+  border-left: 3px solid var(--color-accent);
+  padding-left: var(--space-16);
   margin: 0;
-  font-size: 17px;
-  line-height: 1.6;
+  font-size: var(--text-lg);
+  line-height: var(--leading-read);
 }
 .quote::before {
-  content: "\201C";
+  content: '\201C';
   position: absolute;
   top: 6px;
   right: 18px;
-  font: 700 72px/1 var(--display);
-  color: color-mix(in srgb, var(--orange) 22%, transparent);
+  font: var(--weight-bold) var(--text-mark)/var(--leading-none) var(--font-sans);
+  color: color-mix(in srgb, var(--color-accent) 22%, transparent);
   pointer-events: none;
 }
 .quote p {
-  font: 500 17.5px/1.5 var(--body);
-  color: var(--text);
+  padding-right: var(--space-28);
+  font: var(--weight-medium) var(--text-lg)/var(--leading-text) var(--font-sans);
+  color: var(--color-text);
   max-width: 60ch;
 }
 .quote figcaption {
-  font: 12.5px var(--mono);
-  color: var(--muted);
+  font: var(--text-2xs) var(--font-mono);
+  color: var(--color-text-muted);
 }
 @media (max-width: 640px) {
-.quote {
-  padding: 20px 18px 18px;
-  padding-right: 40px;
+  .quote {
+    padding: var(--space-20) var(--space-18) var(--space-18);
+    padding-right: var(--space-40);
+  }
+  .quotes {
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    grid-template-columns: none;
+    gap: var(--space-12);
+    margin-left: calc(-1 * var(--space-gutter));
+    margin-right: calc(-1 * var(--space-gutter));
+    padding: var(--space-4) var(--space-gutter) var(--space-12);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--space-gutter);
+    scrollbar-width: none;
+    align-items: start;
+  }
+  .quotes::-webkit-scrollbar {
+    display: none;
+  }
+  .quotes > * {
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+  .quote p {
+    font-size: var(--text-base);
+  }
 }
-/* Quotes and AI cards swipe sideways instead of stacking into a long column. */
-.quotes {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 84%;
-  grid-template-columns: none;
-  gap: 12px;
-  margin-left: calc(-1 * var(--gutter));
-  margin-right: calc(-1 * var(--gutter));
-  padding: 4px var(--gutter) 12px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-left: var(--gutter);
-  scrollbar-width: none;
-  align-items: start;
-}
-.quotes::-webkit-scrollbar {
-  display: none;
-}
-.quotes > * {
-  scroll-snap-align: start;
-  min-width: 0;
-}
-.quote p {
-  font-size: 16px;
-}
-}
-/* Phone swipe rows: cards size to their own text; a small hint above says they scroll. */
 .swipe-hint {
   display: none;
 }
 @media (max-width: 640px) {
-.swipe-hint {
-  display: block;
-  margin: 24px 0 -4px;
-  text-align: right;
-  font: 500 11px/1.4 var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
+  .swipe-hint {
+    display: block;
+    margin: var(--space-24) 0 calc(-1 * var(--space-4));
+    text-align: right;
+    font: var(--weight-medium) var(--text-2xs)/var(--leading-text) var(--font-mono);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
 }
 @media (min-width: 641px) and (max-width: 1000px) {
-.h-quotes .wrap {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.pg .quotes {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
+  .h-quotes .wrap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pg .quotes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (max-width: 640px) {
-.pg .quotes {
-  grid-auto-flow: row;
-  grid-template-columns: minmax(0, 1fr);
-  margin: 0;
-  padding: 0;
-  overflow: visible;
-}
-.pg .swipe-hint {
-  display: none;
-}
+  .pg .quotes {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .pg .swipe-hint {
+    display: none;
+  }
 }
 @media (max-width: 1000px) {
-.pg .quote figcaption {
-  font-size: 13px;
-}
-.pg .quote p {
-  padding-right: 26px;
-}
+  .pg .quote figcaption {
+    font-size: var(--text-xs);
+  }
 }

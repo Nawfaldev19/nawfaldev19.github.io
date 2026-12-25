@@ -23,9 +23,7 @@ const css = ['/' + cssEntry.file]
 const buildDate = process.env.VITE_BUILD_DATE || new Date().toISOString().slice(0, 10)
 
 // Preload the display font's latin file (used by every page's headings).
-const displayFont = readdirSync(join(dist, 'assets')).find((f) =>
-  /^manrope-latin-wght-normal-.*\.woff2$/.test(f),
-)
+const displayFont = readdirSync(join(dist, 'assets')).find((f) => /^manrope-latin-wght-normal-.*\.woff2$/.test(f))
 if (!displayFont) throw new Error('Display font file not found in dist/assets')
 const preload = ['/assets/' + displayFont]
 
