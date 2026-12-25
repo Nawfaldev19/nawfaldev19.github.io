@@ -93,8 +93,8 @@ main:focus {
   display: inline-flex;
   align-items: center;
   min-height: var(--size-tap);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  background: var(--color-dark);
+  color: var(--color-on-dark);
   font-weight: var(--weight-semibold);
   padding: 0 var(--space-14);
   border-radius: var(--radius-sm);

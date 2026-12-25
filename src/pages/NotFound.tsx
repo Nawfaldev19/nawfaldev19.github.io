@@ -31,6 +31,24 @@ export function MissingSeat() {
   )
 }
 
+/** The three projects, as the way out of a dead end. */
+export function LostLinks() {
+  return (
+    <ul className="nf-links">
+      {flagships.map((c) => (
+        <li key={c.slug}>
+          <a href={c.path}>
+            <span className="next-num">{c.number}</span>
+            <span className="next-t">
+              {c.headline ?? c.title} <span className="arr" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function NotFound() {
   return (
     <main id="main" tabIndex={-1} className="nf-main">
@@ -41,18 +59,7 @@ export function NotFound() {
         <p className="role">
           Nothing lives at <code className="nf-path" data-path>this address</code>. The work is one click away.
         </p>
-        <ul className="nf-links">
-          {flagships.map((c) => (
-            <li key={c.slug}>
-              <a href={c.path}>
-                <span className="next-num">{c.number}</span>
-                <span className="next-t">
-                  {c.headline ?? c.title} <span className="arr" aria-hidden="true">→</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <LostLinks />
         <div className="cta">
           <a className="btn primary" href="/">
             Go to the home page

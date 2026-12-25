@@ -116,8 +116,8 @@
 }
 @media (pointer: coarse) {
   .mq-pause {
-    width: 44px;
-    height: 44px;
+    width: var(--size-tap);
+    height: var(--size-tap);
   }
 }
 @keyframes mq-loop {

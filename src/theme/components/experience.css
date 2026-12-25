@@ -105,6 +105,10 @@
   details.wide > summary {
     display: none;
   }
+  /* Open here even before, or without, JavaScript. */
+  details.wide::details-content {
+    content-visibility: visible;
+  }
 }
 .faq {
   border-bottom: 1px solid var(--color-line);
@@ -155,5 +159,10 @@ details[open] > summary .chev {
   }
   .h-xp .h-jobs li {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media print {
+  .faq {
+    break-inside: avoid;
   }
 }

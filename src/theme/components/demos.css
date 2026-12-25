@@ -254,4 +254,7 @@
   .frame-seat {
     display: none;
   }
+  .h-oss {
+    break-inside: avoid;
+  }
 }

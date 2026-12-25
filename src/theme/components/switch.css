@@ -1,60 +1,10 @@
-/* Pill switch: product screens, before / after. */
+/* Pill switch: product screens (.tour-*) and before / after (.ba-*). Radio buttons, so it works without JavaScript. */
 
-.tour-tabs {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, 88px);
-  margin: 0;
-  padding: var(--space-4);
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-control);
-}
-.tour-thumb {
-  position: absolute;
-  inset: 5px auto 5px 5px;
-  width: calc((100% - 10px) / 4);
-  border-radius: var(--radius-pill);
-  background: var(--color-dark);
-  transform: translateX(calc(var(--a) * 100%));
-  transition: transform var(--time-move) var(--ease-out);
-}
-.tour-tab {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: var(--size-tap);
-  border-radius: var(--radius-pill);
-  color: var(--color-text-muted);
-  font-size: var(--text-md);
-  font-weight: var(--weight-bold);
-  cursor: pointer;
-  transition: color var(--time-base) var(--ease-out);
-}
-.tour-tab:hover {
-  color: var(--color-text);
-}
-.tour-tab:has(:checked) {
-  color: var(--color-on-accent);
-}
-.tour-tab:has(:focus-visible) {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-.tour-tab input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
+.tour-tabs,
 .ba-tabs {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(2, 88px);
+  grid-template-columns: repeat(var(--n), 88px);
   margin: 0;
   padding: var(--space-4);
   border: 0;
@@ -62,33 +12,51 @@
   background: var(--color-surface);
   box-shadow: var(--shadow-control);
 }
+.tour-tabs {
+  --n: 4;
+}
+.ba-tabs {
+  --n: 2;
+}
+.tour-thumb,
 .ba-thumb {
   position: absolute;
   inset: 5px auto 5px 5px;
-  width: calc((100% - 10px) / 2);
+  width: calc((100% - 10px) / var(--n));
   border-radius: var(--radius-pill);
   background: var(--color-dark);
   transition: transform var(--time-move) var(--ease-out);
 }
+.tour-thumb {
+  transform: translateX(calc(var(--a) * 100%));
+}
+.tour-tab,
 .ba-tabs label {
   position: relative;
   display: grid;
   place-items: center;
   min-height: var(--size-tap);
   border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
   font-size: var(--text-md);
   font-weight: var(--weight-bold);
-  color: var(--color-text-muted);
   cursor: pointer;
   transition: color var(--time-base) var(--ease-out);
 }
+.tour-tab:hover,
+.ba-tabs label:hover {
+  color: var(--color-text);
+}
+.tour-tab:has(:checked),
 .ba-tabs label:has(:checked) {
   color: var(--color-on-accent);
 }
+.tour-tab:has(:focus-visible),
 .ba-tabs label:has(:focus-visible) {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
+.tour-tab input,
 .ba-tabs input {
   position: absolute;
   inset: 0;
@@ -122,12 +90,6 @@
 @media print {
   .tour-tabs {
     display: none;
-  }
-}
-@media (max-width: 640px) {
-  .tour-tab,
-  .ba-tabs label {
-    min-height: var(--size-tap);
   }
 }
 @media (max-width: 350px) {

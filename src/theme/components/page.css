@@ -80,7 +80,7 @@
   font-size: var(--title-chapter);
   font-weight: var(--weight-heavy);
   line-height: var(--leading-heading);
-  letter-spacing: var(--tracking-heading);
+  letter-spacing: var(--tracking-title);
 }
 .pg-sec > div:not([class]) > p {
   max-width: var(--size-read);

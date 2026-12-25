@@ -49,6 +49,10 @@ export function Document({ meta, assets, children }: { meta: PageMeta; assets: A
         {assets.css.map((href) => (
           <link key={href} rel="stylesheet" href={href} />
         ))}
+        {/* Pictures drawn by scripts would be empty boxes without them. */}
+        <noscript>
+          <style dangerouslySetInnerHTML={{ __html: '.ba canvas,.smap-stage{display:none}' }} />
+        </noscript>
         <meta property="og:type" content={meta.ogType ?? 'website'} />
         <meta property="og:site_name" content={NAME} />
         <meta property="og:title" content={meta.title} />
@@ -75,7 +79,7 @@ export function Document({ meta, assets, children }: { meta: PageMeta; assets: A
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <Header />
+        <Header current={meta.path} />
         {children}
         <Footer buildDate={assets.buildDate} />
       </body>

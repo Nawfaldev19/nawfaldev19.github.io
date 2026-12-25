@@ -34,13 +34,15 @@ After changing colours or fonts, run `node scripts/cv.mjs` to print the CV file 
 
 ## The check
 
-`npm run lint` runs `scripts/theme-check.mjs`. It reads every stylesheet and every inline style, and fails on:
+`npm run lint` runs `scripts/theme-check.mjs`. It reads every stylesheet, and the styles written in components and scripts. It fails on:
 
 - a colour, font, text size, weight, line height, letter spacing, space, corner, shadow, time, easing or layer that isn't from the theme
 - a raw colour token (`--ember-700`) used outside `tokens.css`
 - a token that doesn't exist, that nothing uses, or that has no note
 - a screen size with no `@edge` note
-- text under 12px, or with too little contrast (WCAG AA)
+- text under 12px
+- too little contrast (WCAG AA) in any of the colour pairs listed in `parse.ts`; add a pair when you put text on a new surface
+- a colour role that isn't for text used as a text colour
 
 The rules live in `scripts/theme-rules.mjs`, and `scripts/theme-check.test.mjs` proves each one with a real mistake. Add a case there when you add a rule.
 

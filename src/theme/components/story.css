@@ -44,14 +44,15 @@
     top: calc(50vh - 250px);
     height: 520px;
   }
-  .pg .story.js .story-step:not(.is-on) {
-    opacity: 0.5;
+  /* Steps not being read go quiet, but stay readable (4.5 to 1). */
+  .pg .story.js .story-step:not(.is-on) :is(h3, p, .step-n) {
+    color: var(--color-text-muted);
   }
   .pg .story-rail li:not(.is-on) {
     opacity: 0.85;
   }
 }
-/* Case story: pinned stage, step rail and a ribbon line (Tixters "What I did"). Phones and no-JS:
+/* Case story: pinned stage, step rail and a ribbon line (Tixters "What I did"). Phones, reduced motion and no-JS:
    each step shows its own picture inline. Wide screens with JS: the stage pins and swaps. */
 .story-step + .story-step {
   margin-top: var(--space-40);
@@ -101,7 +102,7 @@
   font: var(--weight-semibold) var(--text-2xs)/var(--leading-title) var(--font-mono);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--color-ok);
+  color: var(--color-ok-text);
   margin: 0 0 var(--space-16);
 }
 .lock-card ul {
@@ -171,8 +172,9 @@
     flex-direction: column;
     justify-content: center;
     margin: 0;
-    opacity: 0.28;
-    transition: opacity var(--time-move) var(--ease-out);
+  }
+  .story.js .story-step :is(h3, p, .step-n) {
+    transition: color var(--time-move) var(--ease-out);
   }
   .story.js .story-step:first-child {
     min-height: 50vh;
@@ -287,12 +289,6 @@
     box-shadow: var(--shadow-window);
   }
   /* Active step: one rule per step keeps it CSS-only once JS sets data-step. */
-  .story[data-step='0'] .story-step[data-i='0'],
-  .story[data-step='1'] .story-step[data-i='1'],
-  .story[data-step='2'] .story-step[data-i='2'],
-  .story[data-step='3'] .story-step[data-i='3'] {
-    opacity: 1;
-  }
   .story[data-step='0'] .stage-item[data-i='0'],
   .story[data-step='1'] .stage-item[data-i='1'],
   .story[data-step='2'] .stage-item[data-i='2'],
@@ -316,12 +312,9 @@
     box-shadow: var(--shadow-halo);
   }
 }
-@media (min-width: 1100px) and (prefers-reduced-motion: reduce) {
-  .stage-item,
-  .story.js .story-step {
-    transition: none;
-    transform: none;
-  }
+/* Without the pinned stage the pictures keep a readable size. */
+.step-media {
+  max-width: 760px;
 }
 @media print {
   .story .step-media {

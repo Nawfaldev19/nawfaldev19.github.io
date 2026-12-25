@@ -41,6 +41,7 @@ function queries(canvas: HTMLCanvasElement, ctx: Ctx, still: boolean): Picture {
 
   const flying = (e: number, gap: number) => {
     const { width: W, height: H } = canvas
+    if (!W || !H) return // Not laid out yet.
     if (!image || image.width !== W || image.height !== H) {
       image = ctx.createImageData(W, H)
       pixels = new Uint32Array(image.data.buffer)
@@ -124,6 +125,7 @@ function shapes(canvas: HTMLCanvasElement, ctx: Ctx, still: boolean): Picture {
   const css = getComputedStyle(canvas)
   const accent = css.getPropertyValue('--color-accent').trim()
   const lit = css.getPropertyValue('--color-data-lit').trim()
+  const white = css.getPropertyValue('--color-surface').trim()
   const line = css.getPropertyValue('--color-data-quiet').trim()
   let size = { w: 0, h: 0 }
   let lastOld = 0
@@ -184,7 +186,7 @@ function shapes(canvas: HTMLCanvasElement, ctx: Ctx, still: boolean): Picture {
           if (c === mc && r === mr) continue
           const [x, y] = at(c, r)
           box(g, x, y)
-          g.fillStyle = '#fff'
+          g.fillStyle = white
           g.fill()
           if (!after) {
             g.globalAlpha = flash
@@ -208,7 +210,7 @@ function shapes(canvas: HTMLCanvasElement, ctx: Ctx, still: boolean): Picture {
         lines(restCtx, false)
         boxes(restCtx)
       }
-      ctx.drawImage(rest, 0, 0, w, h)
+      if (rest.width && rest.height) ctx.drawImage(rest, 0, 0, w, h)
     } else {
       lines(ctx, false)
       boxes(ctx)

@@ -54,6 +54,11 @@ export function checkValue(property, value, drawing = false) {
   const lengths = (rest.match(LENGTH) ?? []).filter((l) => parseFloat(l) !== 0)
 
   if (TAKES_COLOUR.test(prop) && !/mask/.test(prop) && COLOUR.test(plain.replace(/--[\w-]+/g, ''))) return 'raw colour'
+  if (/url\("?data:[^)]*%23[0-9a-f]{3,8}/i.test(value) && !/mask/.test(prop)) return 'raw colour in a picture'
+  if (prop === 'color')
+    for (const [, name] of value.matchAll(/var\(\s*(--color-[\w-]+)/g))
+      if (!/^--color-(text|on-|accent$|accent-strong|accent-on-dark|ok-text)/.test(name))
+        return `${name} is not a text colour`
   const kinds = ALLOWED.find(([p]) => p.test(prop))?.[1].split(' ')
   for (const [, name] of value.matchAll(/var\(\s*(--[\w-]+)/g)) {
     const kind = FAMILIES.exec(name)?.[1]
@@ -85,7 +90,7 @@ export function checkValue(property, value, drawing = false) {
   if (/^(grid-gap|gap|row-gap|column-gap|text-indent|(scroll-)?(padding|margin)(-\w+)*)$/.test(prop)) {
     if (!/^scroll/.test(prop) && lengths.some((l) => !/^[-+]?1px$/.test(l))) return 'raw space'
   }
-  if (prop.startsWith('--') && /^[-+]?(?:\d*\.)?\d+(px|rem|em|ms|s)$/.test(rest))
+  if (prop.startsWith('--') && parseFloat(rest) !== 0 && /^[-+]?(?:\d*\.)?\d+(px|rem|em|ms|s)$/.test(rest))
     return 'raw value kept in a local variable'
   return null
 }
@@ -124,6 +129,9 @@ export function checkCode(code, drawing = false) {
     let end = m.index + 7
     for (let depth = 1; depth && ++end < code.length;) depth += code[end] === '{' ? 1 : code[end] === '}' ? -1 : 0
     const block = code.slice(m.index + 8, end)
+    for (const c of block.matchAll(/(['"`])([^'"`]*)\1/g))
+      if (COLOUR.test(c[2].replace(/--[\w-]+/g, '')) && !skip(m.index))
+        problems.push([line(m.index + 8 + c.index), `raw colour '${c[2]}'`])
     for (const p of block.matchAll(/([\w'-]+)\s*:\s*(?:(['"`])([^'"`]*)\2|(\d+(?:\.\d+)?))/g)) {
       const prop = p[1].replace(/'/g, '')
       const value = p[3] ?? (/weight|height|index|opacity/i.test(prop) ? p[4] : `${p[4]}px`)
@@ -137,15 +145,24 @@ export function checkCode(code, drawing = false) {
     if (wrong && !skip(m.index)) problems.push([line(m.index), `${wrong} in "${m[1]}: ${m[3]}"`])
   }
   for (const m of code.matchAll(
-    /(?<![\w'"-])(color|background|backgroundColor|borderRadius|boxShadow|fontSize|padding|margin|gap)\s*:\s*(?:(['"`])([^'"`]*)\2|(\d+(?:\.\d+)?)(?=\s*[,}\n]))/g,
+    /(?<![\w'"-])(color|background|backgroundColor|borderRadius|boxShadow|fontSize|fontWeight|lineHeight|letterSpacing|zIndex|padding|margin|gap)\s*:\s*(?:(['"`])([^'"`]*)\2|(\d+(?:\.\d+)?)(?=\s*[,}\n]))/g,
   )) {
-    const value = m[3] ?? `${m[4]}px`
+    const value = m[3] ?? (/weight|height|index/i.test(m[1]) ? m[4] : `${m[4]}px`)
     const wrong = checkValue(m[1], value.replace(/\$\{[^}]*\}/g, ''), drawing)
     const text = `${wrong} in "${m[1]}: ${value}"`
     const at = line(m.index)
     if (wrong && !skip(m.index) && !problems.some(([l, t]) => l === at && t === text)) problems.push([at, text])
   }
+  for (const m of code.matchAll(/setProperty\(\s*['"]([a-z-]+)['"],\s*['"]([^'"]*)['"]/g)) {
+    const wrong = checkValue(m[1], m[2], drawing)
+    if (wrong && !skip(m.index)) problems.push([line(m.index), `${wrong} in "${m[1]}: ${m[2]}"`])
+  }
+  // Canvas drawings: theme colours, and no text under 12px.
   if (!drawing) {
+    for (const m of code.matchAll(/\.(?:fill|stroke)Style\s*=\s*['"]([^'"]*)['"]/g))
+      if (COLOUR.test(m[1]) && !skip(m.index)) problems.push([line(m.index), `raw colour '${m[1]}' on a canvas`])
+    for (const m of code.matchAll(/\.font\s*=\s*['"`](?:\$\{)?(?:\d{3} )?(\d+(?:\.\d+)?)/g))
+      if (+m[1] < 12) problems.push([line(m.index), `canvas text at ${m[1]}px, needs 12`])
     for (const m of code.matchAll(
       /\beasing:\s*['"](ease[\w-]*|cubic-bezier[^'"]*)|\b(?:visualDuration|duration):\s*[\d.]+/g,
     ))
@@ -156,7 +173,7 @@ export function checkCode(code, drawing = false) {
   for (const m of code.matchAll(/(?<![\w-])(fill|stroke|stopColor|color|background)=(?:\{?)(["'`])([^"'`]+)\2/g))
     if (COLOUR.test(m[3].replace(/--[\w-]+/g, '')) && !skip(m.index))
       problems.push([line(m.index), `raw colour in ${m[1]}="${m[3]}"`])
-  for (const m of code.matchAll(/["'`#(]#[0-9a-fA-F]{6}\b/g)) {
+  for (const m of code.matchAll(/["'`(]#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})(?=["'`)])/g)) {
     const text = code.split('\n')[line(m.index) - 1]
     if (!/theme-color|^\s*(\/\/|\*)/.test(text) && !skip(m.index))
       problems.push([line(m.index), `raw colour: ${text.trim()}`])
@@ -181,9 +198,14 @@ export function checkTokens(css) {
     for (const m of s.query.matchAll(/(\d+)px/g))
       if (!theme.sizes.has(+m[1])) problems.push(`${s.name} uses ${m[1]}px, which has no @edge note`)
   }
-  for (const t of [...theme.groups, ...theme.screens].flatMap((g) => g.tokens))
-    if (/^--(text|title)-/.test(t.name) && Math.min(...[...t.value.matchAll(/([\d.]+)px/g)].map((m) => +m[1])) < 12)
+  for (const t of [...theme.groups, ...theme.screens].flatMap((g) => g.tokens)) {
+    if (/^--(text|title)-/.test(t.name) && /rem\b/.test(t.value)) problems.push(`${t.name}: sizes are in px`)
+    else if (
+      /^--(text|title)-/.test(t.name) &&
+      Math.min(...[...t.value.matchAll(/([\d.]+)px/g)].map((m) => +m[1])) < 12
+    )
       problems.push(`${t.name}: ${t.value} is smaller than 12px`)
+  }
   for (const [text, surface, least, where] of PAIRS) {
     const ratio = contrast(theme.values[text] ?? '', theme.values[surface] ?? '')
     if (!(ratio >= least)) problems.push(`${where}: contrast ${ratio.toFixed(2)}, needs ${least}`)

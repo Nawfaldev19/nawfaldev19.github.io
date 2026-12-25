@@ -101,7 +101,7 @@
 }
 .fig1-zoom__btn:hover {
   background: var(--color-text);
-  color: var(--color-raised);
+  color: var(--color-on-dark);
 }
 .fig1-zoom__btn:focus-visible,
 .fig1-btn:focus-visible,
@@ -139,7 +139,7 @@
   margin-bottom: 14px;
   padding: 4px 9px;
   background: var(--color-text);
-  color: var(--color-raised);
+  color: var(--color-on-dark);
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;

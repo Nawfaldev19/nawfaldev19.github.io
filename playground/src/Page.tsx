@@ -9,9 +9,11 @@ type DemoProps = {
   children: ReactNode
   /** Shown above the demo on narrow screens only. */
   narrowNote?: string
+  /** Heading level for screen readers, when it sits under another heading. */
+  level?: number
 }
 
-function Demo({ id, index, title, demo, children, narrowNote }: DemoProps) {
+export function Demo({ id, index, title, demo, children, narrowNote, level }: DemoProps) {
   const h = `${id}-h`
   return (
     <section id={id} className="demo" aria-labelledby={h}>
@@ -19,7 +21,7 @@ function Demo({ id, index, title, demo, children, narrowNote }: DemoProps) {
         <p className="label">
           <span className="idx">{index}</span> Demo
         </p>
-        <h2 id={h}>{title}</h2>
+        <h2 id={h} aria-level={level}>{title}</h2>
         <div className="demo-copy">{children}</div>
         <p className="demo-tag">Demo built for this site. Not client code.</p>
       </div>

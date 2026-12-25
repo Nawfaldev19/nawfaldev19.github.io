@@ -146,7 +146,7 @@
   font-size: var(--title-statement);
   font-weight: var(--weight-heavy);
   line-height: var(--leading-heading);
-  letter-spacing: var(--tracking-heading);
+  letter-spacing: var(--tracking-title);
   text-wrap: balance;
   color: var(--color-on-accent);
 }
@@ -432,5 +432,10 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+@media (max-width: 1000px) {
+  .cs-call {
+    padding: var(--space-28);
   }
 }

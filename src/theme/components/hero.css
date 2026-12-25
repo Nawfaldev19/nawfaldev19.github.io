@@ -361,7 +361,8 @@
   line-height: var(--leading-text);
   color: var(--color-text-body);
 }
-.trust li::before {
+.trust li::before,
+.trust li::after {
   content: '';
   position: absolute;
   left: 2px;
@@ -369,8 +370,11 @@
   width: 14px;
   height: 14px;
   border-radius: var(--radius-round);
-  background: color-mix(in srgb, var(--color-ok) 16%, transparent)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%2315803d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+  background: color-mix(in srgb, var(--color-ok) 16%, transparent);
+}
+.trust li::after {
+  background: var(--color-ok-text);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
     center / 10px no-repeat;
 }
 .trust strong {
@@ -496,16 +500,20 @@
   .mo .ring-draw circle {
     animation: ring-draw var(--time-draw) var(--ease-draw) calc(var(--time-step) * 5) both;
   }
-  .mo .trust li::before {
+  .mo .trust li::before,
+  .mo .trust li::after {
     animation: tick var(--time-move) var(--ease-pop) both;
   }
-  .mo .trust li:nth-child(1)::before {
+  .mo .trust li:nth-child(1)::before,
+  .mo .trust li:nth-child(1)::after {
     animation-delay: calc(var(--time-step) * 11);
   }
-  .mo .trust li:nth-child(2)::before {
+  .mo .trust li:nth-child(2)::before,
+  .mo .trust li:nth-child(2)::after {
     animation-delay: calc(var(--time-step) * 13);
   }
-  .mo .trust li:nth-child(3)::before {
+  .mo .trust li:nth-child(3)::before,
+  .mo .trust li:nth-child(3)::after {
     animation-delay: calc(var(--time-step) * 15);
   }
   .float .dot {

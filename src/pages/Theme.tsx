@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react'
+import { Demo } from '../../playground/src/Page'
+import demoCss from '../../playground/src/playground.css?raw'
 import pageCss from '../theme/theme-page.css?raw'
 import tokensCss from '../theme/tokens.css?raw'
 import { PAIRS, contrast, parseTheme, type Group, type Token } from '../theme/parse'
 import { BeforeAfter, LivePicture } from '../components/BeforeAfter'
-import { Call, Chart, ContactBand, Engineers, Moves, NextWork, Pair } from '../components/Case'
+import { Call, Chart, ContactBand, Engineers, Moves, NextWork, Pair, Section } from '../components/Case'
 import { LockCard } from '../components/CaseStory'
 import { EmailCopy } from '../components/Contact'
 import { CvJob, CvSheet, CvSkills } from '../components/CvParts'
@@ -27,7 +29,7 @@ import { Chips, Frame, SeatMap } from '../components/WorkCard'
 import { flagships } from '../content/cases'
 import { cvJobs } from '../content/cv'
 import { tixtersQuotes } from '../content/quotes'
-import { MissingSeat } from './NotFound'
+import { LostLinks, MissingSeat } from './NotFound'
 
 const theme = parseTheme(tokensCss)
 const ref = (name: string) => `var(${name})`
@@ -223,6 +225,7 @@ const PIECES: [string, string[]][] = [
   [
     'Page sections',
     [
+      'Section',
       'Skills strip',
       'Experience list',
       'CV job',
@@ -235,9 +238,11 @@ const PIECES: [string, string[]][] = [
       'Large quotes',
       'How I work',
       'More work',
+      'Way out',
       'Closing band',
     ],
   ],
+  ['Playground', ['Contents pills', 'Demo']],
 ]
 const pieceId = (name: string) => `c-${name.toLowerCase().replace(/[^a-z]+/g, '-')}`
 
@@ -266,7 +271,7 @@ export function Theme() {
   return (
     <main id="main" className="pg th" tabIndex={-1} data-theme-page>
       {/* Only this page needs these styles, so the site's stylesheet doesn't carry them. */}
-      <style dangerouslySetInnerHTML={{ __html: pageCss }} />
+      <style dangerouslySetInnerHTML={{ __html: demoCss + pageCss }} />
       <p className="vh" role="status" data-theme-said></p>
       <div className="wrap">
         <header className="pg-panel th-hero">
@@ -528,7 +533,7 @@ export function Theme() {
           <h3 className="th-sub">What to expect on each</h3>
           <ul className="th-list">
             <li>
-              <strong>Phone:</strong> one column, full-width main buttons, product screens cropped to one readable part.
+              <strong>Phone:</strong> one column, main buttons 50px tall, product screens cropped to one readable part.
             </li>
             <li>
               <strong>Tablet:</strong> two columns wherever desktop has them. Never a stretched phone page.
@@ -556,25 +561,14 @@ export function Theme() {
           <h3 className="th-sub">Depth</h3>
           <p className="th-note">{group('Shape', 'Depth').note}</p>
           <ul className="th-tiles">
-            {group('Shape', 'Depth').tokens.map((t) =>
-              t.name === '--glass' ? (
-                <li key={t.name}>
-                  <span className="th-depth th-behind">
-                    <span style={{ backdropFilter: ref(t.name) }}></span>
-                  </span>
-                  <Name>{t.name}</Name>
-                  <span className="th-value">{t.value}</span>
-                  <span className="th-use">{t.use}</span>
-                </li>
-              ) : (
-                <li key={t.name}>
-                  <span className="th-depth" style={{ boxShadow: ref(t.name) }}></span>
-                  <Name>{t.name}</Name>
-                  <span className="th-value">{short(t.value)}</span>
-                  <span className="th-use">{t.use}</span>
-                </li>
-              ),
-            )}
+            {group('Shape', 'Depth').tokens.map((t) => (
+              <li key={t.name}>
+                <span className="th-depth" style={{ boxShadow: ref(t.name) }}></span>
+                <Name>{t.name}</Name>
+                <span className="th-value">{short(t.value)}</span>
+                <span className="th-use">{t.use}</span>
+              </li>
+            ))}
           </ul>
         </Part>
 
@@ -621,6 +615,9 @@ export function Theme() {
             <li>
               <strong>Live pictures</strong> play once when 60% visible, then belong to the visitor. They stop off
               screen.
+            </li>
+            <li>
+              <strong>Waves</strong> keep the pace they have in the Tixters app: one pass takes 46 to 128 seconds.
             </li>
             <li>
               <strong>Waves and strips that keep moving</strong> have a pause button. Live dots beat three times, then
@@ -674,7 +671,7 @@ export function Theme() {
             file="Header.tsx"
             use="A floating pill: name, four links, two profiles, one black button. It hides while reading down and returns on the way up. The marker behind the links follows the pointer, then the section in view."
             avoid="a second row, or more than four links."
-            states="clear at the top; frosted with a shadow once the page moves; hidden while scrolling down; folded into a menu at 900px and below; an icon instead of the button at 380px and below"
+            states="see-through at the top; nearly solid with a shadow once the page moves; hidden while scrolling down; folded into a menu at 900px and below; an icon instead of the button at 380px and below"
           >
             <p className="th-note">It's at the top of this page. Scroll up a little to bring it back.</p>
           </Piece>
@@ -806,9 +803,24 @@ export function Theme() {
             avoid="actions people may not recognise. Use words."
             states="hover, focus ring, tooltip"
           >
-            <a className="icon-btn" href="#c-icon-button" aria-label="GitHub" data-tip="GitHub">
-              <Icons.IconGitHub />
-            </a>
+            <States
+              rows={[
+                [
+                  'Icon button',
+                  (state) => (
+                    <a
+                      className="icon-btn"
+                      href="#c-icon-button"
+                      aria-label="GitHub"
+                      data-tip="GitHub"
+                      data-state={state}
+                    >
+                      <Icons.IconGitHub />
+                    </a>
+                  ),
+                ],
+              ]}
+            />
           </Piece>
           <Piece
             name="Email row"
@@ -914,6 +926,9 @@ export function Theme() {
           >
             <Engineers>
               <p>The detail goes here, for people who read code.</p>
+            </Engineers>
+            <Engineers open>
+              <p>And this is how it looks open.</p>
             </Engineers>
             <div className="h-about th-also">
               <AlsoBuilt />
@@ -1103,6 +1118,17 @@ export function Theme() {
             Page sections <a href="#components">All components</a>
           </p>
           <Piece
+            name="Section"
+            code="<Section title />"
+            file="Case.tsx"
+            use="The basic block of the CV and case studies: heading on the left, reading text on the right."
+            wide
+          >
+            <Section title="The problem">
+              <p>Text is held to 68 characters a line, so it stays easy to read at any width.</p>
+            </Section>
+          </Piece>
+          <Piece
             name="Skills strip"
             code="<Marquee />"
             file="HomeParts.tsx"
@@ -1236,6 +1262,18 @@ export function Theme() {
             </div>
           </Piece>
           <Piece
+            name="Way out"
+            code="<LostLinks />"
+            file="NotFound.tsx"
+            use="The three projects as cards, on the 404 page, so a dead end still leads somewhere."
+            states="hover darkens the outline"
+            wide
+          >
+            <div className="nf">
+              <LostLinks />
+            </div>
+          </Piece>
+          <Piece
             name="Closing band"
             code="<ContactBand />"
             file="Case.tsx"
@@ -1246,6 +1284,42 @@ export function Theme() {
               Hiring a senior full-stack developer?
             </ContactBand>
           </Piece>
+          <p className="th-kind">
+            Playground <a href="#components">All components</a>
+          </p>
+          <Piece
+            name="Contents pills"
+            code=".pg-toc"
+            file="playground.css"
+            use="Jumps to each demo, under the page title."
+            avoid="filters or choices. Use the pill switch."
+            states="hover"
+          >
+            <nav className="pg-toc" aria-label="Sample contents">
+              <a href="#c-contents-pills">Re-render cost</a>
+              <a href="#c-contents-pills">Node editor</a>
+              <a href="#c-contents-pills">Seat map</a>
+            </nav>
+          </Piece>
+          <Piece
+            name="Demo"
+            code="<Demo />"
+            file="playground/src/Page.tsx"
+            use="A numbered demo: what it shows, the label that says whose code it is, and the frame it loads into. Inside the frame, each demo has its own drawing in theme colours."
+            states="loading, as here; ready; a note on small screens when a demo needs room"
+            wide
+          >
+            <Demo
+              id="th-demo"
+              index="01"
+              title="Re-render cost, before and after"
+              demo="rerenders"
+              level={4}
+              narrowNote="Best on a larger screen. This note appears at 720px and below."
+            >
+              <p>Two or three sentences on what to try and what to look for.</p>
+            </Demo>
+          </Piece>
         </Part>
 
         <Part
@@ -1255,7 +1329,8 @@ export function Theme() {
         >
           <ul className="th-list">
             <li>
-              <strong>Contrast:</strong> 4.5 to 1 for text, checked on every change.
+              <strong>Contrast:</strong> 4.5 to 1 for text. Every colour pair in the list above is checked on each
+              change.
             </li>
             <li>
               <strong>Focus:</strong> a 2px orange ring, 2px away from the thing it marks. Never removed.

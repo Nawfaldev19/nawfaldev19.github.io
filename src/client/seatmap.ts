@@ -81,6 +81,7 @@ export function startSeatMap(root: HTMLElement) {
   const near: Seat[] = []
   const col = {
     seat: token('--color-seat-free'),
+    lens: token('--color-underline'),
     sold: token('--color-seat-sold'),
     label: token('--color-text-muted'),
     line: token('--color-line'),
@@ -169,7 +170,7 @@ export function startSeatMap(root: HTMLElement) {
     c.lineWidth = 1 / scale
     c.strokeRect(STAGE.x, STAGE.y, STAGE.w, STAGE.h)
     c.fillStyle = col.label
-    c.font = `${11 / scale}px ${col.mono}`
+    c.font = `${12 / scale}px ${col.mono}`
     c.textAlign = 'center'
     c.textBaseline = 'middle'
     c.fillText('STAGE', STAGE.x + STAGE.w / 2, STAGE.y + STAGE.h / 2)
@@ -245,7 +246,7 @@ export function startSeatMap(root: HTMLElement) {
       else ctx!.fill()
     }
     ctx!.restore()
-    ctx!.strokeStyle = 'rgb(28 25 23 / 28%)'
+    ctx!.strokeStyle = col.lens
     ctx!.lineWidth = 1
     ctx!.beginPath()
     ctx!.arc(x, y, LENS, 0, Math.PI * 2)

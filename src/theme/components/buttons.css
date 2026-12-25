@@ -44,11 +44,6 @@
   color: var(--color-text);
   cursor: pointer;
   white-space: nowrap;
-  transition:
-    background var(--time-fast) var(--ease-out),
-    border-color var(--time-fast) var(--ease-out),
-    box-shadow var(--time-fast) var(--ease-out),
-    transform var(--time-fast) var(--ease-out);
 }
 .btn:hover {
   border-color: var(--color-text);
@@ -153,8 +148,8 @@
   position: relative;
   display: inline-grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--size-tap);
+  height: var(--size-tap);
   border-radius: var(--radius-pill);
   color: var(--color-text-muted);
   transition:

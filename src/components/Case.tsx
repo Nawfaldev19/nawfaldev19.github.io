@@ -197,9 +197,9 @@ export function Pair({ items, level }: { items: [string, ReactNode][]; level?: n
   )
 }
 
-export function Engineers({ children }: { children: ReactNode }) {
+export function Engineers({ children, open }: { children: ReactNode; open?: boolean }) {
   return (
-    <details className="eng">
+    <details className="eng" open={open}>
       <summary>
         <span className="chev" aria-hidden="true"></span>How it works (for engineers)
       </summary>

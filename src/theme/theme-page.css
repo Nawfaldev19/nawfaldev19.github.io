@@ -412,6 +412,7 @@
 }
 .th-moves > div {
   display: grid;
+  align-content: start;
   gap: var(--space-2);
 }
 .th-track {
@@ -450,7 +451,7 @@
 /* Index of components, grouped. */
 .th-index {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-grid);
   margin-bottom: var(--space-16);
 }
@@ -507,23 +508,12 @@
   justify-items: start;
   gap: var(--space-8);
 }
+.th-states .icon-btn {
+  margin-bottom: var(--space-28);
+}
 .th .th-sheet .sheet {
   position: static;
   width: auto;
-}
-.th-behind {
-  overflow: hidden;
-  background: repeating-linear-gradient(
-    100deg,
-    var(--color-accent) 0 18px,
-    var(--color-surface) 18px 36px,
-    var(--color-dark) 36px 44px
-  );
-}
-.th-behind > span {
-  display: block;
-  height: 100%;
-  margin-left: 40%;
 }
 .th-narrow {
   max-width: 420px;
@@ -542,9 +532,19 @@
 .th .th-one {
   grid-template-columns: minmax(0, 1fr);
 }
-.th .th-live .cvp-job,
-.th .th-live .cs-next {
+.th .th-live .cs-next,
+.th .th-live > .pg-sec {
   padding-top: 0;
+}
+.th .th-live > .cvp-job {
+  padding-top: var(--space-24);
+}
+.th .th-live section.demo {
+  padding-block: 0;
+  border: 0;
+}
+.th .th-live .eng + .eng {
+  margin-top: var(--space-12);
 }
 .th-raw {
   margin-top: var(--space-40);
@@ -608,11 +608,6 @@
   align-self: center;
   min-width: 0;
 }
-.th-line {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-12);
-}
 .th .th-live .cs-moves,
 .th .th-live .cs-pair {
   padding-top: 0;
@@ -667,6 +662,9 @@
   }
   .th-index > div {
     padding: var(--space-16);
+  }
+  .th-title {
+    white-space: normal;
   }
   .th-row {
     grid-template-columns: minmax(0, 1fr);

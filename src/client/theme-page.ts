@@ -48,6 +48,7 @@ export function startThemePage(page: HTMLElement) {
     links[current]?.removeAttribute('aria-current')
     current = now
     const link = links[now]
+    if (!link) bar?.scrollTo({ left: 0 })
     if (!link || !bar) return
     link.setAttribute('aria-current', 'true')
     bar.scrollTo({ left: link.offsetLeft - (bar.clientWidth - link.offsetWidth) / 2 })

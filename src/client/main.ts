@@ -279,6 +279,7 @@ function setupMarquee() {
 /** Pinned scroll stories (case "What I did", home Work): the step crossing the middle of the screen
  *  becomes current, which picks the stage picture and the rail mark. */
 function setupStory() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
   document.querySelectorAll<HTMLElement>('.story').forEach((story) => {
     story.classList.add('js')
     const steps = [...story.querySelectorAll<HTMLElement>('.story-step')]

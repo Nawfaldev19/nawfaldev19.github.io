@@ -12,7 +12,7 @@ export type StoryStep = {
 /**
  * A pinned scroll story: the stage on the right stays put while the steps on the left scroll past.
  * A rail marks the current step and a ribbon line draws itself as the reader goes.
- * src/client/story.ts switches the stage; without JS every step shows its own picture inline.
+ * setupStory in src/client/main.ts switches the stage; without JS, or with reduced motion, every step shows its own picture inline.
  */
 export function CaseStory({ id, title, steps }: { id: string; title: string; steps: StoryStep[] }) {
   return (
