@@ -19,11 +19,11 @@
 .h-lead h3 {
   font-size: var(--title-panel);
   font-weight: var(--weight-heavy);
-  line-height: var(--leading-none);
+  line-height: var(--leading-title);
   letter-spacing: var(--tracking-title);
 }
 .h-lead h3 em {
-  font: italic var(--weight-normal) 1.1em/0.9 var(--font-serif);
+  font: italic var(--weight-normal) var(--text-serif)/var(--leading-serif) var(--font-serif);
   letter-spacing: var(--tracking-serif);
   color: var(--color-accent);
 }

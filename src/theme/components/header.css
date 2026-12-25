@@ -57,7 +57,7 @@
   background: var(--color-accent);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform var(--time-base) ease;
+  transition: transform var(--time-base) var(--ease-out);
 }
 .links a:hover,
 .links a[aria-current] {
@@ -67,7 +67,6 @@
 .links a[aria-current]::after {
   transform: scaleX(1);
 }
-/* The profile links sit after a thin divider. */
 .head-cta.btn {
   min-height: 38px;
   padding: 0 var(--space-14);
@@ -101,8 +100,8 @@
   border-radius: var(--radius-xs);
   background: currentColor;
   transition:
-    transform var(--time-fast) ease,
-    opacity var(--time-fast) ease;
+    transform var(--time-fast) var(--ease-out),
+    opacity var(--time-fast) var(--ease-out);
 }
 .menu-btn .bars {
   position: relative;
@@ -204,8 +203,8 @@
   border: 1px solid var(--color-line);
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--color-page) 82%, transparent);
-  backdrop-filter: blur(16px) saturate(150%);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: var(--glass);
+  -webkit-backdrop-filter: blur(16px) saturate(150%); /* one-off: older Safari ignores a variable here */
   transition:
     background-color var(--time-base) var(--ease-out),
     box-shadow var(--time-base) var(--ease-out);

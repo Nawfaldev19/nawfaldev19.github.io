@@ -77,7 +77,7 @@
   position: absolute;
   top: 6px;
   right: 18px;
-  font: var(--weight-bold) var(--text-mark)/var(--leading-none) var(--font-sans);
+  font: var(--weight-bold) var(--text-mark)/var(--leading-title) var(--font-sans);
   color: color-mix(in srgb, var(--color-accent) 22%, transparent);
   pointer-events: none;
 }

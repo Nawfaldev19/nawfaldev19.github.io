@@ -9,7 +9,15 @@ export type Token = {
 }
 export type Group = { area: string; name: string; note: string; tokens: Token[] }
 export type Screen = { name: string; range: string; query: string; tokens: Token[] }
-export type Theme = { groups: Group[]; screens: Screen[]; values: Record<string, string> }
+/** A width or height where layouts may change. */
+export type Edge = { size: number; side: string; note: string }
+export type Theme = {
+  groups: Group[]
+  screens: Screen[]
+  edges: Edge[]
+  /** Every number a media query may use: each edge, and the pixel on either side. */ sizes: Set<number>
+  values: Record<string, string>
+}
 
 // A group or screen marker, an @media line, or a value (which may run over several lines) with its note.
 const PART =
@@ -19,6 +27,12 @@ export function parseTheme(css: string): Theme {
   const groups: Group[] = []
   const screens: Screen[] = []
   const values: Record<string, string> = {}
+  const edges = [...css.matchAll(/@edge\s+(\d+)px (wide|tall)\s*\|\s*(.+)/g)].map(([, size, side, note]) => ({
+    size: +size,
+    side,
+    note: note.trim(),
+  }))
+  const sizes = new Set(edges.flatMap((e) => [e.size - 1, e.size, e.size + 1]))
   let target: Token[] | null = null
   // The introduction at the top of the file mentions the markers, so start after it.
   for (const [, group, size, media, name, value, use = ''] of css.slice(css.indexOf(':root')).matchAll(PART)) {
@@ -43,7 +57,7 @@ export function parseTheme(css: string): Theme {
     v.includes('var(') ? follow(v.replace(/var\((--[\w-]+)\)/g, (_, n: string) => values[n] ?? 'missing')) : v
   for (const { tokens } of [...groups, ...screens]) for (const t of tokens) t.final = follow(t.value)
   for (const n of Object.keys(values)) values[n] = follow(values[n])
-  return { groups, screens, values }
+  return { groups, screens, edges, sizes, values }
 }
 
 /** WCAG contrast ratio of two hex colours. */

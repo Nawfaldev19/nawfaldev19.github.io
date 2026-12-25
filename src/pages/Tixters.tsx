@@ -2,7 +2,7 @@ import { tixters } from '../content/cases'
 import { CaseLayout, Engineers, Pair, Section } from '../components/Case'
 import { ProductTour } from '../components/ProductTour'
 import { Quotes } from '../components/Quotes'
-import { CaseStory, StoryShot } from '../components/CaseStory'
+import { CaseStory, LockCard, StoryShot } from '../components/CaseStory'
 import { tixtersQuotes } from '../content/quotes'
 
 export function Tixters() {
@@ -54,18 +54,7 @@ export function Tixters() {
                 is live? People plan around a venue, a time and a seat, so only those lock.
               </p>
             ),
-            media: (
-              <div className="lock-card">
-                <p className="lock-h">Live event</p>
-                <ul>
-                  <li className="is-locked">Venue</li>
-                  <li className="is-locked">Time</li>
-                  <li className="is-locked">Seating</li>
-                  <li>Everything else stays editable</li>
-                </ul>
-                <p className="lock-note">Each locked field says why.</p>
-              </div>
-            ),
+            media: <LockCard />,
           },
           {
             label: 'Design',

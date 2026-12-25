@@ -1,7 +1,7 @@
 /* Page elements: type, links, code, page width. */
 
 .home h2 em {
-  font: italic var(--weight-normal) 1.12em/0.9 var(--font-serif);
+  font: italic var(--weight-normal) var(--text-serif)/var(--leading-serif) var(--font-serif);
   letter-spacing: var(--tracking-serif);
   color: var(--color-accent);
 }
@@ -25,9 +25,6 @@ body {
   font: var(--text-lg)/var(--leading-read) var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
-  font-family: var(--font-sans);
-  font-size: var(--text-lg);
-  line-height: var(--leading-read);
 }
 h1,
 h2,
@@ -61,7 +58,7 @@ img {
   height: auto;
 }
 code {
-  font: 0.86em var(--font-mono);
+  font: var(--text-code) var(--font-mono);
   background: var(--color-raised);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-xs);
@@ -130,7 +127,7 @@ main:focus {
 }
 @media (prefers-reduced-motion: no-preference) {
   .dot {
-    animation: pulse 2.4s ease-out infinite;
+    animation: pulse var(--time-pulse) var(--ease-loop) 3;
   }
 }
 details > summary {
@@ -154,7 +151,7 @@ details > summary::-webkit-details-marker {
   }
 }
 ::view-transition-group(*) {
-  animation-duration: 0.35s;
+  animation-duration: var(--time-swap);
   animation-timing-function: var(--ease-out);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -183,12 +180,12 @@ h3 {
   z-index: var(--layer-raised);
 }
 ::view-transition-group(site-head) {
-  z-index: var(--layer-menu);
+  z-index: var(--layer-moving);
 }
 ::view-transition-group(vt-fig-tixters),
 ::view-transition-group(vt-fig-report-performance),
 ::view-transition-group(vt-fig-editors) {
-  animation-duration: 0.5s;
+  animation-duration: var(--time-move);
 }
 ::view-transition-old(vt-fig-tixters),
 ::view-transition-new(vt-fig-tixters),
@@ -207,7 +204,7 @@ h3 {
 }
 @keyframes pulse {
   70% {
-    box-shadow: 0 0 0 7px transparent;
+    box-shadow: 0 0 0 7px transparent; /* one-off: where the pulse fades out */
   }
   100% {
     box-shadow: 0 0 0 0 transparent;

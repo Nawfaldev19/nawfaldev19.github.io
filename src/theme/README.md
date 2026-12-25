@@ -15,7 +15,7 @@ The whole look of the site. See it live at `/theme/` (run the site and open that
 ## Rules
 
 1. **Components use roles, never raw colours.** `var(--color-accent)`, not `var(--ember-700)` and not `#c2410c`.
-2. **A screen size changes the theme first.** If a title is too big on phones, change its token under `@screen Phone`. Add a rule to a component only when its layout changes.
+2. **A screen size changes the theme first.** If a title is too big on phones, change its token under `@screen Phone`. Add a rule to a component only when its layout changes, at a size listed under `@edge` in `tokens.css`.
 3. **New tokens need a role and a note.** The note is the text people read on `/theme/`.
 4. **New components go on `/theme/`,** using the real component.
 5. **True one-offs say why:** `margin-left: -380px; /* one-off: half the glow's width, to centre it */`
@@ -34,9 +34,14 @@ After changing colours or fonts, run `node scripts/cv.mjs` to print the CV file 
 
 ## The check
 
-`npm run lint` runs `scripts/theme-check.mjs`. It fails on:
+`npm run lint` runs `scripts/theme-check.mjs`. It reads every stylesheet and every inline style, and fails on:
 
-- a colour, font, size, space, corner, shadow, easing or layer that isn't from the theme
-- a token that doesn't exist, or that nothing uses
-- a screen size the theme doesn't have
-- text with too little contrast (WCAG AA)
+- a colour, font, text size, weight, line height, letter spacing, space, corner, shadow, time, easing or layer that isn't from the theme
+- a raw colour token (`--ember-700`) used outside `tokens.css`
+- a token that doesn't exist, that nothing uses, or that has no note
+- a screen size with no `@edge` note
+- text under 12px, or with too little contrast (WCAG AA)
+
+The rules live in `scripts/theme-rules.mjs`, and `scripts/theme-check.test.mjs` proves each one with a real mistake. Add a case there when you add a rule.
+
+Widths, heights, positions and percentages are free: they are drawing, not theme.

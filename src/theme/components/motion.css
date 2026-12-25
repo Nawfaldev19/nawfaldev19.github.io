@@ -20,7 +20,7 @@
   opacity: 0;
 }
 .mo [data-rv].st.in > * {
-  animation: st-in var(--time-move) var(--ease-glide) calc(var(--i, 0) * 50ms) backwards;
+  animation: st-in var(--time-move) var(--ease-glide) calc(var(--i, 0) * var(--time-step)) backwards;
 }
 .mo [data-rv].st.below {
   opacity: 1;

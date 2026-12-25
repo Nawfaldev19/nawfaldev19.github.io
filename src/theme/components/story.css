@@ -35,7 +35,7 @@
     column-gap: var(--space-bandlet);
   }
   .pg .story.js .story-step h3 {
-    font-size: var(--title-role);
+    font-size: var(--title-chapter);
     font-weight: var(--weight-heavy);
     line-height: var(--leading-heading);
     letter-spacing: var(--tracking-heading);
@@ -60,7 +60,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-10);
-  font: var(--weight-semibold) var(--text-2xs)/var(--leading-none) var(--font-mono);
+  font: var(--weight-semibold) var(--text-2xs)/var(--leading-title) var(--font-mono);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--color-accent);
@@ -98,7 +98,7 @@
   box-shadow: var(--shadow-card);
 }
 .lock-h {
-  font: var(--weight-semibold) var(--text-2xs)/var(--leading-none) var(--font-mono);
+  font: var(--weight-semibold) var(--text-2xs)/var(--leading-title) var(--font-mono);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--color-ok);
@@ -200,7 +200,7 @@
     align-items: center;
     gap: var(--space-10);
     margin: 0;
-    font: var(--weight-semibold) var(--text-2xs)/var(--leading-none) var(--font-mono);
+    font: var(--weight-semibold) var(--text-2xs)/var(--leading-title) var(--font-mono);
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: var(--color-text-muted);
@@ -407,6 +407,6 @@
     display: inline-flex;
     align-items: center;
     min-height: var(--size-tap);
-    gap: 0.35em;
+    gap: var(--space-6);
   }
 }

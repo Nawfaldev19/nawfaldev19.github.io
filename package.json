@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node scripts/dev.mjs --port 4180",
     "build": "tsc -b && vite build --config scripts/vite.client.config.ts && vite build --config scripts/vite.ssr.config.ts && node scripts/prerender.mjs && vite build --config playground/vite.config.ts",
-    "lint": "oxlint && node scripts/theme-check.mjs",
+    "lint": "oxlint && node scripts/theme-check.mjs && node --test --test-reporter=dot scripts/theme-check.test.mjs",
     "preview": "vite preview --config scripts/vite.client.config.ts --port 4180 --strictPort"
   },
   "dependencies": {
@@ -28,6 +28,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
     "oxlint": "^1.90.0",
+    "postcss": "^8.5.35",
     "typescript": "~7.0.2",
     "vite": "^8.3.6"
   },

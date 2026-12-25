@@ -60,7 +60,7 @@
   color: var(--color-page);
 }
 .btn.primary:hover {
-  box-shadow: var(--shadow-button);
+  box-shadow: var(--shadow-float);
   background: var(--color-dark-hover);
   border-color: var(--color-dark-hover);
 }
@@ -130,7 +130,7 @@
 .copy:hover {
   border-color: var(--color-accent);
 }
-@media (max-width: 640px) {
+@media (max-width: 640px), (pointer: coarse) {
   .copy {
     min-height: var(--size-tap);
     padding: 0 var(--space-14);
@@ -139,20 +139,15 @@
 @media (prefers-reduced-motion: no-preference) {
   .hero .cta {
     animation: rise var(--time-enter) var(--ease-out) both;
-    animation-delay: 0.08s;
+    animation-delay: var(--time-step);
   }
 }
 .arr {
   display: inline-block;
-  transition: transform var(--time-base) ease;
+  transition: transform var(--time-base) var(--ease-out);
 }
 .hero .cta {
   margin-top: var(--space-24);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .arr {
-    transition: transform var(--time-fast) var(--ease-out);
-  }
 }
 .icon-btn {
   position: relative;
@@ -193,7 +188,7 @@
   transition: transform var(--time-fast) var(--ease-out);
 }
 .btn-go:hover .go {
-  transform: translateX(3px);
+  transform: translateX(5px);
 }
 @media (prefers-reduced-motion: no-preference) {
   .btn {
@@ -207,9 +202,6 @@
   }
   .btn:active {
     transform: scale(0.98);
-  }
-  .btn.primary:hover {
-    box-shadow: var(--shadow-float);
   }
 }
 @media (max-width: 640px) {

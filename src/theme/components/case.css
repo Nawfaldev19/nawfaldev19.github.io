@@ -71,7 +71,7 @@
 }
 .ba-bare .ba-tabs {
   width: max-content;
-  margin: var(--space-block) auto 0;
+  margin: var(--space-card) auto 0;
 }
 .cs-fig .chart {
   max-width: var(--size-window);
@@ -106,7 +106,7 @@
 }
 .cs-n {
   display: block;
-  font: italic var(--weight-normal) var(--text-numeral)/var(--leading-none) var(--font-serif);
+  font: italic var(--weight-normal) var(--text-numeral)/var(--leading-title) var(--font-serif);
   color: var(--color-accent);
 }
 .cs-moves h3 {
@@ -346,7 +346,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .eng[open] .eng-body {
-    animation: reveal var(--time-base) ease-out;
+    animation: reveal var(--time-base) var(--ease-out);
   }
 }
 .next-num {

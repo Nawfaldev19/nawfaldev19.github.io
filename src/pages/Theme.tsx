@@ -2,14 +2,20 @@ import type { ReactNode } from 'react'
 import pageCss from '../theme/theme-page.css?raw'
 import tokensCss from '../theme/tokens.css?raw'
 import { PAIRS, contrast, parseTheme, type Group, type Token } from '../theme/parse'
-import { LivePicture } from '../components/BeforeAfter'
-import { Call, Chart, ContactBand, Engineers, Moves, Pair } from '../components/Case'
+import { BeforeAfter, LivePicture } from '../components/BeforeAfter'
+import { Call, Chart, ContactBand, Engineers, Moves, NextWork, Pair } from '../components/Case'
+import { LockCard } from '../components/CaseStory'
 import { EmailCopy } from '../components/Contact'
+import { CvJob, CvSheet, CvSkills } from '../components/CvParts'
+import { AlsoBuilt, Facts, Faq, Jobs, Marquee, OpenRace, Portrait, Proof } from '../components/HomeParts'
 import * as Icons from '../components/Icons'
 import { ProductTour, TourWaves, Waves } from '../components/ProductTour'
 import { Quotes } from '../components/Quotes'
 import { Chips, Frame, SeatMap } from '../components/WorkCard'
+import { flagships } from '../content/cases'
+import { cvJobs } from '../content/cv'
 import { tixtersQuotes } from '../content/quotes'
+import { MissingSeat } from './NotFound'
 
 const theme = parseTheme(tokensCss)
 const ref = (name: string) => `var(${name})`
@@ -115,7 +121,7 @@ function Piece({
   wide?: boolean
   children: ReactNode
 }) {
-  const id = `c-${name.toLowerCase().replace(/[^a-z]+/g, '-')}`
+  const id = pieceId(name)
   return (
     <article className={wide ? 'th-piece th-wide' : 'th-piece'} id={id} aria-labelledby={`${id}-h`}>
       <div className="th-about">
@@ -151,9 +157,48 @@ const CONTENTS: [string, string][] = [
   ['motion', 'Motion'],
   ['icons', 'Icons'],
   ['components', 'Components'],
+  ['access', 'Access'],
   ['writing', 'Writing'],
   ['changing', 'Changing it'],
 ]
+
+/** Component groups, in page order, for the index at the top of the section. */
+const PIECES: [string, string[]][] = [
+  ['Actions and links', ['Buttons', 'Arrow link', 'Text links', 'Icon button', 'Email row', 'Skip link']],
+  ['Small pieces', ['Tags', 'Status dot', 'Proof list', 'Facts', 'Card', 'Key numbers', 'Fold', 'Questions']],
+  [
+    'Pictures and data',
+    [
+      'Portrait',
+      'Product showcase',
+      'Project panel',
+      'Before and after',
+      'Bar chart',
+      'Race',
+      'Seat map',
+      'Window frame',
+      'Lock card',
+      'Missing seat',
+    ],
+  ],
+  [
+    'Page sections',
+    [
+      'Skills strip',
+      'Experience list',
+      'CV job',
+      'CV skills',
+      'CV sheet',
+      'Steps',
+      'Statement',
+      'Side by side',
+      'Quotes',
+      'More work',
+      'Closing band',
+    ],
+  ],
+]
+const pieceId = (name: string) => `c-${name.toLowerCase().replace(/[^a-z]+/g, '-')}`
 
 const TITLE_SAMPLE: Record<string, string> = {
   '--title-hero': 'From idea',
@@ -163,6 +208,15 @@ const TITLE_SAMPLE: Record<string, string> = {
   '--title-panel': 'Tixters runs the show',
   '--title-statement': 'One hard rule',
   '--title-role': 'Senior Full Stack Developer',
+  '--title-section': 'Selected work',
+  '--title-chapter': 'The problem',
+  '--title-number': '40–56 fps',
+  '--title-card': 'A finance report',
+  '--title-lead': 'Design, build and ship.',
+  '--title-sub': 'Senior full-stack developer.',
+  '--title-small': 'Working with me',
+  '--title-item': 'Measured first.',
+  '--title-mini': 'Large diagrams',
 }
 
 /** /theme/. The whole visual system, drawn with the site's own components and read from src/theme/tokens.css. */
@@ -172,6 +226,7 @@ export function Theme() {
     <main id="main" className="pg th" tabIndex={-1} data-theme-page>
       {/* Only this page needs these styles, so the site's stylesheet doesn't carry them. */}
       <style dangerouslySetInnerHTML={{ __html: pageCss }} />
+      <p className="vh" role="status" data-theme-said></p>
       <div className="wrap">
         <header className="pg-panel th-hero">
           <Waves once />
@@ -231,10 +286,6 @@ export function Theme() {
           {byArea('Colour roles').map((g) => (
             <Swatches g={g} key={g.name} roles />
           ))}
-          <h3 className="th-sub">Raw colours</h3>
-          {byArea('Raw colours').map((g) => (
-            <Swatches g={g} key={g.name} />
-          ))}
           <h3 className="th-sub">Contrast</h3>
           <p className="th-note">
             Text needs 4.5 to 1 and large marks need 3 to 1 (WCAG AA). The check runs with every lint, so a colour
@@ -253,6 +304,16 @@ export function Theme() {
               )
             })}
           </ul>
+          <details className="eng th-raw">
+            <summary>
+              <span className="chev" aria-hidden="true"></span>Raw colours, for when a role needs a new one
+            </summary>
+            <div className="eng-body">
+              {byArea('Raw colours').map((g) => (
+                <Swatches g={g} key={g.name} />
+              ))}
+            </div>
+          </details>
         </Part>
 
         <Part id="light" title="Light" intro={group('Light', 'Glow and waves').note}>
@@ -306,22 +367,36 @@ export function Theme() {
                 style={{ fontSize: ref(t.name) }}
                 data-size
               >
-                {TITLE_SAMPLE[t.name] ?? 'Large diagrams'}
+                {TITLE_SAMPLE[t.name]}
               </span>
             )}
           />
           <h3 className="th-sub">Text sizes</h3>
           <Table
             tokens={group('Type', 'Text sizes').tokens}
-            show={(t) => (
-              <span
-                className={t.name === '--text-numeral' ? 'th-serif' : undefined}
-                style={{ fontSize: ref(t.name) }}
-                data-size={t.value.startsWith('clamp') || undefined}
-              >
-                {t.name === '--text-numeral' ? '1' : t.name === '--text-mark' ? '“' : 'Built for real people'}
-              </span>
-            )}
+            show={(t) =>
+              t.value.endsWith('em') ? (
+                <span className="th-title" style={{ fontSize: 'var(--title-item)' }}>
+                  {t.name === '--text-serif' ? (
+                    <>
+                      Selected <em>work</em>
+                    </>
+                  ) : (
+                    <>
+                      Run <code>npm run lint</code>
+                    </>
+                  )}
+                </span>
+              ) : (
+                <span
+                  className={t.name === '--text-numeral' ? 'th-serif' : undefined}
+                  style={{ fontSize: ref(t.name) }}
+                  data-size={t.value.startsWith('clamp') || undefined}
+                >
+                  {t.name === '--text-numeral' ? '1' : t.name === '--text-mark' ? '“' : 'Built for real people'}
+                </span>
+              )
+            }
           />
           <h3 className="th-sub">Weights</h3>
           <Tiles
@@ -376,7 +451,7 @@ export function Theme() {
         <Part
           id="screens"
           title="Screens"
-          intro="Four sizes get their own values. Because the theme changes, most components need no rules of their own."
+          intro="Sizes change in the theme first, on four kinds of screen. A component adds its own rule only when its layout changes, and only at the widths below."
         >
           <div className="th-screens">
             <section>
@@ -398,6 +473,18 @@ export function Theme() {
               </section>
             ))}
           </div>
+          <h3 className="th-sub">Where layouts may change</h3>
+          <dl className="th-edges">
+            {theme.edges.map((e) => (
+              <div key={e.side + e.size}>
+                <dt>
+                  {e.size}px {e.side}
+                </dt>
+                <dd>{e.note}</dd>
+              </div>
+            ))}
+          </dl>
+          <h3 className="th-sub">What to expect on each</h3>
           <ul className="th-list">
             <li>
               <strong>Phone:</strong> one column, full-width main buttons, product screens cropped to one readable part.
@@ -451,6 +538,7 @@ export function Theme() {
           <div className="th-moves">
             {[...group('Motion', 'Speed').tokens, ...group('Motion', 'Easing').tokens].map((t) => {
               const speed = t.name.startsWith('--time')
+              if (['--time-drift', '--time-step', '--time-pulse'].includes(t.name)) return null
               return (
                 <div key={t.name}>
                   <span className="th-track">
@@ -468,6 +556,11 @@ export function Theme() {
               )
             })}
           </div>
+          <Tiles
+            tokens={group('Motion', 'Speed').tokens.filter((t) =>
+              ['--time-pulse', '--time-drift', '--time-step'].includes(t.name),
+            )}
+          />
           <ul className="th-list">
             <li>
               <strong>Blocks</strong> rise 12px and fade in once, one after another, when they come into view.
@@ -477,10 +570,11 @@ export function Theme() {
               screen.
             </li>
             <li>
-              <strong>Anything that keeps moving</strong> has a pause button.
+              <strong>Waves and strips that keep moving</strong> have a pause button. Live dots beat three times, then
+              rest. Only the soft light behind the home headline drifts on its own.
             </li>
             <li>
-              <strong>Hover</strong> moves arrows 5px. Cards change their outline, not their size.
+              <strong>Hover</strong> moves arrows 5px and lifts buttons 2px. Cards change their outline, not their size.
             </li>
           </ul>
         </Part>
@@ -500,11 +594,22 @@ export function Theme() {
           </ul>
         </Part>
 
-        <Part
-          id="components"
-          title="Components"
-          intro="Every part of the site, live. These are the real ones, not copies."
-        >
+        <Part id="components" title="Components" intro="The site's parts, live. These are the real ones, not copies.">
+          <nav className="th-index" aria-label="Components">
+            {PIECES.map(([kind, names]) => (
+              <div key={kind}>
+                <h3>{kind}</h3>
+                <ul>
+                  {names.map((n) => (
+                    <li key={n}>
+                      <a href={`#${pieceId(n)}`}>{n}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+          <p className="th-kind">Actions and links</p>
           <Piece
             name="Buttons"
             code=".btn, .btn.primary"
@@ -541,6 +646,35 @@ export function Theme() {
             </a>
           </Piece>
           <Piece
+            name="Text links"
+            code=".link, .link.quiet"
+            file="buttons.css"
+            use="Links that stand beside a button. The quiet one is for the least important of them."
+            avoid="links inside a sentence. Those need no class."
+            states="hover turns the underline orange"
+          >
+            <div className="th-line">
+              <a className="link" href="#c-text-links">
+                LinkedIn
+              </a>
+              <a className="link quiet" href="#c-text-links">
+                GitHub
+              </a>
+            </div>
+          </Piece>
+          <Piece
+            name="Icon button"
+            code=".icon-btn"
+            file="buttons.css"
+            use="A profile link in the header. The name shows as a tooltip and is read to screen readers."
+            avoid="actions people may not recognise. Use words."
+            states="hover, focus ring, tooltip"
+          >
+            <a className="icon-btn" href="#c-icon-button" aria-label="GitHub" data-tip="GitHub">
+              <Icons.IconGitHub />
+            </a>
+          </Piece>
+          <Piece
             name="Email row"
             code="<EmailCopy />"
             file="Contact.tsx"
@@ -550,12 +684,50 @@ export function Theme() {
             <EmailCopy />
           </Piece>
           <Piece
+            name="Skip link"
+            code=".skip"
+            file="elements.css"
+            use="The first thing the Tab key reaches: jumps over the header. Press Tab at the top of any page to see it."
+            states="hidden until focused"
+          >
+            <a className="skip th-skip" href="#main">
+              Skip to content
+            </a>
+          </Piece>
+          <p className="th-kind">Small pieces</p>
+          <Piece
             name="Tags"
             code="<Chips tags />"
             file="WorkCard.tsx"
             use="The stack on a case study. Mono, quiet, never clickable."
           >
             <Chips tags={['React', 'TypeScript', 'GraphQL']} />
+          </Piece>
+          <Piece
+            name="Status dot"
+            code=".dot"
+            file="elements.css"
+            use="Green means live or open. Three slow beats, then still."
+            avoid="showing status by colour alone. Words sit beside it."
+            states="still for reduced motion"
+          >
+            <p>
+              <span className="dot" aria-hidden="true"></span>Now
+            </p>
+          </Piece>
+          <Piece
+            name="Proof list"
+            code="<Proof />"
+            file="HomeParts.tsx"
+            use="Three results beside the opening headline, each with a drawn tick."
+            avoid="promises. Only results that can be shown."
+          >
+            <Proof />
+          </Piece>
+          <Piece name="Facts" code="<Facts />" file="HomeParts.tsx" use="Two or three label and answer pairs.">
+            <div className="th-narrow">
+              <Facts />
+            </div>
           </Piece>
           <Piece
             name="Card"
@@ -593,6 +765,42 @@ export function Theme() {
             </dl>
           </Piece>
           <Piece
+            name="Fold"
+            code="<Engineers />"
+            file="Case.tsx"
+            use="Depth for the readers who want it, one click away. Works without JavaScript. The second kind is a fold on phones only."
+            avoid="anything a visitor must see."
+            states="closed, open"
+          >
+            <Engineers>
+              <p>The detail goes here, for people who read code.</p>
+            </Engineers>
+            <div className="h-about th-also">
+              <AlsoBuilt />
+            </div>
+          </Piece>
+          <Piece
+            name="Questions"
+            code="<Faq />"
+            file="HomeParts.tsx"
+            use="Short questions that open in place, separated by hairlines."
+            states="closed, open"
+          >
+            <Faq />
+          </Piece>
+          <p className="th-kind">Pictures and data</p>
+          <Piece
+            name="Portrait"
+            code="<Portrait />"
+            file="HomeParts.tsx"
+            use="The photo in a ring on a warm ground, with two floating badges. Once, on home."
+            states="the ring draws itself and the badges pop in on load"
+          >
+            <div className="th-narrow">
+              <Portrait />
+            </div>
+          </Piece>
+          <Piece
             name="Product showcase"
             code="<ProductTour />"
             file="ProductTour.tsx"
@@ -611,6 +819,32 @@ export function Theme() {
                   </span>
                 </a>
               </ProductTour>
+            </div>
+          </Piece>
+          <Piece
+            name="Project panel"
+            code="<BeforeAfter />"
+            file="BeforeAfter.tsx"
+            use="A project on home: what it was, a live picture, and the way into the case study. Two sit side by side."
+            states="before, after"
+          >
+            <div className="h-two th-one">
+              <BeforeAfter
+                kind="shapes"
+                slug="theme-sample"
+                path="/work/editors/"
+                name="Diagram editor"
+                context="DeltaLabs · Healthcare platform"
+                title={
+                  <>
+                    Large diagrams, from under 10 to <em>40–56 fps</em>
+                  </>
+                }
+                text="I removed what made the whole diagram redraw."
+                label="Frames per second"
+                before={{ value: 'under 10', note: 'Simplified: moving one shape redrew the whole diagram.' }}
+                after={{ value: '40–56', note: 'Simplified: the whole diagram no longer redraws.' }}
+              />
             </div>
           </Piece>
           <Piece
@@ -655,6 +889,18 @@ export function Theme() {
             </Chart>
           </Piece>
           <Piece
+            name="Race"
+            code="<OpenRace />"
+            file="HomeParts.tsx"
+            use="Two durations played in real time, so the difference is felt. For the dark card."
+            avoid="times over three seconds."
+            states="plays once when seen"
+          >
+            <div className="h-oss">
+              <OpenRace />
+            </div>
+          </Piece>
+          <Piece
             name="Seat map"
             code="<SeatMap />"
             file="WorkCard.tsx"
@@ -681,6 +927,74 @@ export function Theme() {
             </Frame>
           </Piece>
           <Piece
+            name="Lock card"
+            code="<LockCard />"
+            file="CaseStory.tsx"
+            use="What is fixed and what is free, as a short list. It belongs to the scroll story on the Tixters page, which pins its pictures from 1100px."
+          >
+            <LockCard />
+          </Piece>
+          <Piece
+            name="Missing seat"
+            code="<MissingSeat />"
+            file="NotFound.tsx"
+            use="The one joke: a seat map with a seat gone, on the page that is not found."
+            states="the outline beats three times"
+          >
+            <MissingSeat />
+          </Piece>
+          <p className="th-kind">Page sections</p>
+          <Piece
+            name="Skills strip"
+            code="<Marquee />"
+            file="HomeParts.tsx"
+            use="Tools passing slowly. Daily ones are bold words, the rest are pills with a logo."
+            states="pauses on hover and with its button; a still, wrapped list for reduced motion"
+            wide
+          >
+            <Marquee />
+          </Piece>
+          <Piece
+            name="Experience list"
+            code="<Jobs />"
+            file="HomeParts.tsx"
+            use="Work history in short: when on the left, role and place on the right."
+            wide
+          >
+            <Jobs />
+          </Piece>
+          <Piece
+            name="CV job"
+            code="<CvJob />"
+            file="CvParts.tsx"
+            use="One job in full. The strongest lines are open, the rest are one click away."
+            states="more, less"
+            wide
+          >
+            <CvJob job={cvJobs[1]} />
+          </Piece>
+          <Piece
+            name="CV skills"
+            code="<CvSkills />"
+            file="CvParts.tsx"
+            use="Skills by how often they are used. Daily ones are black."
+            avoid="bars or percentages."
+            wide
+          >
+            <CvSkills />
+          </Piece>
+          <Piece
+            name="CV sheet"
+            code="<CvSheet />"
+            file="CvParts.tsx"
+            use="The first page of the PDF, rising from the bottom of the panel, as a link to it."
+            states="rises 6px on hover"
+          >
+            <div className="th-narrow">
+              <CvSheet />
+            </div>
+          </Piece>
+          <Piece
             name="Steps"
             code="<Moves items />"
             file="Case.tsx"
@@ -688,6 +1002,7 @@ export function Theme() {
             wide
           >
             <Moves
+              level={4}
               title="What I did"
               items={[
                 ['Measured first.', 'I grouped the SQL log by the shape of each statement.'],
@@ -698,12 +1013,12 @@ export function Theme() {
           </Piece>
           <Piece
             name="Statement"
-            code="<Call says />"
+            code="<Call level={4} says />"
             file="Case.tsx"
             use="The one decision a project turned on, set large on black. Once per page."
             wide
           >
-            <Call says="One hard rule: the output must not change by a single value.">
+            <Call level={4} says="One hard rule: the output must not change by a single value.">
               <p>Comparing the data caught 2 regressions that reading the code had missed.</p>
             </Call>
           </Piece>
@@ -715,6 +1030,7 @@ export function Theme() {
             wide
           >
             <Pair
+              level={4}
               items={[
                 ['One side', 'Two or three sentences, no more.'],
                 ['Other side', 'About the same length, so neither looks forgotten.'],
@@ -732,16 +1048,16 @@ export function Theme() {
             <Quotes quotes={tixtersQuotes} />
           </Piece>
           <Piece
-            name="Fold"
-            code="<Engineers />"
+            name="More work"
+            code="<NextWork cases />"
             file="Case.tsx"
-            use="Depth for the readers who want it, one click away. Works without JavaScript."
-            avoid="anything a visitor must see."
-            states="closed, open"
+            use="The way on at the end of a case study: title, result, arrow."
+            states="hover outlines the card in orange"
+            wide
           >
-            <Engineers>
-              <p>The detail goes here, for people who read code.</p>
-            </Engineers>
+            <div className="cs-next">
+              <NextWork cases={flagships.slice(1)} />
+            </div>
           </Piece>
           <Piece
             name="Closing band"
@@ -750,11 +1066,44 @@ export function Theme() {
             use="Ends every main page with one question and the contact links."
             wide
           >
-            <ContactBand id="th-contact">Hiring a senior full-stack developer?</ContactBand>
+            <ContactBand level={4} id="th-contact">
+              Hiring a senior full-stack developer?
+            </ContactBand>
           </Piece>
           <p className="th-note">
-            The header, phone menu and footer are parts too. They're on this page already, above and below.
+            The header, phone menu and footer are parts too. They're already on this page, above and below.
           </p>
+        </Part>
+
+        <Part
+          id="access"
+          title="Access"
+          intro="Everyone gets the whole site: by keyboard, by screen reader, on a small screen, without motion or without JavaScript."
+        >
+          <ul className="th-list">
+            <li>
+              <strong>Contrast:</strong> 4.5 to 1 for text, checked on every change.
+            </li>
+            <li>
+              <strong>Focus:</strong> a 2px orange ring, 2px away from the thing it marks. Never removed.
+            </li>
+            <li>
+              <strong>Keyboard:</strong> everything that can be clicked can be reached with Tab, in reading order.
+            </li>
+            <li>
+              <strong>Touch:</strong> controls are at least 44px tall. Links inside a sentence get a taller touch area.
+            </li>
+            <li>
+              <strong>Names:</strong> icons, pictures and charts say in words what they show. Decoration is hidden from
+              screen readers.
+            </li>
+            <li>
+              <strong>Less motion:</strong> pictures show their final state and nothing slides, drifts or beats.
+            </li>
+            <li>
+              <strong>No JavaScript:</strong> switches, folds and the phone menu still work.
+            </li>
+          </ul>
         </Part>
 
         <Part

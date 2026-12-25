@@ -1,11 +1,13 @@
 // /theme/ only: click a name to copy it, see the real size of fluid values, and play the motion samples.
 export function startThemePage(page: HTMLElement) {
+  const said = page.querySelector('[data-theme-said]')
   for (const btn of page.querySelectorAll<HTMLButtonElement>('[data-token]')) {
     let timer = 0
     btn.addEventListener('click', () => {
       navigator.clipboard?.writeText(`var(${btn.dataset.token})`).then(
         () => {
           btn.textContent = 'Copied'
+          if (said) said.textContent = `Copied var(${btn.dataset.token})`
           clearTimeout(timer)
           timer = window.setTimeout(() => (btn.textContent = btn.dataset.token ?? ''), 1200)
         },
@@ -34,4 +36,22 @@ export function startThemePage(page: HTMLElement) {
 
   const tracks = page.querySelector('.th-moves')
   page.querySelector('[data-theme-play]')?.addEventListener('click', () => tracks?.classList.toggle('is-far'))
+
+  // Mark the section being read, and keep its link in view when the bar is wider than the screen.
+  const bar = page.querySelector<HTMLElement>('.th-contents ul')
+  const links = [...page.querySelectorAll<HTMLAnchorElement>('.th-contents a')]
+  const parts = links.map((a) => page.querySelector<HTMLElement>(a.hash))
+  let current = -1
+  const mark = () => {
+    const now = parts.findLastIndex((p) => p && p.getBoundingClientRect().top < innerHeight * 0.4)
+    if (now === current) return
+    links[current]?.removeAttribute('aria-current')
+    current = now
+    const link = links[now]
+    if (!link || !bar) return
+    link.setAttribute('aria-current', 'true')
+    bar.scrollTo({ left: link.offsetLeft - (bar.clientWidth - link.offsetWidth) / 2 })
+  }
+  mark()
+  addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true })
 }

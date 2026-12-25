@@ -37,7 +37,7 @@
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .nf-links a:hover .arr {
-    transform: translateX(4px);
+    transform: translateX(5px);
   }
 }
 @media (max-width: 900px) {
@@ -87,7 +87,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .nf-seats .seat-gone {
-    animation: seat-blink 2.4s ease-in-out infinite;
+    animation: seat-blink var(--time-pulse) var(--ease-loop) 3;
   }
 }
 @keyframes seat-blink {

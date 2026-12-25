@@ -98,3 +98,19 @@ export function StoryShot({
     </figure>
   )
 }
+
+/** What can still change once an event is live. */
+export function LockCard() {
+  return (
+    <div className="lock-card">
+      <p className="lock-h">Live event</p>
+      <ul>
+        <li className="is-locked">Venue</li>
+        <li className="is-locked">Time</li>
+        <li className="is-locked">Seating</li>
+        <li>Everything else stays editable</li>
+      </ul>
+      <p className="lock-note">Each locked field says why.</p>
+    </div>
+  )
+}

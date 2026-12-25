@@ -35,6 +35,7 @@
 }
 .wave-pause {
   position: absolute;
+  z-index: var(--layer-raised);
   top: 14px;
   right: 14px;
   display: grid;

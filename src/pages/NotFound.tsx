@@ -2,7 +2,7 @@ import { flagships } from '../content/cases'
 import { EMAIL } from '../site'
 
 /** A tiny seat map with one seat missing (drawn as an empty orange outline). Decorative. */
-function MissingSeat() {
+export function MissingSeat() {
   const cols = 7
   const rows = 4
   const gone = [4, 2] // column, row of the missing seat

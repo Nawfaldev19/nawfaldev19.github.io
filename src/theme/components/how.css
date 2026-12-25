@@ -4,7 +4,6 @@
   font-size: var(--title-section);
   font-weight: var(--weight-heavy);
   letter-spacing: var(--tracking-heading);
-  margin-bottom: var(--space-32);
   margin: 0;
 }
 .h-ai {

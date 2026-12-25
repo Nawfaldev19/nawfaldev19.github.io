@@ -86,33 +86,40 @@ export function CaseLayout({
         <h2 id="next-h">
           More <em>work</em>
         </h2>
-        <ul>
-          {others.map((o) => (
-            <li key={o.slug}>
-              <a href={o.path}>
-                <span className="cs-next-t">{o.headline ?? o.title}</span>
-                <span className="cs-next-n">{o.number}</span>
-                <span className="arr" aria-hidden="true">
-                  →
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <NextWork cases={others} />
       </aside>
       <ContactBand id="cs-contact">Want this on your team?</ContactBand>
     </main>
   )
 }
 
+/** Links to the other case studies. */
+export function NextWork({ cases }: { cases: CaseCard[] }) {
+  return (
+    <ul>
+      {cases.map((o) => (
+        <li key={o.slug}>
+          <a href={o.path}>
+            <span className="cs-next-t">{o.headline ?? o.title}</span>
+            <span className="cs-next-n">{o.number}</span>
+            <span className="arr" aria-hidden="true">
+              →
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 /** Closing band: one question, then the contact links. */
-export function ContactBand({ id, children }: { id: string; children: ReactNode }) {
+export function ContactBand({ id, children, level }: { id: string; children: ReactNode; level?: number }) {
   return (
     <section className="contact-band cs-contact" aria-labelledby={id}>
       <Waves once />
       <div className="wrap">
         <div className="contact">
-          <h2 id={id}>
+          <h2 id={id} aria-level={level}>
             {children} <em className="hot">Email me.</em>
           </h2>
           <ContactCta />
@@ -132,11 +139,21 @@ export function Section({ title, children }: { title: string; children: ReactNod
   )
 }
 
-/** Numbered cards: one step or piece of work each. */
-export function Moves({ title, items, after }: { title: string; items: [string, ReactNode][]; after?: ReactNode }) {
+/** Numbered cards: one step or piece of work each. `level` is for pages that nest this under another heading. */
+export function Moves({
+  title,
+  items,
+  after,
+  level,
+}: {
+  title: string
+  items: [string, ReactNode][]
+  after?: ReactNode
+  level?: number
+}) {
   return (
     <section className="cs-moves" id={slug(title)}>
-      <h2>{title}</h2>
+      <h2 aria-level={level}>{title}</h2>
       <ol data-n={items.length}>
         {items.map(([t, body], i) => (
           <li key={t}>
@@ -154,10 +171,12 @@ export function Moves({ title, items, after }: { title: string; items: [string, 
 }
 
 /** The decision the project turned on, set large. */
-export function Call({ says, children }: { says: ReactNode; children: ReactNode }) {
+export function Call({ says, children, level }: { says: ReactNode; children: ReactNode; level?: number }) {
   return (
     <section className="cs-call" id="the-judgment-call" aria-labelledby="call-h">
-      <h2 id="call-h">The judgment call</h2>
+      <h2 id="call-h" aria-level={level}>
+        The judgment call
+      </h2>
       <p className="cs-says">{says}</p>
       <div>{children}</div>
     </section>
@@ -165,12 +184,12 @@ export function Call({ says, children }: { says: ReactNode; children: ReactNode 
 }
 
 /** Two short sections side by side. */
-export function Pair({ items }: { items: [string, ReactNode][] }) {
+export function Pair({ items, level }: { items: [string, ReactNode][]; level?: number }) {
   return (
     <div className="cs-pair">
       {items.map(([t, body]) => (
         <section key={t} id={slug(t)}>
-          <h2>{t}</h2>
+          <h2 aria-level={level}>{t}</h2>
           <p>{body}</p>
         </section>
       ))}

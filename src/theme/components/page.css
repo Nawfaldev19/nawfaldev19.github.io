@@ -1,11 +1,8 @@
 /* Shared by the CV and case studies: opening panel, numbers, sections, cards. */
 
 /* The CV page and the case studies: one white opening panel with orange waves, then full-width sections. */
-.pg {
-  --pad: clamp(56px, 6.4vw, 104px);
-}
 .pg em {
-  font: italic var(--weight-normal) 1.1em/0.9 var(--font-serif);
+  font: italic var(--weight-normal) var(--text-serif)/var(--leading-serif) var(--font-serif);
   letter-spacing: var(--tracking-serif);
   color: var(--color-accent);
 }
@@ -139,9 +136,6 @@
   }
 }
 @media (max-width: 640px) {
-  .pg {
-    --pad: 56px;
-  }
   .pg .pg-panel {
     margin-top: var(--space-14);
   }
@@ -167,6 +161,12 @@
   .pg .pg-sec {
     grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
     gap: var(--space-16) var(--space-28);
+  }
+  .pg-card {
+    padding: var(--space-18);
+  }
+  .pg-card a {
+    font-size: var(--text-md);
   }
   /* The quotes need the full width. */
   .pg #what-the-team-says {

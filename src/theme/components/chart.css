@@ -1,10 +1,5 @@
-/* Bar chart. */
+/* Bar chart: inline SVG on the case pages. */
 
-.bars {
-  display: grid;
-  gap: var(--space-6);
-}
-/* Inline SVG bar charts on case pages. */
 .chart {
   margin-block: var(--space-14);
   padding: var(--space-18) var(--space-20);
@@ -70,6 +65,6 @@
     transform: none;
   }
   .mo .chart[data-rv].in rect:nth-of-type(2n) {
-    transition-delay: 0.35s;
+    transition-delay: calc(var(--time-step) * 4);
   }
 }

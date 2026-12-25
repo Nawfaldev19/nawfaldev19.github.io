@@ -91,11 +91,11 @@
   }
   .mo .race.play .race-old {
     transform: none;
-    transition: transform 2.196s linear;
+    transition: transform 2.196s linear; /* one-off: the measured time */
   }
   .mo .race.play .race-new {
     transform: none;
-    transition: transform 0.161s linear;
+    transition: transform 0.161s linear; /* one-off: the measured time */
   }
 }
 @media (max-width: 900px) {
@@ -181,7 +181,7 @@
 .smap-full {
   display: inline-flex;
   align-items: center;
-  gap: 0.4em;
+  gap: var(--space-6);
   min-height: 28px;
   color: var(--color-accent);
   text-decoration: none;
@@ -234,7 +234,7 @@
   }
 }
 @media (max-width: 1000px) {
-  .home .smap-full {
+  .smap-full {
     font-size: var(--text-xs);
   }
   .smap-key [data-sm-free] {
@@ -243,9 +243,15 @@
 }
 @media (pointer: coarse) {
   .h-more a,
-  .home .smap-full {
+  .smap-full {
     display: inline-flex;
     align-items: center;
     min-height: var(--size-tap);
+  }
+}
+/* A live demo has nothing to show on paper. */
+@media print {
+  .frame-seat {
+    display: none;
   }
 }
