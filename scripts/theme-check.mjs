@@ -15,13 +15,12 @@ const list = (dir, re) =>
 const TOKENS = 'src/theme/tokens.css'
 const theme = parseTheme(read(TOKENS))
 const names = new Set(Object.keys(theme.values))
-const css = [
-  ...list('src/theme/components', /\.css$/),
-  ...list('src/styles', /\.css$/),
-  'src/theme/theme-page.css',
-  'playground/src/playground.css',
-]
-const drawings = list('playground/src', /fig\d\.css$/) // Demos drawn to scale: only colours and fonts are checked.
+const styles = [...list('src', /\.css$/), ...list('playground/src', /\.css$/)].filter(
+  (f) => f !== TOKENS && !f.endsWith('theme/fonts.css'),
+)
+const isDrawing = (f) => /playground\/src\/fig\d\/fig\d\.css$/.test(f) // Demos drawn to scale: only colours and fonts are checked.
+const css = styles.filter((f) => !isDrawing(f))
+const drawings = styles.filter(isDrawing)
 // The node-editor demo's colour choices are its content, not the site's theme.
 const code = [...list('src', /\.tsx?$/), ...list('playground/src', /\.tsx?$/)].filter(
   (f) => !f.endsWith('fig1/defs.ts'),
@@ -29,9 +28,13 @@ const code = [...list('src', /\.tsx?$/), ...list('playground/src', /\.tsx?$/)].f
 const problems = []
 const report = (file, line, text) => problems.push(`${file}:${line}  ${text}`)
 
-for (const f of css) for (const p of checkCss(read(f), { edges: theme.sizes })) report(f, ...p)
-for (const f of drawings) for (const p of checkCss(read(f), { edges: theme.sizes, drawing: true })) report(f, ...p)
+for (const f of css) for (const p of checkCss(read(f), { edges: theme })) report(f, ...p)
+for (const f of drawings) for (const p of checkCss(read(f), { edges: theme, drawing: true })) report(f, ...p)
 for (const f of code) for (const p of checkCode(read(f), f.startsWith('playground/'))) report(f, ...p)
+const imports = read('src/styles/site.css')
+for (const f of list('src/theme/components', /\.css$/))
+  if (!imports.includes(f.replace('src/', '../')))
+    report(f, 1, "isn't listed in src/styles/site.css, so it never loads")
 for (const p of checkTokens(read(TOKENS))) report(TOKENS, 1, p)
 
 // Every var() must exist, and every token must be used.

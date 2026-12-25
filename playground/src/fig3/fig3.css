@@ -6,7 +6,7 @@
 .f3-seg button, .f3-btn { font: 500 13px var(--font-mono); min-height: 36px; padding: 0 12px; color: var(--color-text-muted); background: transparent; border: 0; cursor: pointer; }
 .f3-seg button:hover, .f3-btn:hover:not(:disabled) { color: var(--color-text); }
 .f3-seg button + button { border-left: 1px solid var(--color-line); }
-.f3-seg button[aria-pressed='true'] { background: var(--color-raised); color: var(--color-text); }
+.f3-seg button[aria-pressed='true'] { background: var(--color-dark); color: var(--color-on-accent); }
 .f3-btn { border: 1px solid var(--color-line); border-radius: 8px; min-width: 36px; }
 .f3-btn:hover:not(:disabled) { border-color: var(--color-text-muted); }
 .f3-btn:disabled { opacity: 0.4; cursor: default; }
@@ -37,3 +37,6 @@
 .f3-pan { white-space: nowrap; }
 .f3-sec { font-size: 12px; }
 .f3-top { justify-content: space-between; flex-wrap: nowrap; }
+@media (pointer: coarse) {
+  .f3-seg button, .f3-btn { min-height: var(--size-tap); min-width: var(--size-tap); }
+}

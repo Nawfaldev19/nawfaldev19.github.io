@@ -7,11 +7,11 @@
 .f2-seg label + label { border-left: 1px solid var(--color-line); }
 .f2-seg label:hover { color: var(--color-text); }
 .f2-seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.f2-seg label:has(input:checked) { background: var(--color-raised); color: var(--color-text); }
+.f2-seg label:has(input:checked) { background: var(--color-dark); color: var(--color-on-accent); }
 .f2-seg label:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: -2px; }
 .f2-seg label:has(input:disabled) { opacity: 0.55; cursor: default; }
-.f2-run { font: 600 14px var(--font-sans); min-height: 40px; padding: 0 18px; color: var(--color-on-accent); background: var(--color-accent); border: 1px solid var(--color-accent); border-radius: 8px; cursor: pointer; }
-.f2-run:hover:not(:disabled) { background: var(--color-accent-strong); border-color: var(--color-accent-strong); }
+.f2-run { font: 600 14px var(--font-sans); min-height: 40px; padding: 0 18px; color: var(--color-on-accent); background: var(--color-dark); border: 1px solid var(--color-dark); border-radius: 8px; cursor: pointer; }
+.f2-run:hover:not(:disabled) { background: var(--color-dark-hover); border-color: var(--color-dark-hover); }
 .f2-run:disabled { opacity: 0.6; cursor: default; }
 .f2-status { color: var(--color-text-muted); font-size: 12px; }
 .f2-view { position: relative; flex: none; aspect-ratio: 600 / 270; max-height: 250px; display: flex; background: var(--color-page); border: 1px solid var(--color-line); border-radius: 8px; overflow: hidden; }
@@ -37,4 +37,7 @@
   .f2-table tr { padding: 6px 0; border-top: 1px solid var(--color-line); }
   .f2-table td { display: flex; justify-content: space-between; gap: 12px; padding: 1px 0; }
   .f2-table td::before { content: attr(data-label); color: var(--color-text-muted); }
+}
+@media (pointer: coarse) {
+  .f2-seg label, .f2-run { min-height: var(--size-tap); }
 }

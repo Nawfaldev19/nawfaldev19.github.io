@@ -1,3 +1,4 @@
+/* The first font is the main one: scripts preload its file and print the CV with it. */
 @font-face {
   font-family: 'Manrope';
   font-style: normal;

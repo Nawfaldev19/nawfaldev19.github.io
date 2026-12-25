@@ -112,10 +112,11 @@ export function checkCss(css, { edges, drawing = false }) {
   })
   if (!drawing)
     root.walkAtRules(/^(media|container)$/, (r) => {
-      const sizes = r.params.match(/(?:\d*\.)?\d+[a-z]+/g) ?? []
-      for (const m of sizes)
-        if (!/px$/.test(m) || !edges.has(parseFloat(m)))
-          problems.push([r.source.start.line, `screen size ${m} isn't in the theme`])
+      for (const [, name, size] of r.params.matchAll(/([a-z-]+)\s*(?:[:<>]=?|=)\s*((?:\d*\.)?\d+[a-z]+)/g)) {
+        const known = /height/.test(name) ? edges.tall : edges.wide
+        if (!/px$/.test(size) || !known.has(parseFloat(size)))
+          problems.push([r.source.start.line, `${name}: ${size} isn't a screen size in the theme`])
+      }
     })
   return problems
 }
@@ -129,10 +130,14 @@ export function checkCode(code, drawing = false) {
     let end = m.index + 7
     for (let depth = 1; depth && ++end < code.length;) depth += code[end] === '{' ? 1 : code[end] === '}' ? -1 : 0
     const block = code.slice(m.index + 8, end)
+    for (const p of block.matchAll(
+      /\b(fontSize|padding\w*|margin\w*|gap|borderRadius|lineHeight|fontWeight|zIndex)\s*:\s*[^,'"}]*\?\s*-?\d/g,
+    ))
+      if (!skip(m.index)) problems.push([line(m.index + 8 + p.index), `raw values in "${p[1]}"`])
     for (const c of block.matchAll(/(['"`])([^'"`]*)\1/g))
       if (COLOUR.test(c[2].replace(/--[\w-]+/g, '')) && !skip(m.index))
         problems.push([line(m.index + 8 + c.index), `raw colour '${c[2]}'`])
-    for (const p of block.matchAll(/([\w'-]+)\s*:\s*(?:(['"`])([^'"`]*)\2|(\d+(?:\.\d+)?))/g)) {
+    for (const p of block.matchAll(/([\w'-]+)\s*:\s*(?:(['"`])([^'"`]*)\2|(-?\d+(?:\.\d+)?))/g)) {
       const prop = p[1].replace(/'/g, '')
       const value = p[3] ?? (/weight|height|index|opacity/i.test(prop) ? p[4] : `${p[4]}px`)
       const wrong = checkValue(prop, value.replace(/\$\{[^}]*\}/g, ''), drawing)
@@ -164,7 +169,7 @@ export function checkCode(code, drawing = false) {
     for (const m of code.matchAll(/\.font\s*=\s*['"`](?:\$\{)?(?:\d{3} )?(\d+(?:\.\d+)?)/g))
       if (+m[1] < 12) problems.push([line(m.index), `canvas text at ${m[1]}px, needs 12`])
     for (const m of code.matchAll(
-      /\beasing:\s*['"](ease[\w-]*|cubic-bezier[^'"]*)|\b(?:visualDuration|duration):\s*[\d.]+/g,
+      /\beasing:\s*['"](ease[\w-]*|cubic-bezier[^'"]*)|animate\([^;]*?\b(?:visualDuration|duration):\s*[\d.]+/g,
     ))
       if (!skip(m.index)) problems.push([line(m.index), `raw motion: ${m[0]}`])
     for (const m of code.matchAll(/\bfontSize=(?:"|\{)[\d.]+/g))
@@ -174,6 +179,7 @@ export function checkCode(code, drawing = false) {
     if (COLOUR.test(m[3].replace(/--[\w-]+/g, '')) && !skip(m.index))
       problems.push([line(m.index), `raw colour in ${m[1]}="${m[3]}"`])
   for (const m of code.matchAll(/["'`(]#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})(?=["'`)])/g)) {
+    if (/(?:href=\{?|to=\{?|[sS]elector(?:All)?\(|closest\(|matches\()$/.test(code.slice(0, m.index))) continue // #add is an address, not a colour.
     const text = code.split('\n')[line(m.index) - 1]
     if (!/theme-color|^\s*(\/\/|\*)/.test(text) && !skip(m.index))
       problems.push([line(m.index), `raw colour: ${text.trim()}`])
@@ -195,8 +201,9 @@ export function checkTokens(css) {
   for (const s of theme.screens) {
     for (const t of s.tokens)
       if (!(t.name in theme.values)) problems.push(`${t.name} is set for ${s.name} but has no default`)
-    for (const m of s.query.matchAll(/(\d+)px/g))
-      if (!theme.sizes.has(+m[1])) problems.push(`${s.name} uses ${m[1]}px, which has no @edge note`)
+    for (const m of s.query.matchAll(/[a-z-]+:\s*(\d+)px/g))
+      if (!(/height/.test(m[0]) ? theme.tall : theme.wide).has(+m[1]))
+        problems.push(`${s.name} uses ${m[1]}px, which has no @edge note`)
   }
   for (const t of [...theme.groups, ...theme.screens].flatMap((g) => g.tokens)) {
     if (/^--(text|title)-/.test(t.name) && /rem\b/.test(t.value)) problems.push(`${t.name}: sizes are in px`)

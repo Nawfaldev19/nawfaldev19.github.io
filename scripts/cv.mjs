@@ -7,10 +7,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import * as cv from '../src/content/cv.ts'
-import { parseTheme } from '../src/theme/parse.ts'
+import { mainFont, parseTheme } from '../src/theme/parse.ts'
 import { EMAIL, JOB_TITLE, LINKS, NAME, SITE_URL } from '../src/site.ts'
 
 const theme = parseTheme(readFileSync(new URL('../src/theme/tokens.css', import.meta.url), 'utf8')).values
+const type = mainFont(readFileSync(new URL('../src/theme/fonts.css', import.meta.url), 'utf8'))
 const ink = (name) => theme[name]
 const root = fileURLToPath(new URL('..', import.meta.url))
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
@@ -18,7 +19,6 @@ const tmp = mkdtempSync(join(tmpdir(), 'cv-'))
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 const bare = (u) => u.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')
 const a = (href, label = bare(href)) => `<a href="${href}">${esc(label)}</a>`
-const font = (p) => readFileSync(join(root, 'node_modules', p)).toString('base64')
 const headline = `${JOB_TITLE} · 4+ years · Available for remote work`
 
 const lines = (ls) => `<ul>${ls.map(([l, t]) => `<li><b>${esc(l)}</b> ${esc(t)}</li>`).join('')}</ul>`
@@ -29,10 +29,10 @@ const row = (title, when) => `<div class="row"><h3>${title}</h3><span class="whe
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <title>${NAME} · ${JOB_TITLE} · CV</title><meta name="author" content="${NAME}">
 <style>
-@font-face{font-family:Manrope;font-weight:200 800;src:url(data:font/woff2;base64,${font('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2')})}
+@font-face{font-family:'${type.family}';font-weight:${type.weight};src:url(data:font/woff2;base64,${readFileSync(join(root, type.path)).toString('base64')})}
 @page{size:A4;margin:11mm 14mm 10mm}
 *{box-sizing:border-box;margin:0;padding:0}
-body{color:${ink('--color-text')};font:500 9pt/1.45 Manrope,sans-serif;font-variant-ligatures:none;word-spacing:.05em}
+body{color:${ink('--color-text')};font:500 9pt/1.45 '${type.family}',sans-serif;font-variant-ligatures:none;word-spacing:.05em}
 a{color:inherit;text-decoration:none}
 h1{font-size:25pt;font-weight:800;letter-spacing:-.02em;line-height:1}
 .role{margin-top:5px;font-size:10.6pt;font-weight:700;color:${ink('--color-accent')}}

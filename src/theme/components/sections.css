@@ -24,7 +24,4 @@
   .home .h-sec h2 {
     margin-bottom: var(--space-18);
   }
-  .home .h-sec {
-    padding: var(--space-48) 0;
-  }
 }

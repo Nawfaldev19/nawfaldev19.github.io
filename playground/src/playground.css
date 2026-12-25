@@ -143,10 +143,4 @@ main > .wrap {
   .demo-copy a {
     padding-block: var(--space-10);
   }
-  .f2-seg label,
-  .f2-run,
-  .f3-seg button,
-  .f3-btn {
-    min-height: var(--size-tap);
-  }
 }

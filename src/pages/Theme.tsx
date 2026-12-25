@@ -164,7 +164,7 @@ const STATES = [
   ['Rest', undefined],
   ['Hover', 'hover'],
   ['Focus', 'focus'],
-  ['Pressed', 'active'],
+  ['Pressed', 'hover active'],
 ] as const
 
 /** Each state side by side. src/client/theme-page.ts copies the site's own :hover, :focus-visible and :active rules. */
@@ -281,8 +281,10 @@ export function Theme() {
             One look, <em>one source</em>
           </h1>
           <p className="cs-lead">
-            Every colour, size, space and movement on this site, shown with the site's own parts. Click a name to copy
-            it.
+            Every colour, size, space and movement on this site, shown with the site's own parts.{' '}
+            <span data-theme-js hidden>
+              Click a name to copy it.
+            </span>
           </p>
         </header>
 
@@ -536,13 +538,14 @@ export function Theme() {
               <strong>Phone:</strong> one column, main buttons 50px tall, product screens cropped to one readable part.
             </li>
             <li>
-              <strong>Tablet:</strong> two columns wherever desktop has them. Never a stretched phone page.
+              <strong>Tablet:</strong> two columns wherever both halves still fit. Never a stretched phone page.
             </li>
             <li>
               <strong>Short laptop:</strong> titles and windows follow the height, so the first screen holds together.
             </li>
             <li>
-              <strong>Touch:</strong> every control is at least <code>--size-tap</code> tall. Hover effects are extras.
+              <strong>Touch:</strong> every control is at least <code>--size-tap</code> tall. The one exception is
+              inside the node editor demo, which opens as a plain form on phones. Hover effects are extras.
             </li>
           </ul>
         </Part>
@@ -577,7 +580,7 @@ export function Theme() {
           title="Motion"
           intro="Movement explains or welcomes; it never delays. Visitors who ask for less motion get the finished picture at once."
         >
-          <p className="th-play-row">
+          <p className="th-play-row" data-theme-js hidden>
             <button className="btn" type="button" data-theme-play>
               Play all
             </button>
@@ -1124,7 +1127,7 @@ export function Theme() {
             use="The basic block of the CV and case studies: heading on the left, reading text on the right."
             wide
           >
-            <Section title="The problem">
+            <Section level={4} title="The problem">
               <p>Text is held to 68 characters a line, so it stays easy to read at any width.</p>
             </Section>
           </Piece>
@@ -1197,7 +1200,7 @@ export function Theme() {
           </Piece>
           <Piece
             name="Statement"
-            code="<Call level={4} says />"
+            code="<Call says />"
             file="Case.tsx"
             use="The one decision a project turned on, set large on black. Once per page."
             wide
@@ -1247,7 +1250,7 @@ export function Theme() {
             use="A white band with a heading on the left and three short rules on the right."
             wide
           >
-            <HowIWork />
+            <HowIWork level={4} />
           </Piece>
           <Piece
             name="More work"
@@ -1336,7 +1339,8 @@ export function Theme() {
               <strong>Focus:</strong> a 2px orange ring, 2px away from the thing it marks. Never removed.
             </li>
             <li>
-              <strong>Keyboard:</strong> everything that can be clicked can be reached with Tab, in reading order.
+              <strong>Keyboard:</strong> everything can be done with Tab, in reading order. A picture that repeats the
+              button beside it is skipped.
             </li>
             <li>
               <strong>Touch:</strong> controls are at least 44px tall. Links inside a sentence get a taller touch area.
@@ -1388,8 +1392,8 @@ export function Theme() {
         >
           <ol className="th-list">
             <li>
-              <strong>Change a value:</strong> edit <code>src/theme/tokens.css</code>. The site, this page and the CV
-              file follow.
+              <strong>Change a value:</strong> edit <code>src/theme/tokens.css</code>. The site and this page follow.
+              For the CV file, run <code>node scripts/cv.mjs</code> after a colour or font change.
             </li>
             <li>
               <strong>Add a value:</strong> only if nothing here fits. Give it a role name and a note saying what it is

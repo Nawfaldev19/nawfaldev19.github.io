@@ -35,17 +35,6 @@
     font-size: var(--text-lg);
   }
 }
-.hero::before {
-  content: '';
-  position: absolute;
-  z-index: var(--layer-below);
-  top: -10%;
-  right: 0;
-  width: min(760px, 70vw);
-  height: 620px;
-  background: radial-gradient(closest-side, var(--color-raised), transparent);
-  pointer-events: none;
-}
 .h1-hot {
   position: relative;
   font-family: var(--font-serif);
@@ -74,7 +63,6 @@
 }
 .hero {
   padding: var(--space-section) 0 var(--space-panel);
-  padding-top: var(--space-section);
   position: relative;
   isolation: isolate;
 }
@@ -86,10 +74,6 @@
   align-items: center;
   min-height: 520px;
   position: relative;
-}
-.hero::before,
-.hero::after {
-  display: none;
 }
 @media (max-width: 640px) {
   .hero-top,

@@ -41,6 +41,7 @@
   --ember-250: #fbdcc6;
   --ember-300: #fdba74;
   --ember-400: #fb923c;
+  --ember-450: #ff783c;
   --ember-500: #f97316;
   --ember-600: #ea580c;
   --ember-700: #c2410c;
@@ -107,20 +108,28 @@
   --gradient-portrait: linear-gradient(150deg, #f3eee6 0%, #ebe3d6 100%); /* Behind the photo */
   --gradient-glow: radial-gradient(
     closest-side,
-    rgb(251 146 60 / 24%),
-    rgb(251 146 60 / 8%) 55%,
+    color-mix(in srgb, var(--ember-400) 24%, transparent),
+    color-mix(in srgb, var(--ember-400) 8%, transparent) 55%,
     transparent
   ); /* Hero, right */
   --gradient-glow-soft: radial-gradient(
     closest-side,
-    rgb(253 186 116 / 20%),
-    rgb(253 186 116 / 6%) 55%,
+    color-mix(in srgb, var(--ember-300) 20%, transparent),
+    color-mix(in srgb, var(--ember-300) 6%, transparent) 55%,
     transparent
   ); /* Hero, left */
-  --wave-1: rgb(255 138 76 / 16%); /* See-through set, for light panels: back band */
-  --wave-2: rgb(255 106 40 / 12%); /* Second band */
-  --wave-3: rgb(255 176 130 / 34%); /* Third band */
-  --wave-4: rgb(255 120 60 / 18%); /* Fourth band */
+  --wave-1: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--ember-450) 88%, var(--white)) 16%,
+    transparent
+  ); /* See-through set, for light panels: back band */
+  --wave-2: color-mix(in srgb, var(--ember-450) 12%, transparent); /* Second band */
+  --wave-3: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--ember-450) 60%, var(--white)) 34%,
+    transparent
+  ); /* Third band */
+  --wave-4: color-mix(in srgb, var(--ember-450) 18%, transparent); /* Fourth band */
   --wave-5: rgb(255 255 255 / 72%); /* Front band, nearly white */
   --wave-solid-1: var(--ember-700); /* Solid set, for the dark band: back band */
   --wave-solid-2: var(--ember-600); /* Second band */
@@ -234,7 +243,7 @@
   /* @group Shape: Corners | Bigger things get rounder corners. */
   --radius-xs: 4px; /* Bars, focus rings */
   --radius-sm: 6px; /* Small labels, Copy, tooltips */
-  --radius-md: 10px; /* Buttons */
+  --radius-md: 10px; /* Buttons, folds, small cards */
   --radius-lg: 14px; /* Rows, quotes, charts, window frames */
   --radius-xl: 18px; /* Picture wells, and screens inside a window */
   --radius-2xl: 22px; /* Menus, small cards */
@@ -252,13 +261,13 @@
   --shadow-card: 0 18px 40px -24px rgb(28 25 23 / 30%); /* Boxes and frames */
   --shadow-float: 0 8px 24px rgb(28 25 23 / 8%), 0 1px 0 rgb(28 25 23 / 4%); /* Header, badges */
   --shadow-menu: 0 20px 50px rgb(28 25 23 / 14%); /* Phone menu */
-  --shadow-halo: 0 0 0 4px rgb(194 65 12 / 15%); /* Around the current step's dot */
+  --shadow-halo: 0 0 0 4px color-mix(in srgb, var(--ember-700) 15%, transparent); /* Around the current step's dot */
   --shadow-live: 0 0 0 3px color-mix(in srgb, var(--color-ok) 20%, transparent); /* Live dot */
   --shadow-live-wide: 0 0 0 6px color-mix(in srgb, var(--color-ok) 6%, transparent); /* Live dot, mid-pulse */
   --shadow-button: 0 8px 20px rgb(28 25 23 / 18%); /* Primary button while hovered */
   --shadow-photo: 0 18px 40px rgb(28 25 23 / 14%); /* The photo */
   --shadow-sheet:
-    0 0 0 1px var(--color-edge), 0 -10px 60px -20px rgb(154 52 18 / 45%); /* The CV sheet, lit from below */
+    0 0 0 1px var(--color-edge), 0 -10px 60px -20px color-mix(in srgb, var(--ember-800) 45%, transparent); /* The CV sheet, lit from below */
 
   /* @group Motion: Speed */
   --time-fast: 0.15s; /* Colour changes, small nudges, the menu opening */

@@ -245,11 +245,11 @@ const aiWork: [string, string][] = [
 ]
 
 /** How AI is used in the work: three rules on a white band. */
-export function HowIWork() {
+export function HowIWork({ level }: { level?: number }) {
   return (
     <section className="h-ai" id="how" aria-labelledby="how-h">
       <div className="wrap">
-        <h2 id="how-h">
+        <h2 id="how-h" aria-level={level}>
           How I <em>work</em> with AI
         </h2>
         <ul>

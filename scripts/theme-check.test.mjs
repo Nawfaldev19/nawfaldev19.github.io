@@ -6,7 +6,7 @@ import { parseTheme } from '../src/theme/parse.ts'
 import { checkCode, checkCss, checkTokens } from './theme-rules.mjs'
 
 const tokens = readFileSync(new URL('../src/theme/tokens.css', import.meta.url), 'utf8')
-const edges = parseTheme(tokens).sizes
+const edges = parseTheme(tokens)
 const css = (s) => checkCss(s, { edges }).length
 const rule = (s) => css(`.x { ${s} }`)
 
@@ -70,7 +70,12 @@ for (const s of BAD) test(`catches ${s.replace(/\s+/g, ' ')}`, () => assert.ok(r
 for (const s of GOOD) test(`allows ${s}`, () => assert.equal(rule(s), 0))
 
 test('screen sizes must be in the theme', () => {
-  for (const q of ['(max-width: 777px)', '(width < 48rem)', '(min-width: 641px) and\n (max-width: 777px)'])
+  for (const q of [
+    '(max-width: 777px)',
+    '(max-width: 800px)',
+    '(width < 48rem)',
+    '(min-width: 641px) and\n (max-width: 777px)',
+  ])
     assert.equal(css(`@media ${q} { .x { color: inherit; } }`), 1, q)
   assert.equal(css('@container (max-width: 777px) { .x { color: inherit; } }'), 1)
   assert.equal(css('@media (min-width: 641px) and (max-width: 1000px) { .x { color: inherit; } }'), 0)
@@ -86,6 +91,8 @@ test('inline styles and drawings follow the same rules', () => {
     `style={{ border: '1px solid #123456' }}`,
     `fill="#abcdef"`,
     `fill="tomato"`,
+    `style={{ fontSize: big ? 19 : 14 }}`,
+    `style={{ marginTop: -13 }}`,
     `fontSize="9"`,
     `style={{ color: x ? '#123' : 'red' }}`,
     `/>; const c = '#abc'; <b`,
@@ -99,6 +106,16 @@ test('inline styles and drawings follow the same rules', () => {
   ])
     assert.ok(checkCode(`<p ${s}>`).length > 0, s)
   assert.deepEqual(checkCode(`<p style={{ color: 'var(--color-text)', width: 13, zIndex: 0 }} fill="none">`), [])
+})
+
+test('ordinary code raises no false alarm', () => {
+  for (const s of [
+    `<a href="#fade">`,
+    `document.querySelector('#add')`,
+    `const video = { duration: 12 }`,
+    `style={{ opacity: on ? 1 : 0 }}`,
+  ])
+    assert.deepEqual(checkCode(s), [], s)
 })
 
 test('the theme file checks itself', () => {

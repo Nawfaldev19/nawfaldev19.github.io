@@ -131,7 +131,6 @@
   .contact-band .cta .btn.primary {
     justify-content: center;
     width: 100%;
-    min-height: 52px;
     border-radius: var(--radius-lg);
     font-size: var(--text-base);
   }

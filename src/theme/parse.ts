@@ -15,7 +15,9 @@ export type Theme = {
   groups: Group[]
   screens: Screen[]
   edges: Edge[]
-  /** Every number a media query may use: each edge, and the pixel on either side. */ sizes: Set<number>
+  /** Widths and heights a media query may use: each edge, and the pixel on either side. */
+  wide: Set<number>
+  tall: Set<number>
   values: Record<string, string>
 }
 
@@ -32,7 +34,8 @@ export function parseTheme(css: string): Theme {
     side,
     note: note.trim(),
   }))
-  const sizes = new Set(edges.flatMap((e) => [e.size - 1, e.size, e.size + 1]))
+  const near = (side: string) =>
+    new Set(edges.filter((e) => e.side === side).flatMap((e) => [e.size - 1, e.size, e.size + 1]))
   let target: Token[] | null = null
   // The introduction at the top of the file mentions the markers, so start after it.
   for (const [, group, size, media, name, value, use = ''] of css.slice(css.indexOf(':root')).matchAll(PART)) {
@@ -57,7 +60,7 @@ export function parseTheme(css: string): Theme {
     v.includes('var(') ? follow(v.replace(/var\((--[\w-]+)\)/g, (_, n: string) => values[n] ?? 'missing')) : v
   for (const { tokens } of [...groups, ...screens]) for (const t of tokens) t.final = follow(t.value)
   for (const n of Object.keys(values)) values[n] = follow(values[n])
-  return { groups, screens, edges, sizes, values }
+  return { groups, screens, edges, wide: near('wide'), tall: near('tall'), values }
 }
 
 /** WCAG contrast ratio of two hex colours. */
@@ -94,3 +97,23 @@ export const PAIRS: [text: string, surface: string, least: number, where: string
   ['--color-accent-on-dark', '--color-dark', 4.5, 'Accent word on dark'],
   ['--color-ok', '--color-surface', 3, 'Live dot'],
 ]
+
+/** The main font: the first @font-face in fonts.css. */
+export function mainFont(css: string) {
+  const face = css.slice(css.indexOf('@font-face'))
+  const family = /font-family:\s*['"]?([^'";]+)/.exec(face)?.[1] ?? ''
+  const weight = /font-weight:\s*([^;]+);/.exec(face)?.[1] ?? '400'
+  const path = /url\(['"]?(?:\.\.\/)*([^'")]+)/.exec(face)?.[1] ?? ''
+  const stem =
+    path
+      .split('/')
+      .pop()
+      ?.replace(/\.\w+$/, '') ?? ''
+  return {
+    family,
+    weight,
+    /** From the project folder. */ path,
+    /** Whether a built file, which carries a hash, is this font. */
+    matches: (file: string) => (file.split('/').pop() ?? '').startsWith(`${stem}-`) && file.endsWith('.woff2'),
+  }
+}

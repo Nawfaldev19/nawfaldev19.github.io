@@ -465,7 +465,7 @@
   background: var(--color-line);
 }
 .fig1-seg input:checked + .fig1-seg__face {
-  background: var(--color-accent);
+  background: var(--color-dark);
   color: var(--color-on-accent);
 }
 .fig1-seg input:focus-visible + .fig1-seg__face {
@@ -526,8 +526,8 @@
 }
 .fig1-switch[aria-checked='true'] .fig1-switch__knob {
   left: 20px;
-  background: var(--color-accent);
-  border-color: var(--color-accent);
+  background: var(--color-dark);
+  border-color: var(--color-dark);
 }
 
 .fig1-btn {

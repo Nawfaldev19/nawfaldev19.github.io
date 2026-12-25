@@ -637,6 +637,17 @@
   background: var(--color-surface);
 }
 
+@media (min-width: 1001px) {
+  .th-rules {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .th-rules li {
+    grid-column: span 2;
+  }
+  .th-rules li:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
 @media (max-width: 1000px) {
   /* More to the right: the links fade out instead of ending in half a word. */
   .th-contents ul {

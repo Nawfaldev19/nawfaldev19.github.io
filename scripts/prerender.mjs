@@ -3,6 +3,7 @@
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { mainFont } from '../src/theme/parse.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const dist = join(root, 'dist')
@@ -22,9 +23,10 @@ const mainEntry = file('src/client/main.ts')
 const css = ['/' + cssEntry.file]
 const buildDate = process.env.VITE_BUILD_DATE || new Date().toISOString().slice(0, 10)
 
-// Preload the display font's latin file (used by every page's headings).
-const displayFont = readdirSync(join(dist, 'assets')).find((f) => /^manrope-latin-wght-normal-.*\.woff2$/.test(f))
-if (!displayFont) throw new Error('Display font file not found in dist/assets')
+// Preload the main font (used by every page's headings).
+const font = mainFont(readFileSync(new URL('../src/theme/fonts.css', import.meta.url), 'utf8'))
+const displayFont = readdirSync(join(dist, 'assets')).find(font.matches)
+if (!displayFont) throw new Error(`No built file for ${font.family} (the first font in src/theme/fonts.css)`)
 const preload = ['/assets/' + displayFont]
 
 for (const route of routes) {

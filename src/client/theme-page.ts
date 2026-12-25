@@ -1,5 +1,6 @@
 // /theme/ only: click a name to copy it, see the real size of fluid values, and play the motion samples.
 export function startThemePage(page: HTMLElement) {
+  for (const el of page.querySelectorAll<HTMLElement>('[data-theme-js]')) el.hidden = false
   const said = page.querySelector('[data-theme-said]')
   for (const btn of page.querySelectorAll<HTMLButtonElement>('[data-token]')) {
     let timer = 0
@@ -43,7 +44,10 @@ export function startThemePage(page: HTMLElement) {
   const parts = links.map((a) => page.querySelector<HTMLElement>(a.hash))
   let current = -1
   const mark = () => {
-    const now = parts.findLastIndex((p) => p && p.getBoundingClientRect().top < innerHeight * 0.4)
+    const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+    const now = end
+      ? links.length - 1
+      : parts.findLastIndex((p) => p && p.getBoundingClientRect().top < innerHeight * 0.4)
     if (now === current) return
     links[current]?.removeAttribute('aria-current')
     current = now
@@ -61,9 +65,9 @@ export function startThemePage(page: HTMLElement) {
 /** Samples marked data-state show a state without being touched: the site's own rules, copied with the state's name. */
 function showStates() {
   const names: [RegExp, string][] = [
-    [/:hover/g, '[data-state="hover"]'],
-    [/:focus-visible/g, '[data-state="focus"]'],
-    [/:active/g, '[data-state="active"]'],
+    [/:hover/g, '[data-state~="hover"]'],
+    [/:focus-visible/g, '[data-state~="focus"]'],
+    [/:active/g, '[data-state~="active"]'],
   ]
   // Each copy goes right after its original, so the order in which rules win stays the same.
   const copy = (list: CSSStyleSheet | CSSMediaRule) => {

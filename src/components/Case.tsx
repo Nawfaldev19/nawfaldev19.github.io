@@ -130,10 +130,10 @@ export function ContactBand({ id, children, level }: { id: string; children: Rea
 }
 
 /** Heading on the left, text on the right. */
-export function Section({ title, children }: { title: string; children: ReactNode }) {
+export function Section({ title, children, level }: { title: string; children: ReactNode; level?: number }) {
   return (
     <section className="pg-sec" id={slug(title)}>
-      <h2>{title}</h2>
+      <h2 aria-level={level}>{title}</h2>
       <div>{children}</div>
     </section>
   )
